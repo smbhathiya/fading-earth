@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isLite } from "@/lib/device";
 import { photo } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
 import { GlobeRenderer, spin, toPoint, turn } from "./globe-renderer";
@@ -17,15 +18,29 @@ export function Globe({ animals, selected = null, onSelect, label }: {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const pins = useRef<HTMLDivElement>(null);
-  const live = useRef({ animals, selected, changed: true });
+  const live = useRef({ animals, selected, changed: true, fresh: true });
+  const [near, setNear] = useState(false);
+  const [round, setRound] = useState(0);
   const [failed, setFailed] = useState(false);
   const [grabbed, setGrabbed] = useState(false);
 
   useEffect(() => {
-    live.current = { animals, selected, changed: true };
+    live.current = { animals, selected, changed: true, fresh: true };
   }, [animals, selected]);
 
+  // Nothing is built until the globe is about to be seen.
   useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setNear(true);
+      seen.disconnect();
+    }, { rootMargin: "400px" });
+    seen.observe(box.current!);
+    return () => seen.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near) return;
     const el = box.current!;
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     let gl: GlobeRenderer;
@@ -45,6 +60,9 @@ export function Globe({ animals, selected = null, onSelect, label }: {
     let goal: [number, number] | null = null;
     let held: { id: number; x: number; y: number } | null = null;
     let rest = 0;
+    let drawn = 0;
+    let last = [9, 9];
+    const depth = new WeakMap<HTMLElement, number>();
 
     const tick = (ms: number) => {
       raf = visible ? requestAnimationFrame(tick) : 0;
@@ -53,6 +71,7 @@ export function Globe({ animals, selected = null, onSelect, label }: {
       const now = live.current;
       if (now.changed) {
         now.changed = false;
+        now.fresh = true;
         gl.show(now.animals, now.selected);
         const a = now.animals.find((x) => x.slug === now.selected);
         if (a) {
@@ -74,11 +93,20 @@ export function Globe({ animals, selected = null, onSelect, label }: {
           if (!calm.matches && rest > 1.5 && !el.matches(":hover, :focus-within")) yaw += step * 0.09;
         }
       }
+      // At rest only the soft pulse moves, so draw a few frames a second.
+      const still = !held && !now.fresh && Math.abs(yaw - last[0]) + Math.abs(pitch - last[1]) < 0.0004;
+      if (still && ms - drawn < 90) return;
+      // The slow turn on its own looks the same at half the frames.
+      const idle = !held && !goal && !now.fresh && Math.abs(speed) < 0.02;
+      if (idle && ms - drawn < 30) return;
+      now.fresh = false;
+      drawn = ms;
+      last = [yaw, pitch];
       const width = el.clientWidth;
       const height = el.clientHeight;
       if (!width || !height) return;
       const radius = Math.min(width, height) * 0.42;
-      const dpr = Math.min(devicePixelRatio, 2, 2600 / Math.max(width, height));
+      const dpr = Math.min(devicePixelRatio, isLite() ? 1 : 2, 2200 / Math.max(width, height));
       gl.draw({ width, height, dpr, x: width / 2, y: height / 2, radius, yaw, pitch, time: calm.matches ? 0 : ms / 1000 });
 
       const m = spin(yaw, pitch);
@@ -107,10 +135,16 @@ export function Globe({ animals, selected = null, onSelect, label }: {
         const node = nodes[i] as HTMLElement | undefined;
         if (!node) return;
         const show = Math.min(Math.max((p.z - 0.05) * 6, 0), 1);
-        node.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%) scale(${0.7 + 0.3 * show})`;
-        node.style.opacity = String(show);
-        node.style.visibility = show < 0.05 ? "hidden" : "visible";
-        node.style.zIndex = String(Math.round(p.z * 100) + 100);
+        // Only touch what changed: restyling every pin on every frame is what makes phones stutter.
+        const z = show < 0.05 ? -1 : Math.round(p.z * 12);
+        const was = depth.get(node);
+        if (z < 0 && was === -1) return;
+        node.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * show).toFixed(2)})`;
+        if (show < 1 || was !== z) node.style.opacity = show.toFixed(2);
+        if (was === z) return;
+        depth.set(node, z);
+        node.style.visibility = z < 0 ? "hidden" : "visible";
+        node.style.zIndex = String(z + 1);
       });
     };
 
@@ -147,11 +181,9 @@ export function Globe({ animals, selected = null, onSelect, label }: {
       if (visible && !raf) raf = requestAnimationFrame(tick);
     });
     const cv = canvas.current!;
-    const lost = (e: Event) => {
-      e.preventDefault();
-      visible = false;
-      setFailed(true);
-    };
+    // When the browser takes the graphics card away, wait for it and build the globe again.
+    const lost = (e: Event) => e.preventDefault();
+    const back = () => setRound((n) => n + 1);
     seen.observe(el);
     raf = requestAnimationFrame(tick);
     el.addEventListener("pointerdown", down);
@@ -160,6 +192,7 @@ export function Globe({ animals, selected = null, onSelect, label }: {
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
     cv.addEventListener("webglcontextlost", lost);
+    cv.addEventListener("webglcontextrestored", back);
     return () => {
       visible = false;
       cancelAnimationFrame(raf);
@@ -170,9 +203,10 @@ export function Globe({ animals, selected = null, onSelect, label }: {
       removeEventListener("pointerup", up);
       removeEventListener("pointercancel", up);
       cv.removeEventListener("webglcontextlost", lost);
+      cv.removeEventListener("webglcontextrestored", back);
       gl.dispose();
     };
-  }, []);
+  }, [near, round]);
 
   if (failed) return <div className="globe globe-off"><p>The globe needs WebGL, which this browser has turned off.</p></div>;
   return (

@@ -1,3 +1,4 @@
+import { release } from "@/lib/device";
 import { LAND_BITS, LAND_POINTS } from "@/lib/land";
 import type { AnimalCard } from "@/lib/types";
 
@@ -67,6 +68,7 @@ export class GlobeRenderer {
   private dots: WebGLProgram;
   private ball: WebGLProgram;
   private buffer: WebGLBuffer;
+  private spots = new Map<WebGLProgram, Record<string, WebGLUniformLocation | null>>();
   private count = 0;
   private tint = [0.6, 0.75, 0.95];
 
@@ -84,6 +86,7 @@ export class GlobeRenderer {
         gl.attachShader(p, sh);
       }
       gl.linkProgram(p);
+      this.spots.set(p, Object.fromEntries(["uRes", "uMid", "uR", "uTint", "uSpin", "uDot", "uTime"].map((n) => [n, gl.getUniformLocation(p, n)])));
       return p;
     };
     this.dots = make(VERT, FRAG);
@@ -139,17 +142,17 @@ export class GlobeRenderer {
     gl.clear(gl.COLOR_BUFFER_BIT);
     const set = (p: WebGLProgram) => {
       gl.useProgram(p);
-      gl.uniform2f(gl.getUniformLocation(p, "uRes"), W, H);
-      gl.uniform2f(gl.getUniformLocation(p, "uMid"), o.x * o.dpr, o.y * o.dpr);
-      gl.uniform1f(gl.getUniformLocation(p, "uR"), o.radius * o.dpr);
+      gl.uniform2f(this.spots.get(p)!.uRes, W, H);
+      gl.uniform2f(this.spots.get(p)!.uMid, o.x * o.dpr, o.y * o.dpr);
+      gl.uniform1f(this.spots.get(p)!.uR, o.radius * o.dpr);
     };
     set(this.ball);
-    gl.uniform3f(gl.getUniformLocation(this.ball, "uTint"), this.tint[0], this.tint[1], this.tint[2]);
+    gl.uniform3f(this.spots.get(this.ball)!.uTint, this.tint[0], this.tint[1], this.tint[2]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     set(this.dots);
-    gl.uniformMatrix3fv(gl.getUniformLocation(this.dots, "uSpin"), false, spin(o.yaw, o.pitch));
-    gl.uniform1f(gl.getUniformLocation(this.dots, "uDot"), Math.max(o.radius * o.dpr * 0.0125, 1.6));
-    gl.uniform1f(gl.getUniformLocation(this.dots, "uTime"), o.time);
+    gl.uniformMatrix3fv(this.spots.get(this.dots)!.uSpin, false, spin(o.yaw, o.pitch));
+    gl.uniform1f(this.spots.get(this.dots)!.uDot, Math.max(o.radius * o.dpr * 0.0125, 1.6));
+    gl.uniform1f(this.spots.get(this.dots)!.uTime, o.time);
     gl.drawArrays(gl.POINTS, 0, this.count);
   }
 
@@ -157,6 +160,7 @@ export class GlobeRenderer {
     this.gl.deleteBuffer(this.buffer);
     this.gl.deleteProgram(this.dots);
     this.gl.deleteProgram(this.ball);
+    release(this.gl, this.canvas);
   }
 }
 
