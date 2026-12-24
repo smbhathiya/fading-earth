@@ -35,7 +35,8 @@ void main(){
   float rim=pow(1.-z,3.);
   vec3 c=mix(vec3(.018,.026,.042),vec3(.06,.085,.125),light)+glow*rim*(.2+.55*light);
   c+=pow(max(dot(reflect(vec3(0.,0.,-1.),n),normalize(vec3(-.55,.7,.5))),0.),28.)*.16;
-  float a=smoothstep(1.,.985,d)*.9; o=vec4(c*a,a);
+  float a=smoothstep(1.,.985,d)*.9; vec3 halo=glow*.3*(.45+.55*smoothstep(1.,-1.,q.x+q.y));
+  o=vec4(c*a+halo*(1.-a/.9),max(a,.15));
 }`;
 
 const rad = Math.PI / 180;

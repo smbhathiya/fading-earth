@@ -52,8 +52,8 @@ void main(){
   float k=order(uv), e=uBurst*1.25-.12;
   float keep=smoothstep(e-.015,e+.05,k);
   vec3 c=texture(uPhoto,uv).rgb;
-  float rim=keep*(1.-smoothstep(e+.05,e+.13,k))*step(.001,uBurst);
-  c+=uTint*rim*.9;
+  float rim=keep*(1.-smoothstep(e+.03,e+.075,k))*step(.001,uBurst);
+  c+=uTint*rim*.45;
   a*=keep;
   o=vec4(c*a,a);
 }`;
@@ -75,9 +75,10 @@ void main(){
   float k=order(uv), e=uBurst*1.25-.12;
   float gone=clamp((e-k)*2.2+.12,0.,1.)*step(.001,uBurst);
 
-  // A few points are always leaving, even when the animal is whole.
+  // A few points are always leaving from the outline, even when the animal is whole.
+  float outline=1.-smoothstep(.3,.7,textureLod(uMask,uv+vec2(.022,-.03),2.).r);
   float life=fract(r3*7.+uTime*(.035+.05*r1));
-  float stray=step(.985-uDrift*.012,r2)*uDrift*(1.-uBurst);
+  float stray=step(.8,r2*outline)*step(.62,r1)*uDrift*(1.-uBurst);
   float t=max(gone,stray*life);
   if(m<.35||t<=0.){ gl_Position=vec4(2.); gl_PointSize=0.; col=vec4(0.); return; }
 
@@ -170,7 +171,7 @@ export class ParticleRenderer {
       await img.decode();
       return img;
     };
-    const job = Promise.all([fetchImage(shownAt > 1500 ? f.src : f.srcSmall), fetchImage(f.mask)])
+    const job = Promise.all([fetchImage(f.srcSmall), fetchImage(f.mask)])
       .then(([photo, mask]) => {
         if (this.closed) return;
         this.ready.set(f.src, { photo: this.texture(photo), mask: this.texture(mask), aspect: photo.naturalWidth / photo.naturalHeight });
@@ -180,6 +181,15 @@ export class ParticleRenderer {
           this.gl.deleteTexture(t.mask);
           this.ready.delete(oldest);
         }
+        // Start with the light photo, then sharpen on screens that can show it.
+        if (shownAt > 1500)
+          fetchImage(f.src).then((sharp) => {
+            const t = this.ready.get(f.src);
+            if (this.closed || !t) return;
+            const old = t.photo;
+            t.photo = this.texture(sharp);
+            this.gl.deleteTexture(old);
+          }).catch(() => {});
       })
       .finally(() => this.loading.delete(f.src));
     this.loading.set(f.src, job);

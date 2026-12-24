@@ -2,9 +2,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="credits wrap">
+    <section className="wrap page-top">
       <h1>This page has gone</h1>
-      <p>The ten animals are still here. <Link href="/">See them all</Link>.</p>
+      <p className="lead">The animals are still here.</p>
+      <Link className="solid" href="/animals">See them all</Link>
     </section>
   );
 }

@@ -1,24 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { Footer, Header } from "@/components/Chrome";
-import { SITE } from "@/data/animals";
+import { animals, totals } from "@/lib/animals";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const display = Funnel_Display({ subsets: ["latin"], variable: "--display" });
-const sans = Funnel_Sans({ subsets: ["latin"], variable: "--sans" });
+const mona = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--mona" });
 
 export const metadata: Metadata = {
-  title: { default: `${SITE}: ten endangered animals`, template: `%s | ${SITE}` },
-  description: "Ten endangered animals, how many are left, what threatens them and what is keeping them alive.",
+  title: { default: `${SITE}: ${totals.animals} endangered animals`, template: `%s | ${SITE}` },
+  description: `${totals.animals} endangered animals, how many are left, what threatens them and what is keeping them alive.`,
 };
-export const viewport: Viewport = { themeColor: "#0a0e0c", colorScheme: "dark", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#07090e", colorScheme: "dark", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const entries = animals
+    .map(({ slug, name, latin, group, place, figure }) => ({ slug, name, latin, group, place, figure }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <Header />
+        <Header entries={entries} />
         <main id="main">{children}</main>
         <Footer />
       </body>

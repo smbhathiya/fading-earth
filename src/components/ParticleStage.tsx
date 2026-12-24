@@ -116,7 +116,7 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       ptr[1] += (goal[1] - ptr[1]) * k;
 
       const box = el.getBoundingClientRect();
-      const away = scatter && !calm.matches ? clamp((-box.top / Math.max(box.height - innerHeight, innerHeight * 0.75)) * 1.15 - 0.06) : 0;
+      const away = scatter && !calm.matches ? clamp((-box.top / Math.max(box.height - innerHeight, innerHeight * 0.45)) * 0.95 - 0.04) : 0;
       const drift = calm.matches ? 0 : 1;
       const frame = { time: ms / 1000, dpr, pointer: calm.matches ? ([0, 0] as [number, number]) : ptr, drift };
 
