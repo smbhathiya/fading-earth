@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+# Reinstall with: npx skills experimental_install (sources are in skills-lock.json)
+.claude/skills/
+.claude/settings.local.json
+.taste-skill/
