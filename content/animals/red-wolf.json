@@ -1,0 +1,78 @@
+{
+  "name": "Red wolf",
+  "latin": "Canis rufus",
+  "group": "Mammal",
+  "status": "Critically Endangered",
+  "figure": "22 to 23",
+  "figureNote": "adults and sub-adults in the wild, August 2026",
+  "count": 23,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "About 19",
+    "fromYear": "2020",
+    "to": "22 to 23",
+    "toYear": "2026",
+    "low": 19,
+    "high": 23
+  },
+  "place": "Eastern North Carolina, USA",
+  "regions": [
+    "North America"
+  ],
+  "habitats": [
+    "Wetland",
+    "Forest"
+  ],
+  "threats": [
+    "hunting",
+    "people"
+  ],
+  "range": [
+    [
+      35.7,
+      -76.1,
+      130
+    ]
+  ],
+  "size": "20 to 39 kg",
+  "sizeLabel": "Adult",
+  "line": "The rarest wolf in the world, down to one corner of one state.",
+  "life": "Red wolves live in small family packs built around a breeding pair. They hunt deer, raccoons and smaller animals through coastal forest and marsh, mostly at night.",
+  "threat": "Shooting and vehicle strikes take adults that so small a population cannot spare. When mates are scarce, red wolves also breed with coyotes.",
+  "hope": "Every red wolf alive descends from 14 animals taken into captivity. A litter born in the wild in 2022 was the first since 2018, and more have followed.",
+  "accent": "#d98b5a",
+  "wiki": "https://en.wikipedia.org/wiki/Red_wolf",
+  "photos": {
+    "hero": {
+      "alt": "Red wolf in woodland with its mouth open",
+      "focal": [
+        0.42,
+        0.42
+      ],
+      "author": "Hillebrand Steve, U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "page": "https://commons.wikimedia.org/wiki/File:Wonderful_close_shot_of_the_beautiful_red_wolf_canis_rufus.jpg",
+      "title": "Wonderful close shot of the beautiful red wolf canis rufus",
+      "width": 1920,
+      "height": 1536,
+      "box": [
+        0.16,
+        0.076,
+        0.868,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Red wolf standing on bare earth, facing the camera",
+      "author": "Matthew Zalewski",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Wolf.jpg",
+      "title": "Red Wolf",
+      "width": 1920,
+      "height": 1440
+    }
+  }
+}

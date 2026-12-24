@@ -1,0 +1,87 @@
+{
+  "name": "Whooping crane",
+  "latin": "Grus americana",
+  "group": "Bird",
+  "status": "Endangered",
+  "figure": "677",
+  "figureNote": "in the wild, 2020",
+  "count": 677,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "About 60",
+    "fromYear": "1976",
+    "to": "677",
+    "toYear": "2020",
+    "low": 60,
+    "high": 677
+  },
+  "place": "Canada to the Texas coast",
+  "regions": [
+    "North America"
+  ],
+  "habitats": [
+    "Wetland"
+  ],
+  "threats": [
+    "habitat",
+    "people"
+  ],
+  "range": [
+    [
+      60,
+      -113,
+      150
+    ],
+    [
+      28.2,
+      -96.8,
+      110
+    ],
+    [
+      44,
+      -90,
+      110
+    ]
+  ],
+  "size": "About 1.5 m",
+  "sizeLabel": "Height",
+  "line": "The tallest bird in North America, once down to about 20.",
+  "life": "Pairs stay together for years and dance to strengthen the bond. The main flock flies roughly 4,000 km between northern Canada and the Texas coast.",
+  "threat": "Wetlands have been drained along the whole route. Power lines kill birds in flight, and some are shot.",
+  "hope": "Protecting both ends of the journey let the flock grow from the 1940s onward. New flocks have been started from captive-bred birds.",
+  "accent": "#e6dccb",
+  "wiki": "https://en.wikipedia.org/wiki/Whooping_crane",
+  "photos": {
+    "hero": {
+      "alt": "Whooping crane walking in profile through short grass",
+      "focal": [
+        0.72,
+        0.35
+      ],
+      "author": "Sandhillcrane",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Whooping_Crane,_Osceola_Co.jpg",
+      "title": "Whooping Crane, Osceola Co",
+      "width": 2560,
+      "height": 1498,
+      "box": [
+        0.245,
+        0.234,
+        0.839,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Whooping crane in flight with black wingtips spread",
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "page": "https://commons.wikimedia.org/wiki/File:Whooping_Crane_in_flight_in_Texas.jpg",
+      "title": "Whooping Crane in flight in Texas",
+      "width": 1993,
+      "height": 1329
+    }
+  }
+}

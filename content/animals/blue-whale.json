@@ -1,0 +1,95 @@
+{
+  "name": "Blue whale",
+  "latin": "Balaenoptera musculus",
+  "group": "Mammal",
+  "status": "Endangered",
+  "featured": 10,
+  "figure": "5,000 to 15,000",
+  "figureNote": "mature adults, 2018",
+  "count": 10000,
+  "trend": "up",
+  "place": "Most of the world's oceans",
+  "regions": [
+    "Oceans"
+  ],
+  "habitats": [
+    "Ocean"
+  ],
+  "threats": [
+    "ships",
+    "climate"
+  ],
+  "range": [
+    [
+      35,
+      -125,
+      350
+    ],
+    [
+      -60,
+      0,
+      500
+    ],
+    [
+      -60,
+      120,
+      500
+    ],
+    [
+      6,
+      80,
+      250
+    ],
+    [
+      -43,
+      -75,
+      250
+    ],
+    [
+      62,
+      -28,
+      300
+    ]
+  ],
+  "sea": true,
+  "size": "Up to 30 m",
+  "sizeLabel": "Length",
+  "line": "The largest animal known to have lived, nearly lost to whaling.",
+  "life": "It feeds almost entirely on krill, taking in huge mouthfuls of water and straining them through baleen. Its low calls can travel great distances underwater.",
+  "threat": "Ships strike whales where shipping lanes cross feeding grounds. Ocean noise, pollution and warming seas make feeding and calling harder.",
+  "hope": "Hunting blue whales was banned in 1966. Slower ships and adjusted shipping lanes are now being used to cut collisions.",
+  "accent": "#7fb6cf",
+  "wiki": "https://en.wikipedia.org/wiki/Blue_whale",
+  "photos": {
+    "hero": {
+      "alt": "Blue whale at the surface seen from the air, its spout drifting",
+      "focal": [
+        0.4,
+        0.5
+      ],
+      "author": "NOAA Photo Library",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "page": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "title": "Anim1754 - Flickr - NOAA Photo Library",
+      "width": 2560,
+      "height": 1772,
+      "box": [
+        0.128,
+        0.064,
+        0.887,
+        0.864
+      ]
+    },
+    "second": {
+      "alt": "Two blue whales surfacing side by side in bright blue water",
+      "author": "Andreas Tille",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:BlueWhaleWithCalf.jpg",
+      "title": "BlueWhaleWithCalf",
+      "width": 2000,
+      "height": 1330
+    }
+  }
+}

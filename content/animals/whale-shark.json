@@ -1,0 +1,95 @@
+{
+  "name": "Whale shark",
+  "latin": "Rhincodon typus",
+  "group": "Fish",
+  "status": "Endangered",
+  "figure": "Down over 50%",
+  "figureNote": "worldwide in 75 years",
+  "count": null,
+  "trend": "down",
+  "place": "Warm seas around the world",
+  "regions": [
+    "Oceans"
+  ],
+  "habitats": [
+    "Ocean"
+  ],
+  "threats": [
+    "fishing",
+    "ships",
+    "climate"
+  ],
+  "range": [
+    [
+      -22,
+      113,
+      300
+    ],
+    [
+      21,
+      -87,
+      300
+    ],
+    [
+      11,
+      123,
+      300
+    ],
+    [
+      0,
+      -91,
+      300
+    ],
+    [
+      -5,
+      55,
+      400
+    ],
+    [
+      24,
+      -109,
+      250
+    ]
+  ],
+  "sea": true,
+  "size": "Up to 18.8 m",
+  "sizeLabel": "Longest recorded",
+  "line": "The largest fish in the sea, eating some of the smallest things in it.",
+  "life": "It cruises with its mouth open, filtering plankton and fish eggs. The spots on its back are as individual as fingerprints and are used to identify it.",
+  "threat": "It is caught for meat and fins, tangled in nets set for tuna, and hit by large ships while feeding near the surface.",
+  "hope": "Trade is regulated and many countries now protect it. Divers' photos of spot patterns help scientists track individuals.",
+  "accent": "#6fb7d6",
+  "wiki": "https://en.wikipedia.org/wiki/Whale_shark",
+  "photos": {
+    "hero": {
+      "alt": "Whale shark feeding near the surface with its mouth open",
+      "focal": [
+        0.48,
+        0.45
+      ],
+      "author": "Matthew T Rader",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Whale_Shark_(Rhincodon_typus)_with_open_mouth_in_La_Paz,_Mexico.jpg",
+      "title": "Whale Shark (Rhincodon typus) with open mouth in La Paz, Mexico",
+      "width": 2560,
+      "height": 1920,
+      "box": [
+        0.369,
+        0.309,
+        1.0,
+        0.799
+      ]
+    },
+    "second": {
+      "alt": "Diver swimming above a whale shark in green water",
+      "author": "Feefiona123",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Whale_Shark_and_Freediver.jpg",
+      "title": "Whale Shark and Freediver",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Sumatran orangutan",
+  "latin": "Pongo abelii",
+  "group": "Mammal",
+  "status": "Critically Endangered",
+  "featured": 9,
+  "figure": "About 13,800",
+  "figureNote": "in the wild, 2017",
+  "count": 13800,
+  "trend": "down",
+  "place": "Northern Sumatra, Indonesia",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "habitat",
+    "trade"
+  ],
+  "range": [
+    [
+      3.6,
+      97.6,
+      150
+    ]
+  ],
+  "size": "50 to 90 kg",
+  "sizeLabel": "Adult male",
+  "line": "A tree-dweller running out of trees.",
+  "life": "It rarely comes to the ground, travelling through the canopy and building a fresh nest of branches to sleep in. Young stay with their mothers for years, learning what to eat and where.",
+  "threat": "Rainforest cleared for palm oil, roads and logging. Mothers are killed so that infants can be sold as pets.",
+  "hope": "Rescued orangutans have been returned to the wild and have begun to breed there. Most of the species still depends on the forests of Aceh.",
+  "accent": "#d9743c",
+  "wiki": "https://en.wikipedia.org/wiki/Sumatran_orangutan",
+  "photos": {
+    "hero": {
+      "alt": "Adult male Sumatran orangutan with wide cheek pads",
+      "focal": [
+        0.48,
+        0.45
+      ],
+      "author": "Aiwok",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pongo_abelii_m1.JPG",
+      "title": "Pongo abelii m1",
+      "width": 2560,
+      "height": 1700,
+      "box": [
+        0.348,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Orangutan and infant swinging through the canopy in Sumatra",
+      "author": "Anton Leddin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Orangutan_and_infant_Sumatra.jpg",
+      "title": "Orangutan and infant Sumatra",
+      "width": 2000,
+      "height": 1329
+    }
+  }
+}

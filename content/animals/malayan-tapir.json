@@ -1,0 +1,78 @@
+{
+  "name": "Malayan tapir",
+  "latin": "Tapirus indicus",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "Under 2,500",
+  "figureNote": "mature adults in the wild",
+  "count": 2500,
+  "trend": "down",
+  "place": "Malay Peninsula and Sumatra",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "habitat",
+    "people"
+  ],
+  "range": [
+    [
+      4.5,
+      102,
+      230
+    ],
+    [
+      -1.5,
+      102,
+      260
+    ],
+    [
+      12.5,
+      99.3,
+      130
+    ]
+  ],
+  "size": "250 to 320 kg",
+  "sizeLabel": "Adult",
+  "line": "Black and white, so that it vanishes in moonlight.",
+  "life": "Lying down at night it looks like a large rock. It swims well, uses its short trunk to pull leaves, and has striped, spotted young.",
+  "threat": "Lowland rainforest has been replaced by palm oil and rubber. Tapirs are increasingly killed on roads.",
+  "hope": "In Malaysia, wildlife crossings and road signs have been added where tapirs are often hit.",
+  "accent": "#c3c7c9",
+  "wiki": "https://en.wikipedia.org/wiki/Malayan_tapir",
+  "photos": {
+    "hero": {
+      "alt": "Malayan tapir standing on the forest floor, half black and half white",
+      "focal": [
+        0.62,
+        0.27
+      ],
+      "author": "Bernard DUPONT from FRANCE",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Malayan_Tapir_(Tapirus_indicus)_(8729168612).jpg",
+      "title": "Malayan Tapir (Tapirus indicus) (8729168612)",
+      "width": 2560,
+      "height": 1689,
+      "box": [
+        0.06,
+        0.087,
+        0.756,
+        0.955
+      ]
+    },
+    "second": {
+      "alt": "Malayan tapir walking in profile",
+      "author": "Rufus46",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Schabrackentapir_Tapirus_indicus_Tiergarten-Nuernberg-1.jpg",
+      "title": "Schabrackentapir Tapirus indicus Tiergarten-Nuernberg-1",
+      "width": 2000,
+      "height": 1393
+    }
+  }
+}

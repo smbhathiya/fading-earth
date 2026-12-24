@@ -1,0 +1,89 @@
+{
+  "name": "African penguin",
+  "latin": "Spheniscus demersus",
+  "group": "Bird",
+  "status": "Critically Endangered",
+  "figure": "About 19,800",
+  "figureNote": "mature adults, 2024",
+  "count": 19800,
+  "trend": "down",
+  "change": {
+    "dir": "down",
+    "from": "20,850 pairs",
+    "fromYear": "2019",
+    "to": "Under 10,000 pairs",
+    "toYear": "2023",
+    "low": 10000,
+    "high": 20850
+  },
+  "place": "South Africa and Namibia",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Coast",
+    "Ocean"
+  ],
+  "threats": [
+    "fishing",
+    "climate",
+    "habitat"
+  ],
+  "range": [
+    [
+      -34.2,
+      19,
+      200
+    ],
+    [
+      -33.9,
+      26,
+      110
+    ],
+    [
+      -27,
+      15.2,
+      130
+    ]
+  ],
+  "size": "60 to 70 cm",
+  "sizeLabel": "Height",
+  "line": "The only penguin that breeds in Africa, running out of fish.",
+  "life": "It nests in burrows or under bushes to escape the heat, and dives for sardines and anchovies. Its call sounds like a donkey's bray.",
+  "threat": "Fishing and shifting currents have moved its food away. Oil spills and the loss of guano to nest in have added to the decline.",
+  "hope": "Fishing is being closed around major colonies, and rescued and hand-reared chicks are returned to the sea.",
+  "accent": "#e7a7a0",
+  "wiki": "https://en.wikipedia.org/wiki/African_penguin",
+  "photos": {
+    "hero": {
+      "alt": "African penguin standing in profile on a rock",
+      "focal": [
+        0.53,
+        0.26
+      ],
+      "author": "Krigore",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Spheniscus_demersus_%E2%80%93_African_penguin_%E2%80%93_Pingwin_przyl%C4%85dkowy.jpg",
+      "title": "Spheniscus demersus – African penguin – Pingwin przylądkowy",
+      "width": 2560,
+      "height": 1927,
+      "box": [
+        0.229,
+        0.214,
+        0.603,
+        0.819
+      ]
+    },
+    "second": {
+      "alt": "African penguins on a sandy beach dotted with nest burrows",
+      "author": "Olga Ernst",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bruth%C3%B6hlen_Brillenpinguin.jpg",
+      "title": "Bruthöhlen Brillenpinguin",
+      "width": 2000,
+      "height": 1324
+    }
+  }
+}

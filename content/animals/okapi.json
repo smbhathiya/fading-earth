@@ -1,0 +1,69 @@
+{
+  "name": "Okapi",
+  "latin": "Okapia johnstoni",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "Down about 50%",
+  "figureNote": "since 1995, with no firm total",
+  "count": null,
+  "trend": "down",
+  "place": "Northeastern DR Congo",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "habitat",
+    "hunting",
+    "people"
+  ],
+  "range": [
+    [
+      1.8,
+      27.5,
+      330
+    ]
+  ],
+  "size": "About 1.5 m",
+  "sizeLabel": "At the shoulder",
+  "line": "It looks part zebra, but its nearest relative is the giraffe.",
+  "life": "It lives alone in deep forest, where stripes on its legs break up its shape. Its tongue is long enough to wash its own eyes and ears.",
+  "threat": "Logging, illegal mining and hunting reach further into the forest each year. Armed groups make it dangerous to protect.",
+  "hope": "The Okapi Conservation Project has worked with rangers and villages in the Ituri Forest since 1987.",
+  "accent": "#c98a5e",
+  "wiki": "https://en.wikipedia.org/wiki/Okapi",
+  "photos": {
+    "hero": {
+      "alt": "Okapi walking on grass beside tall bamboo",
+      "focal": [
+        0.3,
+        0.25
+      ],
+      "author": "Daniel Jolivet",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Saint-Aignan_(Loir-et-Cher)._Okapi.jpg",
+      "title": "Saint-Aignan (Loir-et-Cher). Okapi",
+      "width": 1920,
+      "height": 1282,
+      "box": [
+        0.217,
+        0.112,
+        0.777,
+        0.981
+      ]
+    },
+    "second": {
+      "alt": "Okapi stretching out its long blue tongue",
+      "author": "kaelin",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Okapi_tongue.jpg",
+      "title": "Okapi tongue",
+      "width": 1920,
+      "height": 1280
+    }
+  }
+}

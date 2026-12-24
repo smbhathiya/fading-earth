@@ -1,0 +1,73 @@
+{
+  "name": "Addax",
+  "latin": "Addax nasomaculatus",
+  "group": "Mammal",
+  "status": "Critically Endangered",
+  "figure": "Fewer than 100",
+  "figureNote": "left in the last wild herds, 2023 study",
+  "count": 100,
+  "trend": "down",
+  "place": "Niger and Chad, Sahara",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Desert"
+  ],
+  "threats": [
+    "hunting",
+    "people"
+  ],
+  "range": [
+    [
+      16.5,
+      11.5,
+      260
+    ],
+    [
+      16.5,
+      17,
+      200
+    ]
+  ],
+  "size": "60 to 125 kg",
+  "sizeLabel": "Adult",
+  "line": "A desert antelope that can go most of its life without a drink.",
+  "life": "It gets nearly all its water from the plants it eats. Its coat turns white in summer to reflect heat, and broad hooves keep it from sinking in sand.",
+  "threat": "Hunting from vehicles emptied most of the Sahara. Oil work and armed conflict reached the last strongholds.",
+  "hope": "Captive-bred addax are going home. In one reserve in Chad, more than 150 now roam free, and others live in Tunisia and Morocco.",
+  "accent": "#e2c9a0",
+  "wiki": "https://en.wikipedia.org/wiki/Addax",
+  "photos": {
+    "hero": {
+      "alt": "Addax grazing on stony desert ground, long spiral horns raised",
+      "focal": [
+        0.72,
+        0.62
+      ],
+      "author": "HaytemBouchri93",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:A_big_male_Addax_showing_as_the_power_of_his_horns.jpg",
+      "title": "A big male Addax showing as the power of his horns",
+      "width": 1920,
+      "height": 1280,
+      "box": [
+        0.256,
+        0.115,
+        0.804,
+        0.875
+      ]
+    },
+    "second": {
+      "alt": "Two addax feeding under acacia trees",
+      "author": "Zachi Evenor",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Addax-1-Zachi-Evenor.jpg",
+      "title": "Addax-1-Zachi-Evenor",
+      "width": 2000,
+      "height": 1451
+    }
+  }
+}

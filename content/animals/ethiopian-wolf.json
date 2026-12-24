@@ -1,0 +1,80 @@
+{
+  "name": "Ethiopian wolf",
+  "latin": "Canis simensis",
+  "group": "Mammal",
+  "status": "Endangered",
+  "featured": 7,
+  "figure": "360 to 440",
+  "figureNote": "adults in the wild, 2011",
+  "count": 400,
+  "trend": "down",
+  "place": "Highlands of Ethiopia",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Mountain",
+    "Grassland"
+  ],
+  "threats": [
+    "habitat",
+    "disease"
+  ],
+  "range": [
+    [
+      6.9,
+      39.8,
+      90
+    ],
+    [
+      13.2,
+      38.2,
+      60
+    ],
+    [
+      10.6,
+      39.5,
+      50
+    ]
+  ],
+  "size": "14 to 19 kg",
+  "sizeLabel": "Adult male",
+  "line": "The rarest wild dog on Earth, found only on a few mountaintops.",
+  "life": "It lives above 3,000 metres on cold, open moorland. Packs share a territory and raise pups together, yet each wolf goes off alone to hunt the rodents that make up most of its food.",
+  "threat": "Farms and livestock keep moving uphill, and there is nowhere higher to go. Domestic dogs bring rabies and distemper, which can wipe out most of a pack in weeks.",
+  "hope": "More than half of all Ethiopian wolves live in the Bale Mountains. Packs there recovered within about a decade of a severe rabies outbreak.",
+  "accent": "#e08a4c",
+  "wiki": "https://en.wikipedia.org/wiki/Ethiopian_wolf",
+  "photos": {
+    "hero": {
+      "alt": "Ethiopian wolf resting among pale highland shrubs, ears raised",
+      "focal": [
+        0.59,
+        0.35
+      ],
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_wolf_(Canis_simensis_citernii)_2.jpg",
+      "title": "Ethiopian wolf (Canis simensis citernii) 2",
+      "width": 2560,
+      "height": 1661,
+      "box": [
+        0.119,
+        0.167,
+        0.696,
+        0.788
+      ]
+    },
+    "second": {
+      "alt": "Ethiopian wolf walking across the Sanetti Plateau",
+      "author": "Richard Mortel from Riyadh, Saudi Arabia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_wolf,_Sanetti_Plateau,_Bale_Mountains_National_Park_(6)_(cropped).jpg",
+      "title": "Ethiopian wolf, Sanetti Plateau, Bale Mountains National Park (6) (cropped)",
+      "width": 2000,
+      "height": 1274
+    }
+  }
+}

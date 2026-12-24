@@ -1,0 +1,94 @@
+{
+  "name": "Chimpanzee",
+  "latin": "Pan troglodytes",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "172,700 to 299,700",
+  "figureNote": "in the wild",
+  "count": 236000,
+  "trend": "down",
+  "change": {
+    "dir": "down",
+    "from": "About 1 million",
+    "fromYear": "Early 1900s",
+    "to": "172,700 to 299,700",
+    "toYear": "Recent estimate",
+    "low": 236000,
+    "high": 1000000
+  },
+  "place": "West, central and east Africa",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Forest",
+    "Savanna"
+  ],
+  "threats": [
+    "habitat",
+    "hunting",
+    "disease"
+  ],
+  "range": [
+    [
+      0.5,
+      13,
+      480
+    ],
+    [
+      2.5,
+      24,
+      480
+    ],
+    [
+      8,
+      -10,
+      330
+    ],
+    [
+      -4.7,
+      29.7,
+      120
+    ]
+  ],
+  "size": "30 to 40 kg",
+  "sizeLabel": "Average adult",
+  "line": "Our closest living relative, along with the bonobo.",
+  "life": "Communities have their own customs: some crack nuts with stones, others fish for termites. Mothers care for each young one for years.",
+  "threat": "Forest is cleared for farms and mines. Chimpanzees are hunted for meat and catch respiratory diseases from people.",
+  "hope": "Protected parks such as Gombe, studied since 1960, show that communities can last where forest and people are both looked after.",
+  "accent": "#c79a76",
+  "wiki": "https://en.wikipedia.org/wiki/Chimpanzee",
+  "photos": {
+    "hero": {
+      "alt": "Female chimpanzee and infant feeding among ripe fruit",
+      "focal": [
+        0.42,
+        0.42
+      ],
+      "author": "Alain Houle (Harvard University)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Adult_female_and_infant_wild_chimpanzees_feeding_on_Ficus_sur.jpeg",
+      "title": "Adult female and infant wild chimpanzees feeding on Ficus sur",
+      "width": 1920,
+      "height": 1341,
+      "box": [
+        0.042,
+        0.019,
+        0.979,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Chimpanzees grooming each other on the forest floor",
+      "author": "Ikiwaner",
+      "license": "GFDL 1.2",
+      "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+      "page": "https://commons.wikimedia.org/wiki/File:Gombe_Stream_NP_gegenseitiges_Lausen.jpg",
+      "title": "Gombe Stream NP gegenseitiges Lausen",
+      "width": 1920,
+      "height": 1280
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Axolotl",
+  "latin": "Ambystoma mexicanum",
+  "group": "Amphibian",
+  "status": "Critically Endangered",
+  "figure": "50 to 1,000",
+  "figureNote": "adults in the wild",
+  "count": 525,
+  "trend": "down",
+  "change": {
+    "dir": "down",
+    "from": "6,000 per sq km",
+    "fromYear": "1998",
+    "to": "100 per sq km",
+    "toYear": "2008",
+    "low": 100,
+    "high": 6000
+  },
+  "place": "Canals of Xochimilco, Mexico City",
+  "regions": [
+    "North America"
+  ],
+  "habitats": [
+    "Freshwater"
+  ],
+  "threats": [
+    "habitat",
+    "invasive"
+  ],
+  "range": [
+    [
+      19.27,
+      -99.1,
+      60
+    ]
+  ],
+  "size": "15 to 45 cm",
+  "sizeLabel": "Length",
+  "line": "Famous in tanks around the world, almost gone from its only home.",
+  "life": "It never grows up in the way other salamanders do, keeping its feathery gills and living underwater for life. It can regrow lost legs and even parts of its heart.",
+  "threat": "Mexico City has drained and polluted its lakes. Introduced tilapia and carp eat its eggs and young.",
+  "hope": "Farmers in Xochimilco are restoring canals and closing them to introduced fish, giving axolotls clean water to return to.",
+  "accent": "#e59a9c",
+  "wiki": "https://en.wikipedia.org/wiki/Axolotl",
+  "photos": {
+    "hero": {
+      "alt": "Close view of a dark wild-type axolotl's head and feathery gills",
+      "focal": [
+        0.5,
+        0.4
+      ],
+      "author": "Andrea massagli",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Axolot%27s_head_(Ambystoma_mexicanum).jpg",
+      "title": "Axolot's head (Ambystoma mexicanum)",
+      "width": 2560,
+      "height": 1443,
+      "box": [
+        0.151,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Pale axolotls resting among water plants",
+      "author": "ZeWrestler",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_at_Vancouver_Aquarium.jpg",
+      "title": "Ambystoma mexicanum at Vancouver Aquarium",
+      "width": 2000,
+      "height": 1368
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Asian elephant",
+  "latin": "Elephas maximus",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "48,300 to 51,700",
+  "figureNote": "in the wild, rounded",
+  "count": 50000,
+  "trend": "down",
+  "place": "India and southeast Asia",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest",
+    "Grassland"
+  ],
+  "threats": [
+    "habitat",
+    "people",
+    "hunting"
+  ],
+  "range": [
+    [
+      12,
+      76.6,
+      260
+    ],
+    [
+      26.5,
+      92.5,
+      260
+    ],
+    [
+      7.3,
+      81,
+      130
+    ],
+    [
+      15,
+      100,
+      230
+    ],
+    [
+      -2,
+      103,
+      230
+    ]
+  ],
+  "size": "2 to 5 tonnes",
+  "sizeLabel": "Adult",
+  "line": "Worshipped, worked and crowded out.",
+  "life": "Related females travel together under the oldest. They recognise themselves in mirrors, use branches as tools and eat around 150 kg of plants a day.",
+  "threat": "Farms, rail lines and towns now cross old elephant routes. People and elephants are both killed where the two meet.",
+  "hope": "India holds well over half of them, and protected corridors there reconnect forests so that herds can move without crossing villages.",
+  "accent": "#b7a594",
+  "wiki": "https://en.wikipedia.org/wiki/Asian_elephant",
+  "photos": {
+    "hero": {
+      "alt": "Asian elephant wading in a river, trunk curled",
+      "focal": [
+        0.58,
+        0.35
+      ],
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Asian_elephant_walking_in_Tad_Lo_river_at_golden_hour,_Bolaven_Plateau,_Laos.jpg",
+      "title": "Asian elephant walking in Tad Lo river at golden hour, Bolaven Plateau, Laos",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.181,
+        0.144,
+        0.778,
+        0.916
+      ]
+    },
+    "second": {
+      "alt": "Family of Asian elephants gathered at the water with a calf",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_elephant_(Elephas_maximus_maximus)_female_and_young_1.jpg",
+      "title": "Sri Lankan elephant (Elephas maximus maximus) female and young 1",
+      "width": 1920,
+      "height": 1395
+    }
+  }
+}

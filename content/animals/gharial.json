@@ -1,0 +1,78 @@
+{
+  "name": "Gharial",
+  "latin": "Gavialis gangeticus",
+  "group": "Reptile",
+  "status": "Critically Endangered",
+  "figure": "About 600",
+  "figureNote": "mature adults in the wild, 2019",
+  "count": 600,
+  "trend": "down",
+  "place": "Rivers of northern India and Nepal",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Freshwater"
+  ],
+  "threats": [
+    "habitat",
+    "fishing"
+  ],
+  "range": [
+    [
+      26.5,
+      79,
+      210
+    ],
+    [
+      27.6,
+      83.8,
+      110
+    ],
+    [
+      28.5,
+      81.2,
+      80
+    ]
+  ],
+  "size": "3 to 6 m",
+  "sizeLabel": "Adult male",
+  "line": "A crocodilian built for nothing but catching fish.",
+  "life": "Its long, thin snout holds 110 sharp teeth and sweeps sideways through the water. Males grow a round knob on the nose that they use to buzz and blow bubbles.",
+  "threat": "Dams, sand mining and riverside farming have taken its rivers and nesting banks. Many drown in fishing nets.",
+  "hope": "The protected National Chambal Sanctuary holds the largest group, and young hatched in captivity have been released there for decades.",
+  "accent": "#b9b08a",
+  "wiki": "https://en.wikipedia.org/wiki/Gharial",
+  "photos": {
+    "hero": {
+      "alt": "Gharial at the water's edge with long thin jaws wide open",
+      "focal": [
+        0.42,
+        0.45
+      ],
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_female_head.jpg",
+      "title": "Gharial (Gavialis gangeticus) female head",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.087,
+        0.235,
+        1.0,
+        0.796
+      ]
+    },
+    "second": {
+      "alt": "Male gharial lying in shallow water",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_male.jpg",
+      "title": "Gharial (Gavialis gangeticus) male",
+      "width": 1920,
+      "height": 1280
+    }
+  }
+}

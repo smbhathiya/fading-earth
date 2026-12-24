@@ -1,0 +1,93 @@
+{
+  "name": "Black rhino",
+  "latin": "Diceros bicornis",
+  "group": "Mammal",
+  "status": "Critically Endangered",
+  "featured": 6,
+  "figure": "3,142",
+  "figureNote": "mature adults in the wild, IUCN estimate",
+  "count": 3142,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "Under 2,500",
+    "fromYear": "Early 1990s",
+    "to": "About 5,500",
+    "toYear": "2009",
+    "low": 2500,
+    "high": 5500
+  },
+  "place": "Eastern and southern Africa",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Savanna"
+  ],
+  "threats": [
+    "hunting",
+    "trade"
+  ],
+  "range": [
+    [
+      -20,
+      16,
+      280
+    ],
+    [
+      -27.5,
+      31.5,
+      200
+    ],
+    [
+      -1.5,
+      37.5,
+      230
+    ],
+    [
+      -18.5,
+      29,
+      170
+    ]
+  ],
+  "size": "800 to 1,400 kg",
+  "sizeLabel": "Adult",
+  "line": "Hunted from 70,000 to under 2,500 within a human lifetime.",
+  "life": "A browser rather than a grazer, it uses a hooked upper lip to pull leaves and twigs from bushes. For all its weight it can run at up to 55 km/h.",
+  "threat": "Poaching for horn, which is made of keratin, the same material as fingernails. One subspecies, the western black rhino, is already gone.",
+  "hope": "Guarded reserves and moving rhinos to safer ground have brought numbers back up from the low point of the early 1990s.",
+  "accent": "#c9a58a",
+  "wiki": "https://en.wikipedia.org/wiki/Black_rhinoceros",
+  "photos": {
+    "hero": {
+      "alt": "Female black rhino standing in long green grass, facing the camera",
+      "focal": [
+        0.56,
+        0.36
+      ],
+      "author": "Zammerman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Black_rhino_female_nairobi.jpg",
+      "title": "Black rhino female nairobi",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.0,
+        0.125,
+        0.708,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Black rhino walking in profile in Etosha, Namibia",
+      "author": "Yathin S Krishnappa",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Diceros_bicornis_-_profile_-_Etosha_2014.jpg",
+      "title": "Diceros bicornis - profile - Etosha 2014",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

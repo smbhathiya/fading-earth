@@ -1,0 +1,71 @@
+{
+  "name": "Panamanian golden frog",
+  "short": "Golden frog",
+  "latin": "Atelopus zeteki",
+  "group": "Amphibian",
+  "status": "Critically Endangered",
+  "figure": "Possibly none",
+  "figureNote": "in the wild, where it may be gone since 2007",
+  "count": 0,
+  "trend": "unknown",
+  "place": "Mountain streams of central Panama",
+  "regions": [
+    "North America"
+  ],
+  "habitats": [
+    "Forest",
+    "Freshwater"
+  ],
+  "threats": [
+    "disease",
+    "trade",
+    "habitat"
+  ],
+  "range": [
+    [
+      8.6,
+      -80.1,
+      60
+    ]
+  ],
+  "size": "3.5 to 6.3 cm",
+  "sizeLabel": "Length",
+  "line": "Panama's symbol of good luck may live only in captivity.",
+  "life": "It waves its hands to signal over the noise of streams. Its skin carries a strong poison, which its bright colour warns about.",
+  "threat": "A fungus that attacks amphibian skin swept through its streams. Collectors had already taken many.",
+  "hope": "Zoos and a rescue centre in Panama keep a healthy breeding population while researchers look for a way to beat the fungus.",
+  "accent": "#f2b632",
+  "wiki": "https://en.wikipedia.org/wiki/Panamanian_golden_frog",
+  "photos": {
+    "hero": {
+      "alt": "Bright yellow Panamanian golden frog climbing over a log",
+      "focal": [
+        0.4,
+        0.24
+      ],
+      "author": "Brian Gratwicke",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2022-01-23_Panamanian_Golden_Frog.jpg",
+      "title": "2022-01-23 Panamanian Golden Frog",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.201,
+        0.114,
+        0.953,
+        0.873
+      ]
+    },
+    "second": {
+      "alt": "Pair of spotted Panamanian golden frogs on moss",
+      "author": "Brian Gratwicke",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Atelopus_zeteki_mating.jpg",
+      "title": "Atelopus zeteki mating",
+      "width": 1920,
+      "height": 1280
+    }
+  }
+}

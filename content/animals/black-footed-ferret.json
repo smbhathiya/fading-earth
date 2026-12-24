@@ -1,0 +1,78 @@
+{
+  "name": "Black-footed ferret",
+  "latin": "Mustela nigripes",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "About 496",
+  "figureNote": "in the wild, 2026",
+  "count": 496,
+  "trend": "down",
+  "place": "Great Plains, USA",
+  "regions": [
+    "North America"
+  ],
+  "habitats": [
+    "Grassland"
+  ],
+  "threats": [
+    "disease",
+    "habitat"
+  ],
+  "range": [
+    [
+      43.8,
+      -102,
+      260
+    ],
+    [
+      35.6,
+      -112.8,
+      120
+    ],
+    [
+      42.2,
+      -106,
+      130
+    ]
+  ],
+  "size": "650 to 1,400 g",
+  "sizeLabel": "Adult",
+  "line": "Declared extinct in 1979, then found again by a ranch dog.",
+  "life": "It lives in prairie dog burrows and eats almost nothing but prairie dogs. It sleeps for most of the day and hunts underground at night.",
+  "threat": "Plague carried by fleas kills both ferrets and prairie dogs. Prairie dogs have also been poisoned across most of their old range.",
+  "hope": "The last known animals were captured by 1987 to start a breeding programme. Their descendants now live wild again in several states.",
+  "accent": "#d9bd8f",
+  "wiki": "https://en.wikipedia.org/wiki/Black-footed_ferret",
+  "photos": {
+    "hero": {
+      "alt": "Black-footed ferret looking out of a burrow",
+      "focal": [
+        0.42,
+        0.55
+      ],
+      "author": "Unknown",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Southdakota2008_860.jpg",
+      "title": "Southdakota2008 860",
+      "width": 1920,
+      "height": 1440,
+      "box": [
+        0.114,
+        0.41,
+        0.506,
+        0.822
+      ]
+    },
+    "second": {
+      "alt": "Young black-footed ferret in dry grass",
+      "author": "USFWS Mountain-Prairie",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Black-footed_Ferret_Kit_(16110250757).jpg",
+      "title": "Black-footed Ferret Kit (16110250757)",
+      "width": 1920,
+      "height": 1238
+    }
+  }
+}

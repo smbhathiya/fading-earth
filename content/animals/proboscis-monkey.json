@@ -1,0 +1,74 @@
+{
+  "name": "Proboscis monkey",
+  "latin": "Nasalis larvatus",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "Down over 50%",
+  "figureNote": "in under 40 years, to 2008",
+  "count": null,
+  "trend": "down",
+  "place": "Borneo",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest",
+    "Wetland"
+  ],
+  "threats": [
+    "habitat",
+    "hunting"
+  ],
+  "range": [
+    [
+      1,
+      113.5,
+      430
+    ],
+    [
+      5.5,
+      118,
+      130
+    ]
+  ],
+  "size": "16 to 22 kg",
+  "sizeLabel": "Adult male",
+  "line": "The bigger the nose, the louder the call.",
+  "life": "It lives along rivers and in mangroves, feeding on leaves, seeds and unripe fruit. It swims well, helped by partly webbed feet, and leaps into water from branches.",
+  "threat": "Riverside forest is the first to be cleared for palm oil and logging. It is also hunted for food and traditional medicine.",
+  "hope": "Sanctuaries on the Kinabatangan River in Sabah protect the forest edge that whole groups return to every evening.",
+  "accent": "#e8925c",
+  "wiki": "https://en.wikipedia.org/wiki/Proboscis_monkey",
+  "photos": {
+    "hero": {
+      "alt": "Male proboscis monkey with a long hanging nose",
+      "focal": [
+        0.5,
+        0.42
+      ],
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Proboscis_monkey_(Nasalis_larvatus)_male_head.jpg",
+      "title": "Proboscis monkey (Nasalis larvatus) male head",
+      "width": 1920,
+      "height": 1280,
+      "box": [
+        0.361,
+        0.109,
+        1.0,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Three proboscis monkeys leaping between trees",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Proboscis_monkey_(Nasalis_larvatus)_composite.jpg",
+      "title": "Proboscis monkey (Nasalis larvatus) composite",
+      "width": 1920,
+      "height": 1242
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Hawksbill turtle",
+  "latin": "Eretmochelys imbricata",
+  "group": "Reptile",
+  "status": "Critically Endangered",
+  "featured": 5,
+  "figure": "Down 80%",
+  "figureNote": "worldwide over three generations",
+  "count": null,
+  "trend": "down",
+  "place": "Tropical reefs around the world",
+  "regions": [
+    "Oceans"
+  ],
+  "habitats": [
+    "Reef",
+    "Ocean"
+  ],
+  "threats": [
+    "trade",
+    "fishing",
+    "climate"
+  ],
+  "range": [
+    [
+      18,
+      -75,
+      350
+    ],
+    [
+      -5,
+      55,
+      350
+    ],
+    [
+      -10,
+      143,
+      350
+    ],
+    [
+      10,
+      120,
+      300
+    ],
+    [
+      24,
+      53,
+      200
+    ]
+  ],
+  "sea": true,
+  "size": "About 80 kg",
+  "sizeLabel": "Adult",
+  "line": "Killed by the million for the shell on its back.",
+  "life": "Its narrow beak reaches into cracks in the reef for sponges, which keeps them from crowding out coral. Females return to land only to nest.",
+  "threat": "The tortoiseshell trade is illegal between countries but still goes on. Fishing nets, egg collecting and damaged reefs do the rest.",
+  "hope": "Where nesting beaches are guarded, numbers can turn. Cousine Island in the Seychelles is already seeing some recovery.",
+  "accent": "#6fc3b4",
+  "wiki": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle",
+  "photos": {
+    "hero": {
+      "alt": "Hawksbill turtle swimming beside a dark reef wall",
+      "focal": [
+        0.4,
+        0.42
+      ],
+      "author": "Thierry Caro",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Eretmochelys-imbricata-K%C3%A9lonia-2.JPG",
+      "title": "Eretmochelys-imbricata-Kélonia-2",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.155,
+        0.133,
+        0.912,
+        0.879
+      ]
+    },
+    "second": {
+      "alt": "Close view of a hawksbill turtle's patterned head and beak",
+      "author": "(c) cello caruso-turiello, some rights reserved (CC BY)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hawksbill_Sea_Turtle,_Hawaii,_US_imported_from_iNaturalist_photo_458776813.jpg",
+      "title": "Hawksbill Sea Turtle, Hawaii, US imported from iNaturalist photo 458776813",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

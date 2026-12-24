@@ -1,0 +1,78 @@
+{
+  "name": "Philippine eagle",
+  "latin": "Pithecophaga jefferyi",
+  "group": "Bird",
+  "status": "Critically Endangered",
+  "figure": "180 to 500",
+  "figureNote": "thought to survive in the wild, IUCN",
+  "count": 340,
+  "trend": "down",
+  "place": "Four islands in the Philippines",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "habitat",
+    "hunting"
+  ],
+  "range": [
+    [
+      7.5,
+      125.2,
+      190
+    ],
+    [
+      16.8,
+      121.8,
+      150
+    ],
+    [
+      12,
+      125,
+      90
+    ]
+  ],
+  "size": "86 to 102 cm",
+  "sizeLabel": "Length",
+  "line": "One of the largest eagles alive, with a mane like a lion.",
+  "life": "It hunts from perch to perch through tall rainforest, taking flying lemurs, monkeys and snakes. A pair usually raises a single chick every two years.",
+  "threat": "Old forest is being cleared for farms and logging, and each pair needs a very large area of it. Eagles are still shot.",
+  "hope": "The Philippine Eagle Center in Davao breeds the birds and works with communities that live beside nest sites.",
+  "accent": "#c8a27a",
+  "wiki": "https://en.wikipedia.org/wiki/Philippine_eagle",
+  "photos": {
+    "hero": {
+      "alt": "Philippine eagle standing on a post, head turned",
+      "focal": [
+        0.5,
+        0.262
+      ],
+      "author": "RoyKabanlit",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Philippine_Eagle_at_the_Philippine_Eagle_Center_001.jpg",
+      "title": "Philippine Eagle at the Philippine Eagle Center 001",
+      "width": 1843,
+      "height": 1613,
+      "box": [
+        0.317,
+        0.152,
+        0.611,
+        0.862
+      ]
+    },
+    "second": {
+      "alt": "Philippine eagle perched on a branch",
+      "author": "Constantine Agustin from Manila, Philippines",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pithecophaga_jefferyi_-Philippine_Eagle_Center,_Davao_City,_Philippines-8a.jpg",
+      "title": "Pithecophaga jefferyi -Philippine Eagle Center, Davao City, Philippines-8a",
+      "width": 1920,
+      "height": 1440
+    }
+  }
+}

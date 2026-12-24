@@ -1,0 +1,83 @@
+{
+  "name": "Grévy's zebra",
+  "latin": "Equus grevyi",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "About 2,250",
+  "figureNote": "in the wild, 2020",
+  "count": 2250,
+  "trend": "steady",
+  "change": {
+    "dir": "down",
+    "from": "15,000",
+    "fromYear": "1970s",
+    "to": "About 2,250",
+    "toYear": "2020",
+    "low": 2250,
+    "high": 15000
+  },
+  "place": "Kenya and Ethiopia",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Savanna"
+  ],
+  "threats": [
+    "habitat",
+    "hunting",
+    "disease"
+  ],
+  "range": [
+    [
+      1.2,
+      37.6,
+      210
+    ],
+    [
+      8.9,
+      40,
+      70
+    ]
+  ],
+  "size": "350 to 450 kg",
+  "sizeLabel": "Adult",
+  "line": "The largest wild horse relative, in the thinnest stripes.",
+  "life": "It lives in dry grassland and can go days without water. Unlike other zebras it forms no lasting herds, and males hold large territories.",
+  "threat": "Livestock compete for grass and water. It was once hunted heavily for its skin, and anthrax outbreaks have killed many since.",
+  "hope": "Herders in northern Kenya are employed as scouts to monitor and protect zebras on land they share.",
+  "accent": "#cfc8bb",
+  "wiki": "https://en.wikipedia.org/wiki/Gr%C3%A9vy%27s_zebra",
+  "photos": {
+    "hero": {
+      "alt": "Grévy's zebra facing the camera, showing its narrow stripes",
+      "focal": [
+        0.3,
+        0.4
+      ],
+      "author": "safaritravelplus",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Grevy%E2%80%99s_Zebra.jpg",
+      "title": "Grevy’s Zebra",
+      "width": 2560,
+      "height": 2409,
+      "box": [
+        0.033,
+        0.024,
+        0.94,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Grévy's zebras in dry scrub",
+      "author": "\"Daniel Fafard (Dreamdan)\"",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Zebre_grevy.jpg",
+      "title": "Zebre grevy",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Mountain gorilla",
+  "latin": "Gorilla beringei beringei",
+  "group": "Mammal",
+  "status": "Endangered",
+  "featured": 4,
+  "figure": "1,063",
+  "figureNote": "estimated in the wild, 2019",
+  "count": 1063,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "254 in the Virungas",
+    "fromYear": "1981",
+    "to": "480 in the Virungas",
+    "toYear": "2010",
+    "low": 254,
+    "high": 480
+  },
+  "place": "Uganda, Rwanda and DR Congo",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Mountain",
+    "Forest"
+  ],
+  "threats": [
+    "disease",
+    "hunting",
+    "people"
+  ],
+  "range": [
+    [
+      -1.45,
+      29.5,
+      60
+    ],
+    [
+      -1,
+      29.7,
+      45
+    ]
+  ],
+  "size": "120 to 191 kg",
+  "sizeLabel": "Adult male",
+  "line": "One of the few great apes whose numbers are going up.",
+  "life": "Families live in misty forest on the slopes of old volcanoes, usually led by one silverback. They spend much of the day eating leaves, stems and roots.",
+  "threat": "Snares set for other animals, diseases caught from people, and the pressure of farms and conflict around a very small area of forest.",
+  "hope": "The Virunga population fell to 254 in 1981 and had reached 480 by 2010. Rangers, vets and carefully limited tourism made the difference.",
+  "accent": "#a8c46a",
+  "wiki": "https://en.wikipedia.org/wiki/Mountain_gorilla",
+  "photos": {
+    "hero": {
+      "alt": "Mountain gorilla holding leaves to its mouth, surrounded by vines",
+      "focal": [
+        0.48,
+        0.42
+      ],
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_eating.jpg",
+      "title": "Mountain gorilla (Gorilla beringei beringei) eating",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.068,
+        0.109,
+        0.821,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Close portrait of a female mountain gorilla eating a root",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_female_eating_root.jpg",
+      "title": "Mountain gorilla (Gorilla beringei beringei) female eating root",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

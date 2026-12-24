@@ -1,0 +1,79 @@
+{
+  "name": "African wild dog",
+  "latin": "Lycaon pictus",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "About 1,400",
+  "figureNote": "mature adults, among 6,600 adult dogs",
+  "count": 1400,
+  "trend": "down",
+  "place": "Southern and eastern Africa",
+  "regions": [
+    "Africa"
+  ],
+  "habitats": [
+    "Savanna"
+  ],
+  "threats": [
+    "habitat",
+    "disease",
+    "people"
+  ],
+  "range": [
+    [
+      -19.5,
+      23.5,
+      480
+    ],
+    [
+      -8.5,
+      35.5,
+      330
+    ],
+    [
+      1,
+      37.5,
+      190
+    ]
+  ],
+  "size": "18 to 28 kg",
+  "sizeLabel": "Adult",
+  "line": "Every coat is different, and every meal is shared.",
+  "life": "Packs hunt together at a steady run and feed pups first. They have been seen sneezing to vote on whether to set off.",
+  "threat": "Each pack roams a huge area, so fences, roads and farms cut populations apart. Rabies and distemper spread from domestic dogs.",
+  "hope": "Reserves in South Africa move packs between fenced parks to keep them breeding, and dogs have been returned to parks in Mozambique and Malawi.",
+  "accent": "#d9a35b",
+  "wiki": "https://en.wikipedia.org/wiki/African_wild_dog",
+  "photos": {
+    "hero": {
+      "alt": "African wild dog with round ears standing on sand, facing the camera",
+      "focal": [
+        0.51,
+        0.33
+      ],
+      "author": "Brendan Ihmig",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:West_African_Wild_Dog.jpg",
+      "title": "West African Wild Dog",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.418,
+        0.155,
+        0.892,
+        0.984
+      ]
+    },
+    "second": {
+      "alt": "African wild dogs playing on red sand",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:African_wild_dog_(Lycaon_pictus_pictus)_play_fighting.jpg",
+      "title": "African wild dog (Lycaon pictus pictus) play fighting",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

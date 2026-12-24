@@ -1,0 +1,78 @@
+{
+  "name": "Amur leopard",
+  "latin": "Panthera pardus orientalis",
+  "group": "Mammal",
+  "status": "Critically Endangered",
+  "featured": 2,
+  "figure": "About 130",
+  "figureNote": "adults and sub-adults in the wild, 2023",
+  "count": 130,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "19 to 26",
+    "fromYear": "2007",
+    "to": "About 130",
+    "toYear": "2023",
+    "low": 26,
+    "high": 130
+  },
+  "place": "Russian Far East and northeast China",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "hunting",
+    "habitat"
+  ],
+  "range": [
+    [
+      43.2,
+      131.2,
+      130
+    ]
+  ],
+  "size": "32 to 48 kg",
+  "sizeLabel": "Adult male",
+  "line": "A leopard built for snow, living along a single stretch of border.",
+  "life": "Most leopards live in heat. This one lives through long northern winters, in the temperate forest where Russia meets China. It hunts alone, mostly deer, and carries a paler, thicker coat than its African relatives.",
+  "threat": "Poaching, both of the leopards and of the deer they eat, along with logging and forest fires. With so few animals left, inbreeding is a danger of its own.",
+  "hope": "In 2007 only 19 to 26 were thought to survive. Protected land on both sides of the border has helped the count rise about fivefold since then.",
+  "accent": "#e9b368",
+  "wiki": "https://en.wikipedia.org/wiki/Amur_leopard",
+  "photos": {
+    "hero": {
+      "alt": "Amur leopard in profile, face lit from the side against dark forest",
+      "focal": [
+        0.32,
+        0.45
+      ],
+      "author": "Heather Smithers",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Amur_Leopard_(46872839114).jpg",
+      "title": "Amur Leopard (46872839114)",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.168,
+        0.048,
+        1.0,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Amur leopard looking out from shade, half its face in sunlight",
+      "author": "Spencer Wright from North Walsham, England",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Amur_Leopard_(Panthera_pardus),_Colchester_Zoo_(6112672273).jpg",
+      "title": "Amur Leopard (Panthera pardus), Colchester Zoo (6112672273)",
+      "width": 2000,
+      "height": 1475
+    }
+  }
+}

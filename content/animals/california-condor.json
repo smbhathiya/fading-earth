@@ -1,0 +1,86 @@
+{
+  "name": "California condor",
+  "latin": "Gymnogyps californianus",
+  "group": "Bird",
+  "status": "Critically Endangered",
+  "figure": "607",
+  "figureNote": "alive, including birds in captivity, December 2025",
+  "count": 607,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "27",
+    "fromYear": "1987",
+    "to": "607",
+    "toYear": "2025",
+    "low": 27,
+    "high": 607
+  },
+  "place": "California, Arizona, Utah and Baja California",
+  "regions": [
+    "North America"
+  ],
+  "habitats": [
+    "Mountain"
+  ],
+  "threats": [
+    "poison"
+  ],
+  "range": [
+    [
+      35.5,
+      -119.8,
+      230
+    ],
+    [
+      36.4,
+      -112.4,
+      170
+    ],
+    [
+      31,
+      -115.5,
+      90
+    ]
+  ],
+  "size": "Up to 3 m",
+  "sizeLabel": "Wingspan",
+  "line": "Every last wild one was caught in 1987 to save the species.",
+  "life": "It soars for hours on rising air in search of large dead animals. A pair raises one chick at a time, and birds can live to about 60.",
+  "threat": "Condors swallow fragments of lead bullets left in carcasses. Lead poisoning is their most common cause of death in the wild.",
+  "hope": "Just 27 were alive in 1987. Birds bred in zoos have been released since 1992, and wild pairs are raising chicks again.",
+  "accent": "#e0906b",
+  "wiki": "https://en.wikipedia.org/wiki/California_condor",
+  "photos": {
+    "hero": {
+      "alt": "Young California condor in profile on a lichen-covered rock",
+      "focal": [
+        0.65,
+        0.22
+      ],
+      "author": "(c) Rick Mandel, some rights reserved (CC BY)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:California_Condor,_San_Benito_County,_CA,_USA_imported_from_iNaturalist_photo_7610686.jpg",
+      "title": "California Condor, San Benito County, CA, USA imported from iNaturalist photo 7610686",
+      "width": 2048,
+      "height": 1685,
+      "box": [
+        0.098,
+        0.142,
+        0.752,
+        0.905
+      ]
+    },
+    "second": {
+      "alt": "California condors gathered on a cliff, wings spread",
+      "author": "Clendenen, David",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "page": "https://commons.wikimedia.org/wiki/File:California-Condor.jpg",
+      "title": "California-Condor",
+      "width": 2000,
+      "height": 1327
+    }
+  }
+}

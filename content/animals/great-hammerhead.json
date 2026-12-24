@@ -1,0 +1,89 @@
+{
+  "name": "Great hammerhead",
+  "latin": "Sphyrna mokarran",
+  "group": "Fish",
+  "status": "Critically Endangered",
+  "figure": "Down 80%",
+  "figureNote": "off west Africa in 25 years",
+  "count": null,
+  "trend": "down",
+  "place": "Warm coasts around the world",
+  "regions": [
+    "Oceans"
+  ],
+  "habitats": [
+    "Ocean",
+    "Reef"
+  ],
+  "threats": [
+    "fishing"
+  ],
+  "range": [
+    [
+      25,
+      -79.5,
+      250
+    ],
+    [
+      -18,
+      147,
+      300
+    ],
+    [
+      12,
+      -18,
+      300
+    ],
+    [
+      20,
+      38,
+      250
+    ],
+    [
+      -15,
+      -148,
+      250
+    ]
+  ],
+  "sea": true,
+  "size": "3.5 to 4.6 m",
+  "sizeLabel": "Typical adult",
+  "line": "A wide head full of sensors, wanted for its fins.",
+  "life": "It sweeps its head over the seabed like a metal detector, picking up the faint electric signals of buried stingrays. It usually swims alone.",
+  "threat": "Its fins are among the most valuable in the trade. Hooked sharks often die from stress even when they are let go.",
+  "hope": "International trade has been controlled since 2014, and shark sanctuaries such as the Bahamas ban commercial shark fishing.",
+  "accent": "#7fa9c9",
+  "wiki": "https://en.wikipedia.org/wiki/Great_hammerhead",
+  "photos": {
+    "hero": {
+      "alt": "Great hammerhead seen from below against dark water",
+      "focal": [
+        0.72,
+        0.45
+      ],
+      "author": "Jim Capaldi from Springfield, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sphyrna_mokarran_camden.jpg",
+      "title": "Sphyrna mokarran camden",
+      "width": 1920,
+      "height": 1424,
+      "box": [
+        0.089,
+        0.148,
+        0.872,
+        0.906
+      ]
+    },
+    "second": {
+      "alt": "Diver beside a great hammerhead over pale sand",
+      "author": "Stevelaycock21",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Great_hammerhead_feeding,_Bimini.jpg",
+      "title": "Great hammerhead feeding, Bimini",
+      "width": 1920,
+      "height": 1280
+    }
+  }
+}

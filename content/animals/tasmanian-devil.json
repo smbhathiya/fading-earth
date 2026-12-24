@@ -1,0 +1,77 @@
+{
+  "name": "Tasmanian devil",
+  "latin": "Sarcophilus harrisii",
+  "group": "Mammal",
+  "status": "Endangered",
+  "figure": "10,000 to 15,000",
+  "figureNote": "in the wild, 2008",
+  "count": 12500,
+  "trend": "down",
+  "change": {
+    "dir": "down",
+    "from": "130,000 to 150,000",
+    "fromYear": "Mid-1990s",
+    "to": "10,000 to 15,000",
+    "toYear": "2008",
+    "low": 12500,
+    "high": 140000
+  },
+  "place": "Tasmania, Australia",
+  "regions": [
+    "Oceania"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "disease",
+    "people"
+  ],
+  "range": [
+    [
+      -42,
+      146.6,
+      150
+    ]
+  ],
+  "size": "6 to 8 kg",
+  "sizeLabel": "Average adult",
+  "line": "Losing to a cancer that spreads by biting.",
+  "life": "It is the largest meat-eating marsupial alive. It eats carcasses whole, bones and fur included, and gathers with others to feed in a chorus of screams.",
+  "threat": "A contagious face cancer first seen in 1996 passes between devils when they bite. Cars kill many that feed on roadkill.",
+  "hope": "Healthy devils are being bred on Maria Island and in zoos, and some wild ones have begun to resist the disease.",
+  "accent": "#d9756b",
+  "wiki": "https://en.wikipedia.org/wiki/Tasmanian_devil",
+  "photos": {
+    "hero": {
+      "alt": "Tasmanian devil standing in long grass and sniffing the air",
+      "focal": [
+        0.33,
+        0.36
+      ],
+      "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sarcophilus_harrisii_taranna.jpg",
+      "title": "Sarcophilus harrisii taranna",
+      "width": 1920,
+      "height": 1252,
+      "box": [
+        0.212,
+        0.251,
+        0.959,
+        0.827
+      ]
+    },
+    "second": {
+      "alt": "Tasmanian devil lying on the ground",
+      "author": "Wayne McLean ( jgritz)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tasmanian_Devil_resting.jpg",
+      "title": "Tasmanian Devil resting",
+      "width": 1920,
+      "height": 1275
+    }
+  }
+}

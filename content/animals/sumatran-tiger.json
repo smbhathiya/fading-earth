@@ -1,0 +1,75 @@
+{
+  "name": "Sumatran tiger",
+  "latin": "Panthera tigris sondaica",
+  "group": "Mammal",
+  "status": "Critically Endangered",
+  "featured": 1,
+  "figure": "About 618",
+  "figureNote": "in the wild, give or take 290, 2017",
+  "count": 618,
+  "trend": "down",
+  "place": "Sumatra, Indonesia",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Forest"
+  ],
+  "threats": [
+    "habitat",
+    "hunting",
+    "trade"
+  ],
+  "range": [
+    [
+      -1.8,
+      101.6,
+      230
+    ],
+    [
+      3.8,
+      97.6,
+      150
+    ]
+  ],
+  "size": "100 to 140 kg",
+  "sizeLabel": "Adult male",
+  "line": "The last of Indonesia's island tigers.",
+  "life": "Among the smallest of living tigers, with stripes set close together for dense forest. It ranges from coastal lowlands to mountains above 3,000 metres.",
+  "threat": "Forest cleared for plantations splits tigers into small, separate groups. Snares and the illegal trade in skins and bones take many of the rest.",
+  "hope": "The tigers of Bali and Java are already extinct. On Sumatra, national parks such as Kerinci Seblat still hold breeding tigers, and they are the reason this one remains.",
+  "accent": "#f0913d",
+  "wiki": "https://en.wikipedia.org/wiki/Sumatran_tiger",
+  "photos": {
+    "hero": {
+      "alt": "Sumatran tiger facing the camera through green bamboo",
+      "focal": [
+        0.44,
+        0.42
+      ],
+      "author": "Seasoned Wedge",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Male_Sumatran_Tiger.jpg",
+      "title": "Male Sumatran Tiger",
+      "width": 2560,
+      "height": 1707,
+      "box": [
+        0.237,
+        0.0,
+        0.732,
+        1.0
+      ]
+    },
+    "second": {
+      "alt": "Sumatran tiger walking along a rock ledge",
+      "author": "Captain Herbert",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sumatran_Tiger_Berlin_Tierpark.jpg",
+      "title": "Sumatran Tiger Berlin Tierpark",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

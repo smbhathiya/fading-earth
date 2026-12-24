@@ -1,0 +1,81 @@
+{
+  "name": "Red panda",
+  "latin": "Ailurus fulgens",
+  "group": "Mammal",
+  "status": "Endangered",
+  "featured": 3,
+  "figure": "About 10,000",
+  "figureNote": "in the wild, and falling",
+  "count": 10000,
+  "trend": "down",
+  "place": "Eastern Himalayas and southwest China",
+  "regions": [
+    "Asia"
+  ],
+  "habitats": [
+    "Mountain",
+    "Forest"
+  ],
+  "threats": [
+    "habitat",
+    "trade",
+    "hunting"
+  ],
+  "range": [
+    [
+      27.6,
+      88,
+      200
+    ],
+    [
+      28.2,
+      96.5,
+      230
+    ],
+    [
+      30,
+      102.5,
+      200
+    ]
+  ],
+  "size": "3 to 15 kg",
+  "sizeLabel": "Adult",
+  "line": "Not a bear and not a raccoon. It has a family all to itself.",
+  "life": "It spends most of its life in trees, in cool mountain forest with bamboo underneath. Bamboo is nearly all it eats, and the long tail helps with balance and warmth.",
+  "threat": "Forest is being cut into patches too small to live in. Snares, dogs and the illegal pet and fur trades add to the losses.",
+  "hope": "In Nepal, community groups monitor and protect the forests red pandas use, many of which lie outside national parks.",
+  "accent": "#ef7f45",
+  "wiki": "https://en.wikipedia.org/wiki/Red_panda",
+  "photos": {
+    "hero": {
+      "alt": "Red panda standing on a sloping branch",
+      "focal": [
+        0.66,
+        0.32
+      ],
+      "author": "Mathias Appel",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg",
+      "title": "Red Panda (24986761703)",
+      "width": 2560,
+      "height": 1695,
+      "box": [
+        0.031,
+        0.164,
+        0.792,
+        0.857
+      ]
+    },
+    "second": {
+      "alt": "Two red panda cubs climbing a mossy tree",
+      "author": "Original: Ganga Raj Sunuwar Derivative work: UnpetitproleX",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Two_Red_Panda_Cubs_in_the_Tree_01.jpg",
+      "title": "Two Red Panda Cubs in the Tree 01",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}

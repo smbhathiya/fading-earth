@@ -1,0 +1,83 @@
+{
+  "name": "Kākāpō",
+  "latin": "Strigops habroptilus",
+  "group": "Bird",
+  "status": "Critically Endangered",
+  "figure": "325",
+  "figureNote": "alive, every one known by name, 2026",
+  "count": 325,
+  "trend": "up",
+  "change": {
+    "dir": "up",
+    "from": "51",
+    "fromYear": "1995",
+    "to": "325",
+    "toYear": "2026",
+    "low": 51,
+    "high": 325
+  },
+  "place": "Predator-free islands, New Zealand",
+  "regions": [
+    "Oceania"
+  ],
+  "habitats": [
+    "Forest",
+    "Island"
+  ],
+  "threats": [
+    "invasive",
+    "disease"
+  ],
+  "range": [
+    [
+      -46.8,
+      167.6,
+      90
+    ],
+    [
+      -45.9,
+      166.5,
+      60
+    ]
+  ],
+  "size": "Up to 4 kg",
+  "sizeLabel": "Adult male",
+  "line": "A parrot that cannot fly, climbs trees and lives for decades.",
+  "life": "It is active at night and freezes when alarmed, which worked well before cats and stoats arrived. It breeds only every few years, when rimu trees fruit heavily.",
+  "threat": "Introduced cats, stoats and rats wiped it out on the mainland. With so few birds, low fertility and disease are now the main dangers.",
+  "hope": "There were 51 in 1995. Moving every bird to guarded islands and tracking each one by radio has raised that more than sixfold.",
+  "accent": "#a9c35a",
+  "wiki": "https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D",
+  "photos": {
+    "hero": {
+      "alt": "Kākāpō named Sirocco among green leaves",
+      "focal": [
+        0.42,
+        0.36
+      ],
+      "author": "Department of Conservation",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kakapo_Sirocco_1.jpg",
+      "title": "Kakapo Sirocco 1",
+      "width": 2560,
+      "height": 1440,
+      "box": [
+        0.318,
+        0.161,
+        0.737,
+        0.862
+      ]
+    },
+    "second": {
+      "alt": "Close view of a kākāpō's whiskered face and beak",
+      "author": "Kimberley Collins",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:K%C4%81k%C4%81p%C5%8D_head.jpg",
+      "title": "Kākāpō head",
+      "width": 2000,
+      "height": 1333
+    }
+  }
+}
