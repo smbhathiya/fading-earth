@@ -57,10 +57,10 @@
       "width": 1600,
       "height": 1343,
       "cut": [
-        1149,
-        1390
+        871,
+        587
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Golden lion tamarin resting on a log, mane swept back",

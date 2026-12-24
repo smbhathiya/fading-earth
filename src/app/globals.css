@@ -69,6 +69,8 @@ main > .stage, main > div > .stage, main > .map { margin-top: 0; }
 /* Panels on a plain dark page have nothing behind them to blur, so they skip the cost. */
 .tally .glass, .fewest .glass, .pcard .glass, .cards .glass, .rows .glass, .why .glass, .change .glass, .stats .glass, .bars.glass, .table.glass, .crowd .glass, .versus .glass, .verdict, .acts .glass, .where .glass, .none { backdrop-filter: none; background-color: #131a27e0; }
 [data-lite] .glass { backdrop-filter: none; background-color: #0e1520eb; box-shadow: none; }
+[data-lite] .aura::before, [data-lite] .aura::after, [data-lite] .pcard::before, [data-lite] .versus-photo::before, [data-lite] .versus-photo::after { display: none; }
+[data-lite] .stage-canvas, [data-lite] .stage-still, [data-lite] .pcard img, [data-lite] .versus-photo img { filter: drop-shadow(0 0.9rem 1.1rem #00000099); }
 .round, .pill, .solid, .pick { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 2.9rem; border-radius: 3rem; text-decoration: none; line-height: 1.1; transition: background-color .2s, scale .2s; }
 .round { width: 2.9rem; padding: 0; flex: none; }
 .pill { padding: 0 1.4rem; font-weight: 500; }
@@ -136,9 +138,12 @@ body:has(dialog[open]) { overflow: hidden; }
   radial-gradient(60% 55% at 50% 46%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 72%),
   radial-gradient(45% 40% at 82% 12%, color-mix(in oklab, var(--accent) 16%, #4c6fae33), transparent 70%),
   radial-gradient(50% 45% at 10% 92%, color-mix(in oklab, var(--accent) 14%, #3c5a9a33), transparent 70%);
-  mask: linear-gradient(#000 72%, transparent); transition: --accent 1.2s; }
-.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0; }
-.stage-still { position: absolute; z-index: 2; inset: 14% 20% 16%; width: 60%; height: 70%; object-fit: contain; }
+  mask: linear-gradient(#000 72%, transparent); transition: --accent 1.2s; pointer-events: none; }
+.aura::before, .aura::after { content: ""; position: absolute; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; }
+.aura::before { width: min(62vw, 44rem); height: min(56vh, 36rem); top: 48%; background: radial-gradient(circle, color-mix(in oklab, var(--accent) 36%, transparent) 0%, transparent 70%); filter: blur(64px); opacity: .9; }
+.aura::after { width: min(46vw, 34rem); height: min(12vh, 7rem); top: 76%; background: radial-gradient(ellipse at center, #000000b8 0%, #00000044 50%, transparent 75%); filter: blur(28px); }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0; filter: drop-shadow(0 2rem 2.6rem #000000c4) drop-shadow(0 0.45rem 0.9rem #00000088) drop-shadow(0 0 2rem color-mix(in oklab, var(--accent) 32%, transparent)); }
+.stage-still { position: absolute; z-index: 2; inset: 14% 20% 16%; width: 60%; height: 70%; object-fit: contain; filter: drop-shadow(0 2rem 2.6rem #000000c4) drop-shadow(0 0.45rem 0.9rem #00000088) drop-shadow(0 0 2rem color-mix(in oklab, var(--accent) 32%, transparent)); }
 .is-wait .stage-still { opacity: 0; }
 .is-live .stage-canvas { opacity: 1; }
 .is-live .stage-still { visibility: hidden; }
@@ -225,12 +230,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .shelf { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding: .25rem max(var(--gap), calc((100vw - 118rem) / 2 + var(--gap))) 1.5rem; scrollbar-color: #ffffff40 transparent; scrollbar-width: thin; }
 .shelf .pcard { flex: none; width: clamp(15.5rem, 24vw, 21rem); scroll-snap-align: center; }
 .pcard { position: relative; border-radius: var(--panel); overflow: hidden; isolation: isolate; container-type: inline-size; background: radial-gradient(75% 48% at 50% 40%, color-mix(in oklab, var(--accent) 46%, transparent), transparent), linear-gradient(#141a26, #0b0f17); }
+.pcard::before { content: ""; position: absolute; inset: 8% 10% 34%; border-radius: 50%; background: radial-gradient(circle at 50% 48%, color-mix(in oklab, var(--accent) 42%, transparent) 0%, transparent 68%); filter: blur(28px); z-index: 0; pointer-events: none; }
 .pcard a { display: block; aspect-ratio: 18 / 24; text-decoration: none; }
-.pcard img { position: absolute; inset: 13% 5% auto; width: 90%; height: 54%; object-fit: contain; transition: scale .8s cubic-bezier(.2, .7, .2, 1); }
+.pcard img { position: absolute; z-index: 1; inset: 13% 5% auto; width: 90%; height: 54%; object-fit: contain; filter: drop-shadow(0 1.2rem 1.4rem #000000bd) drop-shadow(0 0.3rem 0.55rem #00000082) drop-shadow(0 0 1.25rem color-mix(in oklab, var(--accent) 30%, transparent)); transition: scale .8s cubic-bezier(.2, .7, .2, 1), filter .5s ease; }
 .pcard img.is-grounded { object-position: 50% 100%; }
 .pcard::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff24; pointer-events: none; }
 .pcard a:focus-visible { outline-offset: -4px; border-radius: inherit; }
-.pcard-text { position: absolute; inset: auto 0 0; padding: 2.5rem 1.25rem 1.2rem; background: linear-gradient(transparent, #0b0f17 34%); }
+.pcard-text { position: absolute; z-index: 2; inset: auto 0 0; padding: 2.5rem 1.25rem 1.2rem; background: linear-gradient(transparent, #0b0f17 34%); }
 .pcard h3 { font-size: clamp(1.15rem, 8.4cqi, 1.6rem); }
 .pcard p { line-height: 1.35; margin-top: .4rem; }
 .pcard .pcard-more { display: flex; flex-wrap: wrap; gap: .15rem 1rem; color: #d3d9e3; }
@@ -250,7 +256,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .cards .save { top: .4rem; right: .4rem; }
 }
 @media (max-width: 340px) { .cards, .four { grid-template-columns: 1fr; } }
-@media (hover: hover) { .pcard img { filter: drop-shadow(0 1rem 1.2rem #0007); } .pcard:hover img { scale: 1.05; } }
+@media (hover: hover) { .pcard:hover img { scale: 1.05; filter: drop-shadow(0 1.6rem 1.8rem #000000d0) drop-shadow(0 0.35rem 0.65rem #0000008c) drop-shadow(0 0 1.75rem color-mix(in oklab, var(--accent) 44%, transparent)); } }
 
 .earth { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; max-width: 118rem; margin-inline: auto; }
 .earth > .wrap { display: grid; gap: 1.2rem; justify-items: start; }
@@ -456,8 +462,10 @@ a.stat:hover { background-color: #ffffff1a; }
 .versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; width: 100%; }
 .versus[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .versus article { display: grid; gap: 1rem; align-content: start; min-width: 0; }
-.versus-photo { height: clamp(14rem, 32vw, 32rem); display: grid; place-items: end center; background: radial-gradient(50% 55% at 50% 55%, color-mix(in oklab, var(--accent) 36%, transparent), transparent); }
-.versus-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; min-height: 0; }
+.versus-photo { position: relative; isolation: isolate; height: clamp(14rem, 32vw, 32rem); display: grid; place-items: end center; background: radial-gradient(50% 55% at 50% 55%, color-mix(in oklab, var(--accent) 36%, transparent), transparent); }
+.versus-photo::before { content: ""; position: absolute; inset: 12% 10% 10%; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--accent) 34%, transparent) 0%, transparent 70%); filter: blur(42px); z-index: 0; pointer-events: none; }
+.versus-photo::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 0; height: 2.8rem; border-radius: 50%; background: radial-gradient(ellipse at center, #000000b8 0%, transparent 72%); filter: blur(16px); z-index: 0; pointer-events: none; }
+.versus-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; min-height: 0; filter: drop-shadow(0 1.4rem 1.8rem #000000c4) drop-shadow(0 0.35rem 0.7rem #00000088) drop-shadow(0 0 1.6rem color-mix(in oklab, var(--accent) 30%, transparent)); }
 .versus-pick { display: flex; gap: .5rem; justify-content: center; }
 .versus-pick .pick { min-width: 0; flex: 0 1 auto; }
 .versus-pick select { font-weight: 600; font-size: 1.1rem; width: 100%; }

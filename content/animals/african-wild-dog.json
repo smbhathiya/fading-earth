@@ -59,10 +59,10 @@
       "width": 1600,
       "height": 1067,
       "cut": [
-        1215,
-        1417
+        745,
+        748
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "African wild dogs playing on red sand",
