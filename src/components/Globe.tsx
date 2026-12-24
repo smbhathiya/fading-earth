@@ -71,7 +71,7 @@ export function Globe({ animals, selected = null, onSelect, label }: {
           yaw += speed * step;
           speed *= Math.exp(-step * 2.2);
           rest += step;
-          if (!calm.matches && rest > 1.5) yaw += step * 0.09;
+          if (!calm.matches && rest > 1.5 && !el.matches(":hover, :focus-within")) yaw += step * 0.09;
         }
       }
       const width = el.clientWidth;

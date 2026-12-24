@@ -9,5 +9,5 @@ export const PAGES = [
   { href: "/help", label: "Help", about: "What works, and what you can do" },
 ];
 
-export type Size = "" | "-xl" | "-sm" | "-card" | "-dot" | "-2" | "-cut" | "-mask";
+export type Size = "" | "-sm" | "-card" | "-dot" | "-2" | "-cut" | "-mask";
 export const photo = (slug: string, size: Size = "") => `/animals/${slug}${size}.webp`;

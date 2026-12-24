@@ -103,7 +103,7 @@ export class GlobeRenderer {
   show(animals: AnimalCard[], selected: string | null) {
     const v: number[] = [];
     const base = landPoints();
-    const dim = selected ? 0.42 : 0.55;
+    const dim = selected ? 0.6 : 0.62;
     for (let i = 0; i < base.length; i += 3) v.push(base[i], base[i + 1], base[i + 2], 0.62, 0.7, 0.82, dim, 1);
     this.tint = [0.6, 0.75, 0.95];
     for (const a of animals) {

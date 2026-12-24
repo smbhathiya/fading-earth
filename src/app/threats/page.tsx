@@ -6,6 +6,12 @@ import { THREATS, type Threat } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Threats", description: "What is pushing endangered animals out, and which animals each threat affects." };
 
+/** Preferred photo for each threat. Any left out falls back to an animal it affects. */
+const COVERS: Partial<Record<Threat, string>> = {
+  habitat: "sumatran-orangutan", hunting: "black-rhino", trade: "hawksbill-turtle", people: "asian-elephant", disease: "tasmanian-devil",
+  fishing: "great-hammerhead", climate: "african-penguin", invasive: "kakapo", ships: "blue-whale", poison: "california-condor",
+};
+
 export default function Threats() {
   const used = new Set<string>();
   const list = (Object.keys(THREATS) as Threat[])
@@ -13,8 +19,7 @@ export default function Threats() {
     .filter((t) => t.hit.length)
     .sort((a, b) => b.hit.length - a.hit.length)
     .map((t) => {
-      // Give each threat its own photo where there is one to spare.
-      const face = t.hit.find((a) => a.threats[0] === t.id && !used.has(a.slug)) ?? t.hit.find((a) => !used.has(a.slug)) ?? t.hit[0];
+      const face = t.hit.find((a) => a.slug === COVERS[t.id]) ?? t.hit.find((a) => a.threats[0] === t.id && !used.has(a.slug)) ?? t.hit.find((a) => !used.has(a.slug)) ?? t.hit[0];
       used.add(face.slug);
       return { ...t, face };
     });

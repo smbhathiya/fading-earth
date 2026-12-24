@@ -20,7 +20,7 @@ const fades = ([x0, y0, x1, y1]: Subject["box"]): [number, number, number, numbe
 function place(s: Subject, W: number, H: number): Placement {
   const [x0, y0, x1, y1] = s.box;
   const tall = W / H < 0.8;
-  const top = H * (tall ? 0.2 : 0.13);
+  const top = H * (tall ? 0.245 : 0.13);
   const floor = tall ? H * 0.66 : H * 0.9;
   const cropped = y1 > 0.96;
   const end = cropped ? (tall ? H * 0.74 : H * 1.02) : floor;
@@ -74,19 +74,31 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
     let leaving = -1;
     let inT = 0;
     let outT = 1;
+    let quality = 1; // drops on devices that cannot keep up
+    let pace = 16;
+    let frames = 0;
     const goal: [number, number] = [0, 0];
     const ptr: [number, number] = [0, 0];
 
     const tick = (ms: number) => {
       raf = visible ? requestAnimationFrame(tick) : 0;
       if (!gl) return;
-      const step = clock ? Math.min((ms - clock) / 1000, 0.05) : 0;
+      const passed = clock ? ms - clock : 0;
+      // Follows real time, so the animal forms just as fast on a slow device.
+      const step = Math.min(passed / 1000, 0.25);
+      if (shown >= 0 && passed) {
+        pace += (Math.min(passed, 200) - pace) * 0.1;
+        if (++frames > 12 && pace > 30 && quality > 0.5) {
+          quality *= 0.75;
+          frames = 0;
+        }
+      }
       clock = ms;
       const W = cv.clientWidth;
       const H = cv.clientHeight;
       if (!W || !H) return;
       // Sharp on every screen, without asking a 4K display for more than 4K.
-      const dpr = Math.min(devicePixelRatio, W < 800 ? 2 : 1.75, 3840 / W);
+      const dpr = Math.min(devicePixelRatio, W < 800 ? 2 : 1.75, 3840 / W) * quality;
 
       const next = wanted.current;
       if (next !== shown) {

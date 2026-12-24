@@ -16,6 +16,7 @@ export function ProfileHero({ a, alt }: { a: AnimalCard; alt: string }) {
       <h1 style={size}>{a.short}</h1>
       <div className="hero-ui">
         <div className="glass hero-card">
+          <h2>{a.name}</h2>
           <p className="big">{a.figure}</p>
           <p className="soft">{a.figureNote}</p>
           <p className="marks"><StatusMark status={a.status} /><TrendMark trend={a.trend} /></p>

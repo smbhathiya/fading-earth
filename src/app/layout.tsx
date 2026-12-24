@@ -8,6 +8,8 @@ import "./globals.css";
 const mona = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--mona" });
 
 export const metadata: Metadata = {
+  // Set NEXT_PUBLIC_SITE_URL to the real address when the site goes online.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: `${SITE}: ${totals.animals} endangered animals`, template: `%s | ${SITE}` },
   description: `${totals.animals} endangered animals, how many are left, what threatens them and what is keeping them alive.`,
 };
