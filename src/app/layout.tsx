@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import { Footer, Header } from "@/components/Chrome";
+import { LiquidGlass } from "@/components/LiquidGlass";
 import { animals, totals } from "@/lib/animals";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">Skip to content</a>
+        <LiquidGlass />
         <Header entries={entries} />
         <main id="main">{children}</main>
         <Footer />
