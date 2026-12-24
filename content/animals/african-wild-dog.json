@@ -56,14 +56,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:West_African_Wild_Dog.jpg",
       "title": "West African Wild Dog",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.418,
-        0.155,
-        0.892,
-        0.984
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1215,
+        1417
+      ],
+      "grounded": true
     },
     "second": {
       "alt": "African wild dogs playing on red sand",

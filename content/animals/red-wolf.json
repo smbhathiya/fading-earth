@@ -55,14 +55,13 @@
       "licenseUrl": null,
       "page": "https://commons.wikimedia.org/wiki/File:Wonderful_close_shot_of_the_beautiful_red_wolf_canis_rufus.jpg",
       "title": "Wonderful close shot of the beautiful red wolf canis rufus",
-      "width": 1920,
-      "height": 1536,
-      "box": [
-        0.16,
-        0.076,
-        0.868,
-        1.0
-      ]
+      "width": 1600,
+      "height": 1280,
+      "cut": [
+        1363,
+        1421
+      ],
+      "grounded": true
     },
     "second": {
       "alt": "Red wolf standing on bare earth, facing the camera",

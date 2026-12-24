@@ -44,34 +44,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Axolotl",
   "photos": {
     "hero": {
-      "alt": "Close view of a dark wild-type axolotl's head and feathery gills",
+      "alt": "Pale axolotl resting on sand with pink feathery gills",
       "focal": [
-        0.5,
-        0.4
+        0.74,
+        0.87
       ],
-      "author": "Andrea massagli",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Axolot%27s_head_(Ambystoma_mexicanum).jpg",
-      "title": "Axolot's head (Ambystoma mexicanum)",
-      "width": 2560,
-      "height": 1443,
-      "box": [
-        0.151,
-        0.0,
-        1.0,
-        1.0
-      ]
-    },
-    "second": {
-      "alt": "Pale axolotls resting among water plants",
       "author": "ZeWrestler",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_at_Vancouver_Aquarium.jpg",
       "title": "Ambystoma mexicanum at Vancouver Aquarium",
+      "width": 1600,
+      "height": 1095,
+      "cut": [
+        1800,
+        538
+      ],
+      "grounded": false
+    },
+    "second": {
+      "alt": "Close view of a dark wild-type axolotl's head and feathery gills",
+      "author": "Andrea massagli",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Axolot%27s_head_(Ambystoma_mexicanum).jpg",
+      "title": "Axolot's head (Ambystoma mexicanum)",
       "width": 2000,
-      "height": 1368
+      "height": 1127
     }
   }
 }

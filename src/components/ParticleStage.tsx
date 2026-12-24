@@ -1,36 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { goLite, isLite } from "@/lib/device";
 import { photo } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
 import { ParticleRenderer, type Figure, type Placement } from "./particle-renderer";
 
-type Subject = Pick<AnimalCard, "slug" | "box" | "aspect" | "accent">;
+type Subject = Pick<AnimalCard, "slug" | "aspect" | "grounded" | "accent">;
 
-const figure = (s: Subject): Figure => ({ src: photo(s.slug), srcSmall: photo(s.slug, "-sm"), mask: photo(s.slug, "-mask") });
+const figure = (s: Subject): Figure => ({ large: photo(s.slug, "-cut"), small: photo(s.slug, "-cut-sm") });
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
 
-/** How far to fade each edge the photo cuts through: left, right, top, bottom. */
-const fades = ([x0, y0, x1, y1]: Subject["box"]): [number, number, number, number] =>
-  [x0 < 0.02 ? 0.16 : 0, x1 > 0.98 ? 0.16 : 0, y0 < 0.01 ? 0.03 : 0, y1 > 0.96 ? 0.22 : 0];
-
-/** Sizes the photo so the animal itself, not the frame around it, fills the space. */
+/** Sizes the animal to the space between the title and the panels. */
 function place(s: Subject, W: number, H: number): Placement {
-  const [x0, y0, x1, y1] = s.box;
   const tall = W / H < 0.8;
-  const top = H * (tall ? 0.245 : 0.13);
-  const floor = tall ? H * 0.66 : H * 0.9;
-  const cropped = y1 > 0.96;
-  const end = cropped ? (tall ? H * 0.74 : H * 1.02) : floor;
-  const wide = W * (tall ? 1.12 : 0.6);
-  const byHeight = ((end - top) / (y1 - y0)) * s.aspect;
-  const width = Math.min(byHeight, wide / (x1 - x0));
+  const top = H * (tall ? 0.24 : 0.14);
+  const end = H * (s.grounded ? (tall ? 0.675 : 1.01) : tall ? 0.63 : 0.84);
+  // On short screens the side panels reach higher, so stay between them.
+  const wide = W * (tall ? 0.95 : H < 560 ? 0.44 : s.grounded ? 0.52 : 0.6);
+  const width = Math.min((end - top) * s.aspect, wide);
   const height = width / s.aspect;
-  // A cropped animal stands on the bottom edge. A whole one floats in the middle.
-  const mid = cropped ? end - height * (y1 - (y0 + y1) / 2) : top + (end - top) / 2;
-  return { width, x: W / 2 + width * (0.5 - (x0 + x1) / 2), y: mid + height * (0.5 - (y0 + y1) / 2) };
+  // A cropped animal rises from the bottom edge. A whole one floats in the middle.
+  return { width, x: W / 2, y: s.grounded ? end - height / 2 : (top + end) / 2 };
 }
 
 /**
@@ -74,9 +67,11 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
     let leaving = -1;
     let inT = 0;
     let outT = 1;
-    let quality = 1; // drops on devices that cannot keep up
-    let pace = 16;
-    let frames = 0;
+    let lite = isLite();
+    let quality = lite ? 0.75 : 1; // drops on devices that cannot keep up
+    let times: number[] = [];
+    let spent = 0;
+    let skipped = 0;
     const goal: [number, number] = [0, 0];
     const ptr: [number, number] = [0, 0];
 
@@ -87,23 +82,45 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       // Follows real time, so the animal forms just as fast on a slow device.
       const step = Math.min(passed / 1000, 0.25);
       if (shown >= 0 && passed) {
-        pace += (Math.min(passed, 200) - pace) * 0.1;
-        if (++frames > 12 && pace > 30 && quality > 0.5) {
-          quality *= 0.75;
-          frames = 0;
+        times.push(passed);
+        spent += passed;
+        if (times.length >= 24 || (spent > 1000 && times.length > 5)) {
+          // Judge by the typical frame, so one hiccup does not count against a fast device.
+          // Some phones hold every page to 30 frames a second to save power. That is not being slow either.
+          const typical = times.sort((a, b) => a - b)[times.length >> 1];
+          if (typical > 36) {
+            if (quality > 0.6) quality *= 0.75;
+            else if (!lite) {
+              lite = true;
+              goLite();
+            }
+          }
+          times = [];
+          spent = 0;
         }
       }
       clock = ms;
       const W = cv.clientWidth;
       const H = cv.clientHeight;
       if (!W || !H) return;
-      // Sharp on every screen, without asking a 4K display for more than 4K.
-      const dpr = Math.min(devicePixelRatio, W < 800 ? 2 : 1.75, 3840 / W) * quality;
+      const box = el.getBoundingClientRect();
+      if (box.bottom < 0) return;
+      // Sharp on every screen, without drawing more detail than the photos have.
+      const dpr = Math.min(devicePixelRatio, W < 800 ? 2 : 1.75, 2560 / W) * quality;
+      const sharpFor = (x: Subject) => !lite && place(x, W, H).width * dpr > 1000;
 
+      let ready = false;
+      try {
+        ready = gl.isReady();
+      } catch (e) {
+        console.warn(e);
+        gl = null;
+        return setView("flat");
+      }
       const next = wanted.current;
       if (next !== shown) {
         const f = figure(subjects[next]);
-        if (gl.has(f)) {
+        if (ready && gl.has(f)) {
           leaving = shown;
           outT = leaving < 0 ? 1 : 1 - inT > 0.5 ? 1 : 0;
           shown = next;
@@ -111,9 +128,9 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
           if (calm.matches) outT = 1;
           setView("live");
           const after = subjects[(next + 1) % subjects.length];
-          void gl.load(figure(after), W * dpr).catch(() => {});
+          void gl.load(figure(after), sharpFor(after)).catch(() => {});
         } else {
-          gl.load(f, W * dpr).catch(() => {
+          gl.load(f, sharpFor(subjects[next])).catch(() => {
             gl = null;
             setView("flat");
           });
@@ -127,19 +144,21 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       ptr[0] += (goal[0] - ptr[0]) * k;
       ptr[1] += (goal[1] - ptr[1]) * k;
 
-      const box = el.getBoundingClientRect();
       const away = scatter && !calm.matches ? clamp((-box.top / Math.max(box.height - innerHeight, innerHeight * 0.45)) * 0.95 - 0.04) : 0;
       const drift = calm.matches ? 0 : 1;
-      const frame = { time: ms / 1000, dpr, pointer: calm.matches ? ([0, 0] as [number, number]) : ptr, drift };
+      // Once the animal is whole and nothing is moving it, half the frames are plenty.
+      const settled = inT === 1 && outT === 1 && away === 0 && Math.abs(goal[0] - ptr[0]) + Math.abs(goal[1] - ptr[1]) < 0.01;
+      if (settled && passed < 24 && (skipped = 1 - skipped)) return;
+      const frame = { time: ms / 1000, dpr, pointer: calm.matches ? ([0, 0] as [number, number]) : ptr, drift, points: lite ? 0.55 : 1 };
 
       gl.resize(W, H, dpr);
       gl.clear();
       if (leaving >= 0 && outT < 1) {
         const s = subjects[leaving];
-        gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(ease(outT), away), tint: rgb(s.accent), fade: fades(s.box) });
+        gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(ease(outT), away), tint: rgb(s.accent) });
       }
       const s = subjects[shown];
-      gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(1 - ease(inT), away), tint: rgb(s.accent), fade: fades(s.box) });
+      gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(1 - ease(inT), away), tint: rgb(s.accent) });
     };
 
     const move = (e: PointerEvent) => {
@@ -152,6 +171,16 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       gl = null;
       setView("flat");
     };
+    // Phones take the graphics card away from pages in the background. Pick up again when it returns.
+    const back = () => {
+      try {
+        gl = new ParticleRenderer(cv);
+        shown = leaving = -1;
+        clock = 0;
+      } catch {
+        // The plain photo stays.
+      }
+    };
     const seen = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       clock = 0;
@@ -161,12 +190,14 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
     raf = requestAnimationFrame(tick);
     addEventListener("pointermove", move, { passive: true });
     cv.addEventListener("webglcontextlost", lost);
+    cv.addEventListener("webglcontextrestored", back);
     return () => {
       visible = false;
       cancelAnimationFrame(raf);
       seen.disconnect();
       removeEventListener("pointermove", move);
       cv.removeEventListener("webglcontextlost", lost);
+      cv.removeEventListener("webglcontextrestored", back);
       gl?.dispose();
     };
   }, [subjects, scatter]);
@@ -178,7 +209,7 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
         <div className="aura" aria-hidden="true" />
         {/* Stands in until the canvas is ready, and stays if WebGL is unavailable. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="stage-still" src={photo(s.slug, "-cut")} alt={alt} fetchPriority="high" />
+        <img className="stage-still" src={photo(s.slug, "-cut-sm")} alt={alt} fetchPriority="high" />
         <canvas ref={canvas} className="stage-canvas" aria-hidden="true" />
         {children}
       </div>

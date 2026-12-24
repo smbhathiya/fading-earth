@@ -44,34 +44,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Golden_lion_tamarin",
   "photos": {
     "hero": {
-      "alt": "Golden lion tamarin resting on a log, mane swept back",
+      "alt": "Golden lion tamarin perched on top of a tree stump",
       "focal": [
-        0.68,
-        0.36
+        0.5,
+        0.26
       ],
-      "author": "Tomasz Baranowski from Lelystad, Holland",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Leontopithecus_rosalia_(43770458982).jpg",
-      "title": "Leontopithecus rosalia (43770458982)",
-      "width": 2560,
-      "height": 1600,
-      "box": [
-        0.0,
-        0.089,
-        0.791,
-        0.887
-      ]
-    },
-    "second": {
-      "alt": "Golden lion tamarin sitting on a branch stump",
       "author": "Mab Shoot",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Golde_lion_tamarin_portrait_4.jpg",
       "title": "Golde lion tamarin portrait 4",
-      "width": 1920,
-      "height": 1611
+      "width": 1600,
+      "height": 1343,
+      "cut": [
+        1149,
+        1390
+      ],
+      "grounded": true
+    },
+    "second": {
+      "alt": "Golden lion tamarin resting on a log, mane swept back",
+      "author": "Tomasz Baranowski from Lelystad, Holland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Leontopithecus_rosalia_(43770458982).jpg",
+      "title": "Leontopithecus rosalia (43770458982)",
+      "width": 2000,
+      "height": 1250
     }
   }
 }

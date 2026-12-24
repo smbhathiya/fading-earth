@@ -67,14 +67,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Asian_elephant_walking_in_Tad_Lo_river_at_golden_hour,_Bolaven_Plateau,_Laos.jpg",
       "title": "Asian elephant walking in Tad Lo river at golden hour, Bolaven Plateau, Laos",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.181,
-        0.144,
-        0.778,
-        0.916
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1538,
+        1329
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Family of Asian elephants gathered at the water with a calf",

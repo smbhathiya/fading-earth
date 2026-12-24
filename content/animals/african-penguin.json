@@ -66,14 +66,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Spheniscus_demersus_%E2%80%93_African_penguin_%E2%80%93_Pingwin_przyl%C4%85dkowy.jpg",
       "title": "Spheniscus demersus – African penguin – Pingwin przylądkowy",
-      "width": 2560,
-      "height": 1927,
-      "box": [
-        0.229,
-        0.214,
-        0.603,
-        0.819
-      ]
+      "width": 1600,
+      "height": 1204,
+      "cut": [
+        962,
+        1169
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "African penguins on a sandy beach dotted with nest burrows",

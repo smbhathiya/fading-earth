@@ -60,7 +60,7 @@ export function PhotoCard({ a, eager = false }: { a: AnimalCard; eager?: boolean
     <article className="pcard" style={{ "--accent": a.accent } as React.CSSProperties}>
       <Link href={`/animals/${a.slug}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo(a.slug, "-card")} alt="" width={648} height={900} loading={eager ? "eager" : "lazy"} />
+        <img src={photo(a.slug, "-cut-sm")} alt="" className={a.grounded ? "is-grounded" : ""} width={900} height={Math.round(900 / a.aspect)} loading={eager ? "eager" : "lazy"} decoding="async" />
         <div className="pcard-text">
           <h3>{a.name}</h3>
           <p><b>{a.figure}</b> {a.count === null ? "" : a.count === 0 ? "in the wild" : "left"}</p>

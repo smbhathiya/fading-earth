@@ -55,14 +55,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_female_head.jpg",
       "title": "Gharial (Gavialis gangeticus) female head",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.087,
-        0.235,
-        1.0,
-        0.796
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1800,
+        740
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Male gharial lying in shallow water",

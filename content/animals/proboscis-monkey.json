@@ -51,14 +51,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Proboscis_monkey_(Nasalis_larvatus)_male_head.jpg",
       "title": "Proboscis monkey (Nasalis larvatus) male head",
-      "width": 1920,
-      "height": 1280,
-      "box": [
-        0.361,
-        0.109,
-        1.0,
-        1.0
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1229,
+        1142
+      ],
+      "grounded": true
     },
     "second": {
       "alt": "Three proboscis monkeys leaping between trees",

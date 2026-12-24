@@ -55,14 +55,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Philippine_Eagle_at_the_Philippine_Eagle_Center_001.jpg",
       "title": "Philippine Eagle at the Philippine Eagle Center 001",
-      "width": 1843,
-      "height": 1613,
-      "box": [
-        0.317,
-        0.152,
-        0.611,
-        0.862
-      ]
+      "width": 1600,
+      "height": 1400,
+      "cut": [
+        545,
+        1148
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Philippine eagle perched on a branch",

@@ -45,34 +45,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Malayan_tapir",
   "photos": {
     "hero": {
-      "alt": "Malayan tapir standing on the forest floor, half black and half white",
+      "alt": "Malayan tapir walking with its nose to the ground",
       "focal": [
-        0.62,
-        0.27
+        0.17,
+        0.57
       ],
-      "author": "Bernard DUPONT from FRANCE",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Malayan_Tapir_(Tapirus_indicus)_(8729168612).jpg",
-      "title": "Malayan Tapir (Tapirus indicus) (8729168612)",
-      "width": 2560,
-      "height": 1689,
-      "box": [
-        0.06,
-        0.087,
-        0.756,
-        0.955
-      ]
-    },
-    "second": {
-      "alt": "Malayan tapir walking in profile",
       "author": "Rufus46",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Schabrackentapir_Tapirus_indicus_Tiergarten-Nuernberg-1.jpg",
       "title": "Schabrackentapir Tapirus indicus Tiergarten-Nuernberg-1",
+      "width": 1600,
+      "height": 1114,
+      "cut": [
+        1800,
+        1059
+      ],
+      "grounded": false
+    },
+    "second": {
+      "alt": "Malayan tapir standing on the forest floor, half black and half white",
+      "author": "Bernard DUPONT from FRANCE",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Malayan_Tapir_(Tapirus_indicus)_(8729168612).jpg",
+      "title": "Malayan Tapir (Tapirus indicus) (8729168612)",
       "width": 2000,
-      "height": 1393
+      "height": 1320
     }
   }
 }

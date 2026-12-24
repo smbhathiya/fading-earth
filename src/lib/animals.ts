@@ -23,8 +23,8 @@ function check(slug: string, a: Omit<Animal, "slug">) {
   need(a.range?.length && a.range.every((r) => r.length === 3), `"range" needs at least one [latitude, longitude, km]`);
   need(/^#[0-9a-f]{6}$/i.test(a.accent ?? ""), `"accent" must be a colour such as #e0a13e`);
   need(a.photos?.hero?.alt && a.photos?.second?.alt, `both photos need "alt" text`);
-  need(a.photos?.hero?.box, `run "npm run photos" for this animal first`);
-  for (const size of ["", "-sm", "-card", "-dot", "-2", "-cut", "-mask"])
+  need(a.photos?.hero?.cut, `run "npm run photos" for this animal first`);
+  for (const size of ["", "-2", "-cut", "-cut-sm", "-dot"])
     need(existsSync(join(process.cwd(), "public", "animals", `${slug}${size}.webp`)), `photo ${slug}${size}.webp is missing`);
   if (wrong.length) throw new Error(`content/animals/${slug}.json:\n  - ${wrong.join("\n  - ")}`);
 }
@@ -37,7 +37,7 @@ function read(): Animal[] {
       const raw = JSON.parse(readFileSync(join(folder, file), "utf8"));
       check(slug, raw);
       const { hero } = raw.photos;
-      return { ...raw, slug, short: raw.short ?? raw.name, focal: hero.focal, box: hero.box, aspect: hero.width / hero.height } as Animal;
+      return { ...raw, slug, short: raw.short ?? raw.name, focal: hero.focal, aspect: hero.cut[0] / hero.cut[1], grounded: hero.grounded } as Animal;
     });
   // Fewest left first. Animals without a reliable count come last.
   return all.sort((a, b) => (a.count ?? Infinity) - (b.count ?? Infinity) || a.name.localeCompare(b.name));

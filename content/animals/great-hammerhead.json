@@ -66,14 +66,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Sphyrna_mokarran_camden.jpg",
       "title": "Sphyrna mokarran camden",
-      "width": 1920,
-      "height": 1424,
-      "box": [
-        0.089,
-        0.148,
-        0.872,
-        0.906
-      ]
+      "width": 1600,
+      "height": 1187,
+      "cut": [
+        1504,
+        1081
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Diver beside a great hammerhead over pale sand",

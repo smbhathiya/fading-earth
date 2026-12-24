@@ -61,24 +61,23 @@
   "wiki": "https://en.wikipedia.org/wiki/Chimpanzee",
   "photos": {
     "hero": {
-      "alt": "Female chimpanzee and infant feeding among ripe fruit",
+      "alt": "Chimpanzee sitting on a wooden beam and looking at the camera",
       "focal": [
-        0.42,
-        0.42
+        0.41,
+        0.17
       ],
-      "author": "Alain Houle (Harvard University)",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Adult_female_and_infant_wild_chimpanzees_feeding_on_Ficus_sur.jpeg",
-      "title": "Adult female and infant wild chimpanzees feeding on Ficus sur",
-      "width": 1920,
-      "height": 1341,
-      "box": [
-        0.042,
-        0.019,
-        0.979,
-        1.0
-      ]
+      "author": "caetano051068",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Beto_Carrero_Zoo_-_panoramio_(7).jpg",
+      "title": "Beto Carrero Zoo - panoramio (7)",
+      "width": 1600,
+      "height": 1083,
+      "cut": [
+        1001,
+        1800
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Chimpanzees grooming each other on the forest floor",

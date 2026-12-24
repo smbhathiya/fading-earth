@@ -36,24 +36,23 @@
   "wiki": "https://en.wikipedia.org/wiki/Sumatran_orangutan",
   "photos": {
     "hero": {
-      "alt": "Adult male Sumatran orangutan with wide cheek pads",
+      "alt": "Sumatran orangutan walking through long grass",
       "focal": [
-        0.48,
-        0.45
+        0.6,
+        0.36
       ],
-      "author": "Aiwok",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Pongo_abelii_m1.JPG",
-      "title": "Pongo abelii m1",
-      "width": 2560,
-      "height": 1700,
-      "box": [
-        0.348,
-        0.0,
-        1.0,
-        1.0
-      ]
+      "author": "Martin Fisch from Wiesbaden, Germany",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Redhead_(5914292743).jpg",
+      "title": "Redhead (5914292743)",
+      "width": 1067,
+      "height": 1600,
+      "cut": [
+        1286,
+        1800
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Orangutan and infant swinging through the canopy in Sumatra",

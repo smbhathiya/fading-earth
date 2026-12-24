@@ -63,14 +63,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:California_Condor,_San_Benito_County,_CA,_USA_imported_from_iNaturalist_photo_7610686.jpg",
       "title": "California Condor, San Benito County, CA, USA imported from iNaturalist photo 7610686",
-      "width": 2048,
-      "height": 1685,
-      "box": [
-        0.098,
-        0.142,
-        0.752,
-        0.905
-      ]
+      "width": 1600,
+      "height": 1316,
+      "cut": [
+        1344,
+        1289
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "California condors gathered on a cliff, wings spread",

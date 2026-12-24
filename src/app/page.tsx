@@ -3,7 +3,7 @@ import { PhotoCard, RandomButton } from "@/components/Bits";
 import { ChangeBars } from "@/components/ChangeBars";
 import { HomeGlobe } from "@/components/HomeGlobe";
 import { HomeHero } from "@/components/HomeHero";
-import { animals, cards, featured, toCard, totals } from "@/lib/animals";
+import { animals, bySlug, cards, featured, toCard, totals } from "@/lib/animals";
 import { photo } from "@/lib/site";
 import { THREATS, type Threat } from "@/lib/types";
 
@@ -49,7 +49,7 @@ export default function Home() {
             <li key={t.id}>
               <Link href={`/threats#${t.id}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(faces[i], "-card")} alt="" loading="lazy" />
+                <img src={photo(faces[i])} alt="" loading="lazy" decoding="async" style={{ objectPosition: `${bySlug(faces[i])!.focal[0] * 100}% 30%` }} />
                 <div><h3>{t.title}</h3><p>{t.text}</p><b>Affects {t.hit.length} of {totals.animals}</b></div>
               </Link>
             </li>

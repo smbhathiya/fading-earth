@@ -56,9 +56,10 @@ export type AnimalCard = {
   line: string;
   accent: string;
   focal: [number, number];
-  /** The animal's bounds inside its photo: left, top, right, bottom, 0 to 1. */
-  box: [number, number, number, number];
+  /** Width divided by height of the cut-out animal. */
   aspect: number;
+  /** True when the photo ends partway down the body, so it should rise from the bottom of the screen. */
+  grounded: boolean;
 };
 
 export type Photo = {
@@ -78,5 +79,5 @@ export type Animal = AnimalCard & {
   threat: string;
   hope: string;
   wiki: string;
-  photos: { hero: Photo & { focal: [number, number]; box: [number, number, number, number] }; second: Photo };
+  photos: { hero: Photo & { focal: [number, number]; cut: [number, number]; grounded: boolean }; second: Photo };
 };

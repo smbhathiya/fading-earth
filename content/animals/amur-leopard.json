@@ -45,24 +45,23 @@
   "wiki": "https://en.wikipedia.org/wiki/Amur_leopard",
   "photos": {
     "hero": {
-      "alt": "Amur leopard in profile, face lit from the side against dark forest",
+      "alt": "Amur leopard standing side-on with its long tail curled",
       "focal": [
-        0.32,
-        0.45
+        0.79,
+        0.35
       ],
-      "author": "Heather Smithers",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Amur_Leopard_(46872839114).jpg",
-      "title": "Amur Leopard (46872839114)",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.168,
-        0.048,
-        1.0,
-        1.0
-      ]
+      "author": "William Warby",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Panthera_pardus_orientalis_Colchester_Zoo_(1).jpg",
+      "title": "Panthera pardus orientalis Colchester Zoo (1)",
+      "width": 1600,
+      "height": 1200,
+      "cut": [
+        1800,
+        972
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Amur leopard looking out from shade, half its face in sunlight",

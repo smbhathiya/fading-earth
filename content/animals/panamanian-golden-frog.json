@@ -48,14 +48,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:2022-01-23_Panamanian_Golden_Frog.jpg",
       "title": "2022-01-23 Panamanian Golden Frog",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.201,
-        0.114,
-        0.953,
-        0.873
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1800,
+        1213
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Pair of spotted Panamanian golden frogs on moss",

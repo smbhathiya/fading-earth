@@ -46,14 +46,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Saint-Aignan_(Loir-et-Cher)._Okapi.jpg",
       "title": "Saint-Aignan (Loir-et-Cher). Okapi",
-      "width": 1920,
-      "height": 1282,
-      "box": [
-        0.217,
-        0.112,
-        0.777,
-        0.981
-      ]
+      "width": 1600,
+      "height": 1068,
+      "cut": [
+        1081,
+        1118
+      ],
+      "grounded": true
     },
     "second": {
       "alt": "Okapi stretching out its long blue tongue",

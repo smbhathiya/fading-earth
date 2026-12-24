@@ -60,34 +60,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Black_rhinoceros",
   "photos": {
     "hero": {
-      "alt": "Female black rhino standing in long green grass, facing the camera",
+      "alt": "Black rhino walking across pale gravel",
       "focal": [
-        0.56,
+        0.27,
         0.36
       ],
-      "author": "Zammerman",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Black_rhino_female_nairobi.jpg",
-      "title": "Black rhino female nairobi",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.0,
-        0.125,
-        0.708,
-        1.0
-      ]
-    },
-    "second": {
-      "alt": "Black rhino walking in profile in Etosha, Namibia",
       "author": "Yathin S Krishnappa",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Diceros_bicornis_-_profile_-_Etosha_2014.jpg",
       "title": "Diceros bicornis - profile - Etosha 2014",
+      "width": 1600,
+      "height": 1066,
+      "cut": [
+        1622,
+        901
+      ],
+      "grounded": false
+    },
+    "second": {
+      "alt": "Female black rhino standing in long green grass, facing the camera",
+      "author": "Zammerman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Black_rhino_female_nairobi.jpg",
+      "title": "Black rhino female nairobi",
       "width": 2000,
-      "height": 1333
+      "height": 1334
     }
   }
 }

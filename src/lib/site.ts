@@ -9,5 +9,6 @@ export const PAGES = [
   { href: "/help", label: "Help", about: "What works, and what you can do" },
 ];
 
-export type Size = "" | "-sm" | "-card" | "-dot" | "-2" | "-cut" | "-mask";
+/** The main photo, the second photo, the animal cut out of the main photo (large and small), and its face. */
+export type Size = "" | "-2" | "-cut" | "-cut-sm" | "-dot";
 export const photo = (slug: string, size: Size = "") => `/animals/${slug}${size}.webp`;

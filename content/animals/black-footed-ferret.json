@@ -45,24 +45,23 @@
   "wiki": "https://en.wikipedia.org/wiki/Black-footed_ferret",
   "photos": {
     "hero": {
-      "alt": "Black-footed ferret looking out of a burrow",
+      "alt": "Black-footed ferret stretching up out of its burrow",
       "focal": [
-        0.42,
-        0.55
+        0.62,
+        0.33
       ],
-      "author": "Unknown",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Southdakota2008_860.jpg",
-      "title": "Southdakota2008 860",
-      "width": 1920,
-      "height": 1440,
-      "box": [
-        0.114,
-        0.41,
-        0.506,
-        0.822
-      ]
+      "author": "U.S. Fish and Wildlife Service Headquarters",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "page": "https://commons.wikimedia.org/wiki/File:Black-footed_Ferret_(52715768025).jpg",
+      "title": "Black-footed Ferret (52715768025)",
+      "width": 1600,
+      "height": 960,
+      "cut": [
+        1064,
+        675
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Young black-footed ferret in dry grass",

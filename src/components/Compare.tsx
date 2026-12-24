@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { fadeCut } from "@/lib/fade";
 import { photo } from "@/lib/site";
 import { THREATS, type AnimalCard } from "@/lib/types";
 import { StatusMark, TrendMark } from "./Bits";
@@ -31,7 +30,7 @@ export function Compare({ animals }: { animals: AnimalCard[] }) {
           <article key={a.slug} style={{ "--accent": a.accent } as React.CSSProperties}>
             <div className="versus-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo(a.slug, "-cut")} alt={a.name} style={fadeCut(a.box)} />
+              <img src={photo(a.slug, "-cut-sm")} alt={a.name} />
             </div>
             <div className="versus-pick">
               <label className="pick glass"><span className="sr">Animal {i + 1}</span>

@@ -12,7 +12,7 @@ export default function Credits() {
       <p className="soft">The land outline on the globe comes from Natural Earth, which is in the public domain.</p>
       <ul>
         {[...animals].sort((a, b) => a.name.localeCompare(b.name)).flatMap((a) =>
-          ([["-sm", a.photos.hero], ["-2", a.photos.second]] as const).map(([size, p]) => (
+          ([["", a.photos.hero], ["-2", a.photos.second]] as const).map(([size, p]) => (
             <li key={a.slug + size}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo(a.slug, size)} alt="" width={p.width} height={p.height} loading="lazy" />

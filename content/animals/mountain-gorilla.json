@@ -62,14 +62,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_eating.jpg",
       "title": "Mountain gorilla (Gorilla beringei beringei) eating",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.068,
-        0.109,
-        0.821,
-        1.0
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1800,
+        1428
+      ],
+      "grounded": true
     },
     "second": {
       "alt": "Close portrait of a female mountain gorilla eating a root",

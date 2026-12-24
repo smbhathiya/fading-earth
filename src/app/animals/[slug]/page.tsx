@@ -16,13 +16,14 @@ export const generateStaticParams = () => animals.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = bySlug((await params).slug);
-  return a ? { title: a.name, description: `${a.line} ${a.figure} ${a.figureNote}.`, openGraph: { images: [photo(a.slug, "-sm")] } } : {};
+  return a ? { title: a.name, description: `${a.line} ${a.figure} ${a.figureNote}.`, openGraph: { images: [photo(a.slug)] } } : {};
 }
 
 export default async function AnimalPage({ params }: Props) {
   const a = bySlug((await params).slug);
   if (!a) notFound();
   const card = toCard(a);
+  const range = [card];
   const { second } = a.photos;
   const at = animals.indexOf(a);
   const near = [animals.at(at - 1)!, animals[(at + 1) % animals.length]];
@@ -56,7 +57,7 @@ export default async function AnimalPage({ params }: Props) {
       </section>
 
       <section className="wrap where">
-        <Globe animals={[card]} selected={a.slug} label={`Globe turned to ${a.place}.`} />
+        <Globe animals={range} selected={a.slug} label={`Globe turned to ${a.place}.`} />
         <div>
           <h2>Where it lives</h2>
           <p className="lead">{a.place}</p>
@@ -84,7 +85,7 @@ export default async function AnimalPage({ params }: Props) {
         {near.map((b, i) => (
           <Link key={b.slug} href={`/animals/${b.slug}`} rel={i ? "next" : "prev"}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo(b.slug, "-sm")} alt="" loading="lazy" style={{ objectPosition: `${b.focal[0] * 100}% ${b.focal[1] * 100}%` }} />
+            <img src={photo(b.slug)} alt="" loading="lazy" style={{ objectPosition: `${b.focal[0] * 100}% ${b.focal[1] * 100}%` }} />
             <span><small>{i ? "Next" : "Previous"}</small>{b.name}</span>
           </Link>
         ))}

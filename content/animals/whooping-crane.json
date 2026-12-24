@@ -54,34 +54,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Whooping_crane",
   "photos": {
     "hero": {
-      "alt": "Whooping crane walking in profile through short grass",
+      "alt": "Whooping crane in flight with its wings spread",
       "focal": [
-        0.72,
-        0.35
+        0.62,
+        0.48
       ],
-      "author": "Sandhillcrane",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Whooping_Crane,_Osceola_Co.jpg",
-      "title": "Whooping Crane, Osceola Co",
-      "width": 2560,
-      "height": 1498,
-      "box": [
-        0.245,
-        0.234,
-        0.839,
-        1.0
-      ]
-    },
-    "second": {
-      "alt": "Whooping crane in flight with black wingtips spread",
       "author": "U.S. Department of Agriculture",
       "license": "Public domain",
       "licenseUrl": null,
       "page": "https://commons.wikimedia.org/wiki/File:Whooping_Crane_in_flight_in_Texas.jpg",
       "title": "Whooping Crane in flight in Texas",
-      "width": 1993,
-      "height": 1329
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1087,
+        847
+      ],
+      "grounded": false
+    },
+    "second": {
+      "alt": "Whooping crane walking in profile through short grass",
+      "author": "Sandhillcrane",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Whooping_Crane,_Osceola_Co.jpg",
+      "title": "Whooping Crane, Osceola Co",
+      "width": 2000,
+      "height": 1171
     }
   }
 }

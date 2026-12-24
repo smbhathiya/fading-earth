@@ -41,34 +41,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Komodo_dragon",
   "photos": {
     "hero": {
-      "alt": "Komodo dragon lying on sand with its mouth wide open",
+      "alt": "Komodo dragon walking across sand",
       "focal": [
-        0.75,
-        0.32
+        0.86,
+        0.44
       ],
-      "author": "Jakub Hałun",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Komodo_dragon,_Varanus_komodoensis,_Komodo_Island,_Indonesia,_20250822_1319_2752.jpg",
-      "title": "Komodo dragon, Varanus komodoensis, Komodo Island, Indonesia, 20250822 1319 2752",
-      "width": 2560,
-      "height": 1709,
-      "box": [
-        0.0,
-        0.135,
-        0.972,
-        0.829
-      ]
-    },
-    "second": {
-      "alt": "Komodo dragon walking across pale sand",
       "author": "Jakub Hałun",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Varanus_komodoensis,_Komodo_Island,_Indonesia,_20250822_1331_2802_(cropped).jpg",
       "title": "Varanus komodoensis, Komodo Island, Indonesia, 20250822 1331 2802 (cropped)",
+      "width": 1600,
+      "height": 533,
+      "cut": [
+        1800,
+        361
+      ],
+      "grounded": false
+    },
+    "second": {
+      "alt": "Komodo dragon lying on sand with its mouth wide open",
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Komodo_dragon,_Varanus_komodoensis,_Komodo_Island,_Indonesia,_20250822_1319_2752.jpg",
+      "title": "Komodo dragon, Varanus komodoensis, Komodo Island, Indonesia, 20250822 1319 2752",
       "width": 2000,
-      "height": 667
+      "height": 1335
     }
   }
 }

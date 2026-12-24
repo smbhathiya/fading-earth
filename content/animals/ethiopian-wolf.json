@@ -47,34 +47,33 @@
   "wiki": "https://en.wikipedia.org/wiki/Ethiopian_wolf",
   "photos": {
     "hero": {
-      "alt": "Ethiopian wolf resting among pale highland shrubs, ears raised",
+      "alt": "Ethiopian wolf trotting across moorland",
       "focal": [
-        0.59,
-        0.35
+        0.79,
+        0.3
       ],
-      "author": "Charles J. Sharp",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_wolf_(Canis_simensis_citernii)_2.jpg",
-      "title": "Ethiopian wolf (Canis simensis citernii) 2",
-      "width": 2560,
-      "height": 1661,
-      "box": [
-        0.119,
-        0.167,
-        0.696,
-        0.788
-      ]
-    },
-    "second": {
-      "alt": "Ethiopian wolf walking across the Sanetti Plateau",
       "author": "Richard Mortel from Riyadh, Saudi Arabia",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_wolf,_Sanetti_Plateau,_Bale_Mountains_National_Park_(6)_(cropped).jpg",
       "title": "Ethiopian wolf, Sanetti Plateau, Bale Mountains National Park (6) (cropped)",
+      "width": 1600,
+      "height": 1019,
+      "cut": [
+        1549,
+        971
+      ],
+      "grounded": false
+    },
+    "second": {
+      "alt": "Ethiopian wolf resting among pale highland shrubs, ears raised",
+      "author": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_wolf_(Canis_simensis_citernii)_2.jpg",
+      "title": "Ethiopian wolf (Canis simensis citernii) 2",
       "width": 2000,
-      "height": 1274
+      "height": 1298
     }
   }
 }

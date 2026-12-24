@@ -72,14 +72,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Whale_Shark_(Rhincodon_typus)_with_open_mouth_in_La_Paz,_Mexico.jpg",
       "title": "Whale Shark (Rhincodon typus) with open mouth in La Paz, Mexico",
-      "width": 2560,
-      "height": 1920,
-      "box": [
-        0.369,
-        0.309,
-        1.0,
-        0.799
-      ]
+      "width": 1600,
+      "height": 1200,
+      "cut": [
+        1617,
+        943
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Diver swimming above a whale shark in green water",

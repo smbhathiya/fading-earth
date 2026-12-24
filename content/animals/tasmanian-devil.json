@@ -54,14 +54,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Sarcophilus_harrisii_taranna.jpg",
       "title": "Sarcophilus harrisii taranna",
-      "width": 1920,
-      "height": 1252,
-      "box": [
-        0.212,
-        0.251,
-        0.959,
-        0.827
-      ]
+      "width": 1600,
+      "height": 1043,
+      "cut": [
+        1437,
+        726
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Tasmanian devil lying on the ground",

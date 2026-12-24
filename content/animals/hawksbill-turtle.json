@@ -69,14 +69,13 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Eretmochelys-imbricata-K%C3%A9lonia-2.JPG",
       "title": "Eretmochelys-imbricata-Kélonia-2",
-      "width": 2560,
-      "height": 1707,
-      "box": [
-        0.155,
-        0.133,
-        0.912,
-        0.879
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1800,
+        1182
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Close view of a hawksbill turtle's patterned head and beak",

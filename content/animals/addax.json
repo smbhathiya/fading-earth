@@ -50,14 +50,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:A_big_male_Addax_showing_as_the_power_of_his_horns.jpg",
       "title": "A big male Addax showing as the power of his horns",
-      "width": 1920,
-      "height": 1280,
-      "box": [
-        0.256,
-        0.115,
-        0.804,
-        0.875
-      ]
+      "width": 1600,
+      "height": 1067,
+      "cut": [
+        1058,
+        977
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Two addax feeding under acacia trees",

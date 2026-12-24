@@ -72,14 +72,13 @@
       "licenseUrl": null,
       "page": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
       "title": "Anim1754 - Flickr - NOAA Photo Library",
-      "width": 2560,
-      "height": 1772,
-      "box": [
-        0.128,
-        0.064,
-        0.887,
-        0.864
-      ]
+      "width": 1600,
+      "height": 1108,
+      "cut": [
+        1800,
+        1311
+      ],
+      "grounded": false
     },
     "second": {
       "alt": "Two blue whales surfacing side by side in bright blue water",
