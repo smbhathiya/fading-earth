@@ -36,6 +36,8 @@ export type Animal = {
   /** Side of the screen the text goes on. */
   side: "left" | "right";
   zoom: number;
+  /** Lets a photo with a soft edge slide further aside to clear the text. */
+  bleed?: number;
   alt: string;
   alt2: string;
   wiki: string;
@@ -159,6 +161,7 @@ export const animals: Animal[] = [
     focal: [0.56, 0.36],
     side: "right",
     zoom: 1.12,
+    bleed: 0.14,
     alt: "Female black rhino standing in long green grass, facing the camera",
     alt2: "Black rhino walking in profile in Etosha, Namibia",
     wiki: "https://en.wikipedia.org/wiki/Black_rhinoceros",
@@ -246,7 +249,7 @@ export const animals: Animal[] = [
     life: "Smaller than its savanna relative, with straighter tusks and rounder ears. It eats fruit and carries the seeds for kilometres, planting the next generation of trees as it walks.",
     threat:
       "Ivory poaching above all, helped by new logging roads into forest that was once hard to reach. Females have calves slowly, so losses take decades to replace.",
-    hope: "Gabon is the stronghold, with an estimated 95,000 forest elephants counted in 2021.",
+    hope: "Gabon is the stronghold, home to an estimated 95,000 forest elephants in 2021.",
     accent: "#cdbb8e",
     focal: [0.5, 0.35],
     side: "right",

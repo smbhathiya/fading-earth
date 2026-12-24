@@ -32,7 +32,8 @@ export function Stage({
   const canvas = useRef<HTMLCanvasElement>(null);
   const report = useRef(onSlide);
   const [active, setActive] = useState(0);
-  const [live, setLive] = useState(false);
+  // "wait" shows a soft-focus photo, "live" the 3D view, "flat" a plain photo when WebGL is unavailable.
+  const [view, setView] = useState<"wait" | "live" | "flat">("wait");
 
   useEffect(() => {
     report.current = onSlide;
@@ -50,6 +51,7 @@ export function Stage({
     let visible = true;
     let dirty = true;
     let shown = -1;
+    let clock = 0;
     let pos = -1;
     let drawn = false;
     const goal: [number, number] = [0, 0];
@@ -60,22 +62,26 @@ export function Stage({
       renderer = new GlassRenderer(canvas.current!, slides, () => (dirty = true));
     } catch (e) {
       console.warn("Showing plain photos instead of the 3D view.", e);
+      setView("flat");
     }
 
     const tick = (time: number) => {
       raf = visible ? requestAnimationFrame(tick) : 0;
       const target = Math.min(Math.max(-root.getBoundingClientRect().top / innerHeight, 0), last);
       const before = pos;
+      // Ease by elapsed time so it feels the same at any refresh rate.
+      const step = clock ? (time - clock) / 1000 : 0;
+      clock = time;
       if (pos < 0) pos = target;
       else if (still.matches) pos = Math.round(target);
-      else pos += (target - pos) * 0.14;
+      else pos += (target - pos) * (1 - Math.exp(-step * 9));
       if (Math.abs(target - pos) < 0.0005) pos = still.matches ? Math.round(target) : target;
 
       if (!still.matches) {
         const x = goal[0] + Math.sin(time / 3100) * 0.22;
         const y = goal[1] + Math.cos(time / 3900) * 0.16;
-        ptr[0] += (x - ptr[0]) * 0.05;
-        ptr[1] += (y - ptr[1]) * 0.05;
+        ptr[0] += (x - ptr[0]) * (1 - Math.exp(-step * 3));
+        ptr[1] += (y - ptr[1]) * (1 - Math.exp(-step * 3));
         dirty = true;
       }
 
@@ -103,7 +109,7 @@ export function Stage({
           dirty = false;
           if (!drawn) {
             drawn = true;
-            setLive(true);
+            setView("live");
           }
         }
       }
@@ -117,7 +123,7 @@ export function Stage({
     const lost = (e: Event) => {
       e.preventDefault();
       renderer = null;
-      setLive(false);
+      setView("flat");
     };
     const resize = () => (dirty = true);
     const seen = new IntersectionObserver(([entry]) => {
@@ -143,7 +149,7 @@ export function Stage({
   }, [slides]);
 
   return (
-    <section ref={section} className={`stage ${live ? "is-live" : ""} ${className}`} style={{ height: `${slides.length * 100}vh` }}>
+    <section ref={section} className={`stage is-${view} ${className}`} style={{ height: `${slides.length * 100}vh` }}>
       <div className="stage-pin">
         {/* Shown until the canvas is ready, and kept if WebGL is unavailable. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

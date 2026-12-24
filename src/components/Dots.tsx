@@ -68,7 +68,7 @@ export function Dots() {
     <section className="dots wrap" id="numbers">
       <div className="dots-text">
         <h2>Every dot is one living animal</h2>
-        <p>These are all of them. Not in one park or one country, but in the whole wild world.</p>
+        <p>Not in one park or one country, but in the whole wild world. Counts for the wolf and rhino are adults only.</p>
         <div className="dots-pick" role="group" aria-label="Choose an animal">
           {counted.map((c, i) => (
             <button key={c.slug} aria-pressed={i === pick} onClick={() => setPick(i)}>

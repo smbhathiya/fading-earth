@@ -12,7 +12,7 @@ export function HomeStage() {
   const [current, setCurrent] = useState(0);
   const slides = useMemo(
     () => [
-      { ...slideFor(tiger), anchor: [0.66, 0.44] as [number, number], zoom: 1.3, shade: -1 },
+      { ...slideFor(tiger), anchor: [0.7, 0.44] as [number, number], zoom: 1.2, bleed: 0.09, shade: -1 },
       ...animals.map((a) => (a === tiger ? slideFor(a, "second") : slideFor(a))),
     ],
     [],

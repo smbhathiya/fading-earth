@@ -13,6 +13,8 @@ export type Slide = {
   /** Where the subject should sit on a wide screen, 0 to 1 from the top left. */
   anchor: [number, number];
   zoom: number;
+  /** How far the view may run past the side edges, where the photo is mirrored. Only for soft backgrounds. */
+  bleed?: number;
   /** Which side to darken behind text: -1 left, 1 right. */
   shade: number;
 };
@@ -43,6 +45,9 @@ vec3 photo(sampler2D t, vec2 p, vec4 win, vec4 sub, float lod){
   float d=1.-smoothstep(0.,1.,length((uv-sub.xy)/sub.zw));
   uv-=uPtr*(d-.3)*.03;
   uv=(uv-sub.xy)*(1.-d*.018*length(uPtr))+sub.xy;
+  // Past the edge the photo mirrors, so blur toward the edge until the seam is invisible.
+  if(win.x<0.) lod+=smoothstep(.09,-.01,uv.x)*5.5;
+  if(win.x+win.z>1.) lod+=smoothstep(.91,1.01,uv.x)*5.5;
   return textureLod(t,uv,lod).rgb;
 }
 
@@ -86,9 +91,9 @@ void main(){
     if(d>1.) continue;
     vec2 e=vec2(1.,0.);
     vec2 n=normalize(vec2(box(l+e.xy,h,rad)-box(l-e.xy,h,rad),box(l+e.yx,h,rad)-box(l-e.yx,h,rad))+1e-5);
-    float band=min(30.*uDpr,min(h.x,h.y)*.9);
+    float band=min(36.*uDpr,min(h.x,h.y)*.9);
     float t=clamp(1.+d/band,0.,1.);
-    float bend=1.-sqrt(max(0.,1.-t*t));
+    float bend=1.-sqrt(max(0.,1.-t*t*.98));
     vec2 off=-n*bend*band*1.9/uRes;
     float lod=mix(4.6,1.2,t*t);
     vec2 j=vec2(11.*uDpr*(1.-t*t))/uRes;
@@ -102,7 +107,7 @@ void main(){
       vec3 rim=vec3(scene(p+off*.9,lod).r,scene(p+off,lod).g,scene(p+off*1.12,lod).b);
       g=mix(g,rim,smoothstep(.3,.8,t));
     }
-    g=mix(g,vec3(.035,.05,.045),mix(.52,.12,t*t*t));
+    g=mix(g,vec3(.035,.05,.045),mix(.36,.06,t*t*t));
     float light=dot(n,normalize(vec2(-.55,-.85)+uPtr*.35));
     float line=smoothstep(-2.4*uDpr,-.6*uDpr,d);
     g+=line*(pow(max(light,0.),1.5)*.7+pow(max(-light,0.),2.)*.32+.06);
@@ -196,8 +201,8 @@ export class GlassRenderer {
     const w = (screen > t.aspect ? 1 : screen / t.aspect) / zoom;
     const h = (screen > t.aspect ? t.aspect / screen : 1) / zoom;
     const anchor = tall ? [0.5, 0.34] : s.anchor;
-    const clamp = (v: number, size: number) => Math.min(Math.max(v, 0), 1 - size);
-    this.gl.uniform4f(this.loc["uWin" + side], clamp(s.focal[0] - anchor[0] * w, w), clamp(s.focal[1] - anchor[1] * h, h), w, h);
+    const clamp = (v: number, size: number, over = 0) => Math.min(Math.max(v, -over), 1 - size + over);
+    this.gl.uniform4f(this.loc["uWin" + side], clamp(s.focal[0] - anchor[0] * w, w, tall ? 0 : s.bleed), clamp(s.focal[1] - anchor[1] * h, h), w, h);
     this.gl.uniform4f(this.loc["uSub" + side], s.focal[0], s.focal[1], 0.38, 0.6);
   }
 
