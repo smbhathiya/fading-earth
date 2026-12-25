@@ -566,7 +566,7 @@ a.stat:hover { background-color: #ffffff80; transform: translateY(-2px); }
 .versus dl > div + div { border-top: 1px solid var(--line); }
 .versus dd { line-height: 1.4; }
 .versus dd small { display: block; color: var(--soft); min-height: 2.8em; }
-.versus svg { width: min(100%, 15rem); display: block; margin: 1rem auto .5rem; }
+.versus dl svg { width: min(100%, 15rem); display: block; margin: 1rem auto .5rem; }
 .versus circle { fill: #0e1f1c12; }
 .versus .fill { fill: var(--deep); }
 .versus .solid { justify-self: center; }
@@ -688,3 +688,5 @@ a.stat:hover { background-color: #ffffff80; transform: translateY(-2px); }
   .threats > li > img { inset: 0 0 auto; height: 19rem; }
   .threats .glass { width: 100%; }
 }
+.map-note { color: var(--title); font-weight: 500; }
+.threats .soft, .scene .soft, .why b { color: var(--ink); }
