@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { goLite, isLite } from "@/lib/device";
 import { photo } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
@@ -13,11 +13,14 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
 
+/** On tall screens: the free space between the title and the first panel, in pixels. */
+type Room = { top: number; end: number };
+
 /** Sizes the animal to the space between the title and the panels. */
-function place(s: Subject, W: number, H: number): Placement {
+function place(s: Subject, W: number, H: number, room: Room): Placement {
   const tall = W / H < 0.8;
-  const top = H * (tall ? 0.26 : 0.19);
-  const end = H * (tall ? 0.62 : 0.86);
+  const top = tall ? room.top : H * 0.19;
+  const end = tall ? room.end : H * 0.86;
   // On short screens the side panels reach higher, so stay between them.
   const wide = W * (tall ? 0.95 : H < 560 ? 0.44 : 0.62);
   // The last limit keeps every animal to about the same area, so none of them towers over the rest.
@@ -42,7 +45,28 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const wanted = useRef(index);
+  const free = useRef<Room>({ top: 0, end: 0 });
   const [view, setView] = useState<"wait" | "live" | "flat">("wait");
+
+  // Panels differ in height from phone to phone and from animal to animal, so measure the space they leave.
+  useLayoutEffect(() => {
+    const el = root.current!;
+    const title = el.querySelector("h1");
+    const panels = el.querySelector<HTMLElement>(".hero-ui");
+    if (!title || !panels) return;
+    const measure = () => {
+      const H = el.querySelector("canvas")!.clientHeight;
+      const end = panels.offsetTop - 18;
+      const top = Math.min(title.offsetTop + title.offsetHeight + 14, end - H * 0.18);
+      free.current = { top, end };
+      el.style.setProperty("--room-top", `${top}px`);
+      el.style.setProperty("--room", `${end - top}px`);
+    };
+    const watch = new ResizeObserver(measure);
+    [el, title, panels].forEach((x) => watch.observe(x));
+    measure();
+    return () => watch.disconnect();
+  }, []);
 
   useEffect(() => {
     wanted.current = index;
@@ -61,6 +85,7 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       return;
     }
 
+    const room: Room = { ...free.current };
     let raf = 0;
     let visible = true;
     let clock = 0;
@@ -108,7 +133,7 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       if (box.bottom < 0) return;
       // Sharp on every screen, without drawing more detail than the photos have.
       const dpr = Math.min(devicePixelRatio, W < 800 ? 2 : 1.75, 2560 / W) * quality;
-      const sharpFor = (x: Subject) => !lite && place(x, W, H).width * dpr > 1000;
+      const sharpFor = (x: Subject) => !lite && place(x, W, H, room).width * dpr > 1000;
 
       let ready = false;
       try {
@@ -137,11 +162,13 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
           });
         }
       }
-      if (shown < 0) return;
+      if (shown < 0) return void Object.assign(room, free.current);
 
       inT = Math.min(inT + step / 1.5, 1);
       outT = Math.min(outT + step / 1.1, 1);
       const k = 1 - Math.exp(-step * 4);
+      room.top += (free.current.top - room.top) * k;
+      room.end += (free.current.end - room.end) * k;
       ptr[0] += (goal[0] - ptr[0]) * k;
       ptr[1] += (goal[1] - ptr[1]) * k;
 
@@ -156,10 +183,10 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       gl.clear();
       if (leaving >= 0 && outT < 1) {
         const s = subjects[leaving];
-        gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(ease(outT), away), tint: rgb(s.accent), floats: Boolean(s.sea) });
+        gl.draw(figure(s), place(s, W, H, room), { ...frame, burst: Math.max(ease(outT), away), tint: rgb(s.accent), floats: Boolean(s.sea) });
       }
       const s = subjects[shown];
-      gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(1 - ease(inT), away), tint: rgb(s.accent), floats: Boolean(s.sea) });
+      gl.draw(figure(s), place(s, W, H, room), { ...frame, burst: Math.max(1 - ease(inT), away), tint: rgb(s.accent), floats: Boolean(s.sea) });
     };
 
     const move = (e: PointerEvent) => {

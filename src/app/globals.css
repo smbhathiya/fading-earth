@@ -206,7 +206,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-aspect-ratio: 4/5) {
   .hero h1 { flex-direction: column; font-size: min(19vw, 13vh); line-height: .82; padding-top: var(--head); padding-inline: calc(var(--gap) * .8); }
   .hero h1 span:last-child { align-self: flex-end; }
-  .stage-still { inset: 24% 0 auto; width: 100%; height: 39%; }
+  .stage-still { inset: var(--room-top, 24%) 0 auto; width: 100%; height: var(--room, 36%); }
   .profile h1 { display: block; text-align: left; white-space: normal; font-size: min(calc(128vw / max(var(--word), 5)), 13vh); text-wrap: initial; }
 }
 @media (max-width: 700px) {
@@ -233,7 +233,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 /* Short, wide screens such as a phone on its side. */
 @media (max-height: 560px) and (min-aspect-ratio: 4/5) {
-  :root { --head: 3.6rem; }
+  :root { --head: 4.5rem; }
   .stage-pin { min-height: 20rem; }
   .top { padding-block: .5rem; }
   .hero-ui { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 15rem); gap: .75rem; padding-bottom: .75rem; }
@@ -250,7 +250,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .tally ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.75rem, 1.4vw, 1.5rem); margin: clamp(2rem, 4vw, 3.5rem) 0 2rem; }
 .tally li { position: relative; border-radius: calc(var(--panel) + .5rem); overflow: hidden; padding: 2rem .75rem .75rem; background: var(--field); }
 .tally .fig { aspect-ratio: 1 / .84; }
-.tally li .glass { position: relative; z-index: 2; margin-top: -9%; padding: 1.4rem 1.5rem 1.5rem; min-height: 12.5rem; display: grid; align-content: space-between; gap: .8rem; }
+.tally li .glass { position: relative; z-index: 2; margin-top: -4%; padding: 1.4rem 1.5rem 1.5rem; min-height: 12.5rem; display: grid; align-content: space-between; gap: .8rem; }
 .tally b { font-size: clamp(3.6rem, 7.4vw, 7.5rem); font-weight: 850; font-stretch: 125%; letter-spacing: -.07em; line-height: .8; }
 .tally li .glass span { font-weight: 550; line-height: 1.35; max-width: 17em; }
 @media (max-width: 760px) { .tally ul { grid-template-columns: 1fr; } .tally li { max-width: 26rem; width: 100%; margin-inline: auto; } }
@@ -627,7 +627,13 @@ a.stat:hover { background-color: #ffffff80; transform: translateY(-2px); }
 .near a > span:not(.fig) { align-self: end; padding: 1.1rem 1.3rem 1.3rem; font-size: clamp(1.15rem, 2vw, 2.2rem); font-weight: 750; font-stretch: 125%; letter-spacing: -.04em; line-height: 1.05; }
 .near small { display: block; font-size: 1rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; margin-bottom: .4rem; }
 @media (max-width: 700px) { .near a { grid-template-columns: 1fr; padding: 1rem; align-items: start; } .near a:last-child .fig { order: 0; } }
-@media (max-width: 860px) { .story, .where { grid-template-columns: 1fr; } .scene > .wrap:not(.credit) { grid-template-columns: 1fr; } .scene { padding-top: 46svh; } .scene > img { height: 70svh; } }
+@media (max-width: 860px) { .story, .where { grid-template-columns: 1fr; } .scene > .wrap:not(.credit) { grid-template-columns: 1fr; } }
+/* Stacked layout: the photo keeps its own space and the panels only overlap its lower edge. */
+@media (max-width: 860px) {
+  .scene { display: block; min-height: 0; padding: 0 0 1rem; border-radius: 2rem; background: var(--field); }
+  .scene > img { position: relative; z-index: 0; display: block; height: min(52svh, 30rem); }
+  .scene > .wrap:not(.credit) { position: relative; margin-top: -2.5rem; width: calc(100% - 1.2rem); }
+}
 
 .credits ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 2rem 1.25rem; margin-top: 2rem; width: 100%; }
 .credits li { padding: .7rem .7rem 1rem; border-radius: 1.6rem; background: var(--pane); box-shadow: var(--rim), 0 .8rem 1.4rem -1rem #0e1f1c59; }
@@ -689,3 +695,33 @@ a.stat:hover { background-color: #ffffff80; transform: translateY(-2px); }
 }
 .map-note { color: var(--title); font-weight: 500; }
 .threats .soft, .scene .soft, .why b { color: var(--ink); }
+/* Phones and tablets: one glass bar across the top, so page text never shows between separate buttons. */
+@media (max-width: 1000px) {
+  .top { inset: .6rem .6rem auto; padding: .25rem .25rem .25rem .1rem; border-radius: 3rem; pointer-events: auto; }
+  .top::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(155deg, #ffffffd1, #ffffff94 45%, #ffffffb3); backdrop-filter: blur(16px) saturate(1.6); box-shadow: var(--rim), 0 .9rem 1.6rem -1rem #0e1f1c80; }
+  .top .glass { background: none; box-shadow: none; backdrop-filter: none; }
+  .top .glass::before, .top .glass::after { display: none; }
+  .top-tools { gap: 0; }
+  .top-saved b { top: .1rem; right: .1rem; }
+}
+@media (max-width: 700px) {
+  .explorer > .bar { position: relative; top: auto; }
+  .pins img { width: 1.45rem; height: 1.45rem; }
+  .pins button { border-width: 2px; }
+  .table img { width: 2.1rem; height: 2.1rem; }
+  .table th a { font-size: .95rem; line-height: 1.2; }
+  .table td:nth-child(2) { width: 42%; }
+  .map-side > .pick { margin-top: .35rem; }
+}
+/* The menu and search sit on a calmer background on phones. */
+@media (max-width: 700px) { dialog::backdrop { background: #e6efedd9; backdrop-filter: blur(14px); } }
+/* Long names shrink or wrap inside their column instead of making the page wider than a small phone. */
+.crowd > div, .versus article { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) { .crowd, .story, .where, .earth { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .near { gap: .6rem; }
+  .near a { grid-template-columns: minmax(0, 1fr); padding: .5rem; }
+  .near a > span:not(.fig) { padding: .8rem .75rem .9rem; font-size: clamp(.92rem, 4.4vw, 1.3rem); overflow-wrap: break-word; }
+  .versus-pick .pick { max-width: 100%; }
+}
