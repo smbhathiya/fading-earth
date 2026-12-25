@@ -16,7 +16,7 @@ export function HomeHero({ animals, alts, total }: { animals: AnimalCard[]; alts
   const [hovering, setHovering] = useState(false);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [tabHidden, setTabHidden] = useState(false);
-  const [railPill, setRailPill] = useState({ x: 0, w: 0, show: false });
+  const [railPill, setRailPill] = useState({ x: 0, w: 0, show: false, animate: false });
   const rail = useRef<HTMLDivElement>(null);
   const a = animals[i];
 
@@ -50,10 +50,10 @@ export function HomeHero({ animals, alts, total }: { animals: AnimalCard[]; alts
     const sync = () => {
       const btn = r.querySelectorAll<HTMLElement>("button")[targetIdx];
       if (!btn) {
-        setRailPill((p) => (p.show ? { ...p, show: false } : p));
+        setRailPill((p) => (p.show ? { ...p, show: false, animate: false } : p));
         return;
       }
-      setRailPill({ x: btn.offsetLeft, w: btn.offsetWidth, show: true });
+      setRailPill((p) => ({ x: btn.offsetLeft, w: btn.offsetWidth, show: true, animate: p.show }));
     };
     sync();
     const ro = new ResizeObserver(sync);
@@ -84,39 +84,41 @@ export function HomeHero({ animals, alts, total }: { animals: AnimalCard[]; alts
           </div>
         </div>
         <div className="hero-pick">
-          <button type="button" className="glass round" onClick={() => go(i - 1)} aria-label="Previous animal"><Icon name="left" /></button>
-          <div
-            ref={rail}
-            className="glass rail"
-            role="group"
-            aria-label="Choose an animal"
-            onPointerLeave={() => setHoverIdx(null)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHoverIdx(null);
-            }}
-          >
-            <span
-              className="rail-pill"
-              aria-hidden="true"
-              style={{ width: railPill.w, transform: `translate3d(${railPill.x}px, 0, 0)`, opacity: railPill.show ? 1 : 0 }}
-            />
-            {animals.map((x, n) => (
-              <button
-                key={x.slug}
-                type="button"
-                onClick={() => go(n)}
-                onPointerEnter={() => setHoverIdx(n)}
-                onFocus={() => setHoverIdx(n)}
-                aria-label={x.name}
-                aria-pressed={n === i}
-                title={x.name}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(x.slug, "-dot")} alt="" width={48} height={48} />
-              </button>
-            ))}
+          <button type="button" className="glass round hero-step" onClick={() => go(i - 1)} aria-label="Previous animal"><Icon name="left" /></button>
+          <div className="glass rail-shell">
+            <div
+              ref={rail}
+              className="rail"
+              role="group"
+              aria-label="Choose an animal"
+              onPointerLeave={() => setHoverIdx(null)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHoverIdx(null);
+              }}
+            >
+              <span
+                className={railPill.animate ? "rail-pill is-animated" : "rail-pill"}
+                aria-hidden="true"
+                style={{ width: railPill.w, transform: `translate3d(${railPill.x}px, 0, 0)`, opacity: railPill.show ? 1 : 0 }}
+              />
+              {animals.map((x, n) => (
+                <button
+                  key={x.slug}
+                  type="button"
+                  onClick={() => go(n)}
+                  onPointerEnter={() => setHoverIdx(n)}
+                  onFocus={() => setHoverIdx(n)}
+                  aria-label={x.name}
+                  aria-pressed={n === i}
+                  title={x.name}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo(x.slug, "-dot")} alt="" width={48} height={48} />
+                </button>
+              ))}
+            </div>
           </div>
-          <button type="button" className="glass round" onClick={() => go(i + 1)} aria-label="Next animal"><Icon name="right" /></button>
+          <button type="button" className="glass round hero-step" onClick={() => go(i + 1)} aria-label="Next animal"><Icon name="right" /></button>
           <button
             type="button"
             className="glass round hero-play"

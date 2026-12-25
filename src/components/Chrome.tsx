@@ -22,18 +22,18 @@ export function Header({ entries }: { entries: Entry[] }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [q, setQ] = useState("");
-  const [pill, setPill] = useState({ x: 0, w: 0, show: false, hover: false });
+  const [pill, setPill] = useState({ x: 0, w: 0, show: false, animate: false });
   const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
-  const movePill = useCallback((el: HTMLElement | null, hover: boolean) => {
+  const movePill = useCallback((el: HTMLElement | null) => {
     if (!el) {
-      setPill((p) => (p.show || p.hover ? { ...p, show: false, hover: false } : p));
+      setPill((p) => (p.show ? { ...p, show: false, animate: false } : p));
       return;
     }
-    setPill({ x: el.offsetLeft, w: el.offsetWidth, show: true, hover });
+    setPill((p) => ({ x: el.offsetLeft, w: el.offsetWidth, show: true, animate: p.show }));
   }, []);
   const syncActivePill = useCallback(() => {
     const active = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? null;
-    movePill(active, false);
+    movePill(active);
   }, [movePill]);
   const openSearch = () => {
     if (!search.current?.open) search.current?.showModal();
@@ -89,7 +89,7 @@ export function Header({ entries }: { entries: Entry[] }) {
         }}
       >
         <span
-          className={pill.hover ? "nav-pill is-hover" : "nav-pill"}
+          className={pill.animate ? "nav-pill is-animated" : "nav-pill"}
           aria-hidden="true"
           style={{ width: pill.w, transform: `translate3d(${pill.x}px, 0, 0)`, opacity: pill.show ? 1 : 0 }}
         />
@@ -98,8 +98,8 @@ export function Header({ entries }: { entries: Entry[] }) {
             key={p.href}
             href={p.href}
             aria-current={here(p.href)}
-            onPointerEnter={(e) => movePill(e.currentTarget, true)}
-            onFocus={(e) => movePill(e.currentTarget, true)}
+            onPointerEnter={(e) => movePill(e.currentTarget)}
+            onFocus={(e) => movePill(e.currentTarget)}
           >
             {p.label}
           </Link>
