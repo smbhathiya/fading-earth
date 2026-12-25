@@ -7,7 +7,20 @@ import { Crowd } from "@/components/Crowd";
 import { animals, bySlug, cards, toCard, totals } from "@/lib/animals";
 import { GROUPS, REGIONS, THREATS, type Threat } from "@/lib/types";
 
-export const metadata: Metadata = { title: "The numbers", description: `How many are left of ${totals.animals} endangered animals, in one list.` };
+export const metadata: Metadata = {
+  title: "The numbers",
+  description: `How many are left of ${totals.animals} endangered animals, in one list.`,
+  alternates: { canonical: "/numbers" },
+  openGraph: {
+    title: "The numbers",
+    description: `How many are left of ${totals.animals} endangered animals, in one list.`,
+    url: "/numbers",
+  },
+  twitter: {
+    title: "The numbers",
+    description: `How many are left of ${totals.animals} endangered animals, in one list.`,
+  },
+};
 
 type Bar = { label: string; n: number; href: string };
 const Bars = ({ title, bars }: { title: string; bars: Bar[] }) => {

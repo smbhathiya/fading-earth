@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { RandomButton } from "@/components/Bits";
 import { ChangeBars } from "@/components/ChangeBars";
@@ -8,6 +9,10 @@ import { Shelf } from "@/components/Shelf";
 import { animals, bySlug, cards, featured, toCard, totals } from "@/lib/animals";
 import { photo } from "@/lib/site";
 import { THREATS, type Threat } from "@/lib/types";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const comebacks = ["kakapo", "california-condor", "golden-lion-tamarin", "amur-leopard"];
 

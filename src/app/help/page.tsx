@@ -3,7 +3,20 @@ import { ChangeBars } from "@/components/ChangeBars";
 import { PageTop } from "@/components/Cutout";
 import { bySlug, cards, toCard } from "@/lib/animals";
 
-export const metadata: Metadata = { title: "How to help", description: "What has worked for endangered animals, and what you can do from home." };
+export const metadata: Metadata = {
+  title: "How to help",
+  description: "What has worked for endangered animals, and what you can do from home.",
+  alternates: { canonical: "/help" },
+  openGraph: {
+    title: "How to help",
+    description: "What has worked for endangered animals, and what you can do from home.",
+    url: "/help",
+  },
+  twitter: {
+    title: "How to help",
+    description: "What has worked for endangered animals, and what you can do from home.",
+  },
+};
 
 const acts = [
   ["Leave wildlife products behind", "Never buy ivory, tortoiseshell, skins or horn, including items sold as old or antique."],
