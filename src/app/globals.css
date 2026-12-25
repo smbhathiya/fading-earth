@@ -430,8 +430,7 @@ button.pick { padding: 0 1.1rem; }
 .rows small { display: block; color: var(--soft); font-weight: 400; }
 .rows .save { box-shadow: none; }
 @media (max-width: 1000px) { .rows a { grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: .9rem; } .rows img { width: 3.25rem; height: 3.25rem; } .rows .status, .rows .trend { display: none; } .rows b { text-align: right; font-weight: 500; } }
-@media (max-width: 480px) { .rows b { display: block; max-width: 6.5rem; line-height: 1.25; font-size: .95rem; } .rows-name { font-size: 1.05rem; } }
-@media (max-width: 370px) { .rows a { grid-template-columns: 3.25rem minmax(0, 1fr); gap: .2rem .9rem; } .rows img { grid-row: span 2; } .rows b { max-width: none; text-align: left; } }
+@media (max-width: 480px) { .rows { padding: .4rem; } .rows a { grid-template-columns: 3.25rem minmax(0, 1fr); gap: .15rem .9rem; } .rows img { grid-row: span 2; } .rows b { text-align: left; } .rows-name { font-size: 1.05rem; } }
 
 /* Map */
 .map { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; display: grid; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); padding: calc(var(--head) + .5rem) var(--gap) 1.25rem; gap: 1.5rem; transition: --accent 1s; }
@@ -566,7 +565,7 @@ a.stat:hover { background-color: #ffffff80; transform: translateY(-2px); }
 .versus dl > div + div { border-top: 1px solid var(--line); }
 .versus dd { line-height: 1.4; }
 .versus dd small { display: block; color: var(--soft); min-height: 2.8em; }
-.versus dl svg { width: min(100%, 15rem); display: block; margin: 1rem auto .5rem; }
+.versus dl svg:not(.icon) { width: min(100%, 15rem); display: block; margin: 1rem auto .5rem; }
 .versus circle { fill: #0e1f1c12; }
 .versus .fill { fill: var(--deep); }
 .versus .solid { justify-self: center; }
