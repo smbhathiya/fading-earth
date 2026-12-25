@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { isLite } from "@/lib/device";
 
 /** Panels that sit over something worth bending. The rest use plain frosted glass. */
-const LENSES = ".top .glass, .hero-ui .glass, .map-side .glass, .map-card, .scene .glass, .threats .glass, .bar.glass, .finder .glass, .sheet .glass, .verdict.glass, .versus .glass, .stat-main";
+const LENSES = ".top .glass, .hero-ui .glass, .map-side .glass, .map-card, .scene .glass, .threats .glass, .bar.glass, .finder .glass, .sheet .glass, .verdict.glass, .versus .glass, .stat-main, .shelf-controls .glass, .back-to-top";
 const SVG = "http://www.w3.org/2000/svg";
 
 /**
@@ -84,7 +84,7 @@ export function LiquidGlass() {
         const f = document.createElementNS(SVG, "filter");
         f.id = key;
         for (const [k, v] of Object.entries({ filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", x: 0, y: 0, width: w, height: h, "color-interpolation-filters": "sRGB" })) f.setAttribute(k, String(v));
-        f.innerHTML = `<feImage href="${lensMap(w, h, r, rim)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/><feGaussianBlur in="SourceGraphic" stdDeviation="${h < 80 ? 2.5 : 5}" result="soft"/><feDisplacementMap in="soft" in2="map" scale="${Math.round(rim * 2.6)}" xChannelSelector="R" yChannelSelector="G"/>`;
+        f.innerHTML = `<feImage href="${lensMap(w, h, r, rim)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/><feGaussianBlur in="SourceGraphic" stdDeviation="${h < 80 ? 2 : 4}" result="soft"/><feDisplacementMap in="soft" in2="map" scale="${Math.round(rim * 2.1)}" xChannelSelector="R" yChannelSelector="G"/>`;
         svg.append(f);
         made.set(key, f);
       }

@@ -55,10 +55,10 @@
       "width": 1600,
       "height": 1067,
       "cut": [
-        1277,
-        1707
+        995,
+        618
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Sumatran tiger walking along a rock ledge",

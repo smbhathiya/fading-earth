@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
-import { Footer, Header } from "@/components/Chrome";
+import { BackToTop, Footer, Header, ScrollPill } from "@/components/Chrome";
 import { LiquidGlass } from "@/components/LiquidGlass";
 import { animals, totals } from "@/lib/animals";
 import { SITE } from "@/lib/site";
@@ -11,8 +11,14 @@ const mona = Mona_Sans({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variab
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL to the real address when the site goes online.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  applicationName: SITE,
   title: { default: `${SITE}: ${totals.animals} endangered animals`, template: `%s | ${SITE}` },
   description: `${totals.animals} endangered animals, how many are left, what threatens them and what is keeping them alive.`,
+  openGraph: {
+    siteName: SITE,
+    title: `${SITE}: ${totals.animals} endangered animals`,
+    description: `${totals.animals} endangered animals, how many are left, what threatens them and what is keeping them alive.`,
+  },
 };
 export const viewport: Viewport = { themeColor: "#07090e", colorScheme: "dark", viewportFit: "cover" };
 
@@ -25,6 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <LiquidGlass />
+        <ScrollPill />
+        <BackToTop />
         <Header entries={entries} />
         <main id="main">{children}</main>
         <Footer />

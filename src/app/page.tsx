@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { PhotoCard, RandomButton } from "@/components/Bits";
+import { RandomButton } from "@/components/Bits";
 import { ChangeBars } from "@/components/ChangeBars";
 import { HomeGlobe } from "@/components/HomeGlobe";
 import { HomeHero } from "@/components/HomeHero";
+import { Shelf } from "@/components/Shelf";
 import { animals, bySlug, cards, featured, toCard, totals } from "@/lib/animals";
 import { photo } from "@/lib/site";
 import { THREATS, type Threat } from "@/lib/types";
@@ -35,9 +36,7 @@ export default function Home() {
           <h2>Fewest left</h2>
           <div className="row"><RandomButton slugs={animals.map((a) => a.slug)} /><Link className="solid" href="/animals">All {totals.animals} animals</Link></div>
         </div>
-        <div className="shelf" tabIndex={0} role="group" aria-label="The animals with the fewest left">
-          {cards.slice(0, 9).map((a) => <PhotoCard key={a.slug} a={a} />)}
-        </div>
+        <Shelf animals={cards.slice(0, 9)} />
       </section>
 
       <HomeGlobe animals={cards} />

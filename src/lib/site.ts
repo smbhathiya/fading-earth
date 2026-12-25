@@ -1,4 +1,5 @@
-export const SITE = "Still Here";
+export const SITE = "Wild Atlas";
+export const SITE_WORDS: readonly [string, string] = ["Wild", "Atlas"];
 
 export const PAGES = [
   { href: "/animals", label: "Animals", about: "Search and filter every animal" },

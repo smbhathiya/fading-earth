@@ -58,10 +58,10 @@
       "width": 1600,
       "height": 1280,
       "cut": [
-        1363,
-        1421
+        678,
+        725
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Red wolf standing on bare earth, facing the camera",

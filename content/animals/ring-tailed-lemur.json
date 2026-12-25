@@ -49,10 +49,10 @@
       "width": 1600,
       "height": 1013,
       "cut": [
-        1800,
-        1342
+        753,
+        864
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Ring-tailed lemur carrying a young one on its back",

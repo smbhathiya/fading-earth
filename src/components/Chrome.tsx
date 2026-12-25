@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSaved } from "@/lib/saved";
 import { PAGES, photo, SITE } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
@@ -20,12 +20,34 @@ export function Header({ entries }: { entries: Entry[] }) {
   const menu = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const [q, setQ] = useState("");
+  const [pill, setPill] = useState({ x: 0, w: 0, show: false, hover: false });
   const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+  const movePill = useCallback((el: HTMLElement | null, hover: boolean) => {
+    if (!el) {
+      setPill((p) => (p.show || p.hover ? { ...p, show: false, hover: false } : p));
+      return;
+    }
+    setPill({ x: el.offsetLeft, w: el.offsetWidth, show: true, hover });
+  }, []);
+  const syncActivePill = useCallback(() => {
+    const active = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? null;
+    movePill(active, false);
+  }, [movePill]);
   const openSearch = () => {
     if (!search.current?.open) search.current?.showModal();
     requestAnimationFrame(() => inputRef.current?.focus());
   };
+
+  useEffect(() => {
+    syncActivePill();
+    const nav = navRef.current;
+    if (!nav) return;
+    const ro = new ResizeObserver(syncActivePill);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [path, syncActivePill]);
 
   useEffect(() => {
     menu.current?.close();
@@ -57,8 +79,31 @@ export function Header({ entries }: { entries: Entry[] }) {
   return (
     <header className="top">
       <Link href="/" className="brand">{SITE}</Link>
-      <nav className="glass top-nav" aria-label="Main">
-        {PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={here(p.href)}>{p.label}</Link>)}
+      <nav
+        ref={navRef}
+        className="glass top-nav"
+        aria-label="Main"
+        onPointerLeave={syncActivePill}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) syncActivePill();
+        }}
+      >
+        <span
+          className={pill.hover ? "nav-pill is-hover" : "nav-pill"}
+          aria-hidden="true"
+          style={{ width: pill.w, transform: `translate3d(${pill.x}px, 0, 0)`, opacity: pill.show ? 1 : 0 }}
+        />
+        {PAGES.map((p) => (
+          <Link
+            key={p.href}
+            href={p.href}
+            aria-current={here(p.href)}
+            onPointerEnter={(e) => movePill(e.currentTarget, true)}
+            onFocus={(e) => movePill(e.currentTarget, true)}
+          >
+            {p.label}
+          </Link>
+        ))}
       </nav>
       <div className="top-tools">
         <button className="glass round" onClick={openSearch} aria-label="Search animals"><Icon name="search" /></button>
@@ -105,6 +150,91 @@ export function Header({ entries }: { entries: Entry[] }) {
         </form>
       </dialog>
     </header>
+  );
+}
+
+export function ScrollPill() {
+  const thumb = useRef<HTMLSpanElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const pill = root.current;
+    const bar = thumb.current;
+    if (!pill || !bar) return;
+    let timer = 0;
+    let raf = 0;
+
+    const update = (show: boolean) => {
+      raf = 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      if (max <= 8) {
+        pill.classList.remove("is-scrolling");
+        return;
+      }
+      const view = window.innerHeight - 24;
+      const h = Math.min(Math.max((window.innerHeight / doc.scrollHeight) * view, 44), 120);
+      const y = (Math.min(Math.max(window.scrollY, 0), max) / max) * Math.max(view - h, 0);
+      bar.style.height = `${h}px`;
+      bar.style.transform = `translate3d(0, ${y}px, 0)`;
+      if (show) {
+        pill.classList.add("is-scrolling");
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => pill.classList.remove("is-scrolling"), 850);
+      }
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(() => update(true));
+    };
+    const onResize = () => {
+      if (!raf) raf = requestAnimationFrame(() => update(false));
+    };
+
+    update(false);
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onResize, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="scroll-pill" aria-hidden="true">
+      <span ref={thumb} className="scroll-pill-thumb" />
+    </div>
+  );
+}
+
+export function BackToTop() {
+  const path = usePathname();
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (path === "/map") {
+      setShown(false);
+      return;
+    }
+    const sync = () => setShown(window.scrollY > 420);
+    sync();
+    addEventListener("scroll", sync, { passive: true });
+    return () => removeEventListener("scroll", sync);
+  }, [path]);
+
+  if (path === "/map") return null;
+  return (
+    <button
+      type="button"
+      className={shown ? "glass round back-to-top is-shown" : "glass round back-to-top"}
+      aria-label="Back to top"
+      tabIndex={shown ? 0 : -1}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <Icon name="top" />
+    </button>
   );
 }
 
