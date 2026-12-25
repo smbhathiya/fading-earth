@@ -5,7 +5,20 @@ import { animals, bySlug, toCard, totals } from "@/lib/animals";
 import { photo } from "@/lib/site";
 import { THREATS, type Threat } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Threats", description: "What is pushing endangered animals out, and which animals each threat affects." };
+export const metadata: Metadata = {
+  title: "Threats",
+  description: "What is pushing endangered animals out, and which animals each threat affects.",
+  alternates: { canonical: "/threats" },
+  openGraph: {
+    title: "Threats",
+    description: "What is pushing endangered animals out, and which animals each threat affects.",
+    url: "/threats",
+  },
+  twitter: {
+    title: "Threats",
+    description: "What is pushing endangered animals out, and which animals each threat affects.",
+  },
+};
 
 /** Preferred photo for each threat. Any left out falls back to an animal it affects. */
 const COVERS: Partial<Record<Threat, string>> = {

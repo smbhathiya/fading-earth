@@ -7,7 +7,7 @@ import { Cutout } from "@/components/Cutout";
 import { Globe } from "@/components/Globe";
 import { ProfileHero } from "@/components/ProfileHero";
 import { animals, bySlug, toCard } from "@/lib/animals";
-import { photo } from "@/lib/site";
+import { photo, SITE, SITE_URL } from "@/lib/site";
 import { THREATS } from "@/lib/types";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,7 +17,36 @@ export const generateStaticParams = () => animals.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = bySlug((await params).slug);
-  return a ? { title: a.name, description: `${a.line} ${a.figure} ${a.figureNote}.`, openGraph: { images: [photo(a.slug)] } } : {};
+  if (!a) return {};
+  const description = `${a.line} ${a.figure} ${a.figureNote}. ${a.status} in ${a.place}.`;
+  const url = `/animals/${a.slug}`;
+  const image = photo(a.slug);
+  return {
+    title: a.name,
+    description,
+    keywords: [a.name, a.latin, a.status, a.group, ...a.regions, "endangered species", SITE],
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: `${a.name} (${a.latin})`,
+      description,
+      images: [
+        {
+          url: image,
+          width: a.photos.hero.width,
+          height: a.photos.hero.height,
+          alt: a.photos.hero.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${a.name} (${a.latin})`,
+      description,
+      images: [image],
+    },
+  };
 }
 
 export default async function AnimalPage({ params }: Props) {
@@ -36,8 +65,41 @@ export default async function AnimalPage({ params }: Props) {
     .sort((x, y) => y.n - x.n)
     .slice(0, 4);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: `${a.name} (${a.latin})`,
+        description: `${a.line} ${a.figure} ${a.figureNote}.`,
+        image: `${SITE_URL}${photo(a.slug)}`,
+        mainEntityOfPage: `${SITE_URL}/animals/${a.slug}`,
+        about: {
+          "@type": "Thing",
+          name: a.name,
+          alternateName: a.latin,
+          sameAs: a.wiki,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: SITE,
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Animals", item: `${SITE_URL}/animals` },
+          { "@type": "ListItem", position: 3, name: a.name, item: `${SITE_URL}/animals/${a.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div style={{ "--accent": a.accent } as React.CSSProperties}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ProfileHero a={card} alt={a.photos.hero.alt} />
 
       <section className="wrap story">

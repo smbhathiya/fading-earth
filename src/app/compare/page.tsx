@@ -4,7 +4,20 @@ import { Compare } from "@/components/Compare";
 import { PageTop } from "@/components/Cutout";
 import { bySlug, cards, toCard } from "@/lib/animals";
 
-export const metadata: Metadata = { title: "Compare", description: "Put two or three endangered animals side by side." };
+export const metadata: Metadata = {
+  title: "Compare",
+  description: "Put two or three endangered animals side by side.",
+  alternates: { canonical: "/compare" },
+  openGraph: {
+    title: "Compare",
+    description: "Put two or three endangered animals side by side.",
+    url: "/compare",
+  },
+  twitter: {
+    title: "Compare",
+    description: "Put two or three endangered animals side by side.",
+  },
+};
 export default function ComparePage() {
   return (
     <>

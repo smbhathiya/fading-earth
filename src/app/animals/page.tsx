@@ -4,7 +4,20 @@ import { PageTop } from "@/components/Cutout";
 import { Explorer } from "@/components/Explorer";
 import { bySlug, cards, toCard, totals } from "@/lib/animals";
 
-export const metadata: Metadata = { title: "All animals", description: `Search and filter ${totals.animals} endangered animals.` };
+export const metadata: Metadata = {
+  title: "All animals",
+  description: `Search and filter ${totals.animals} endangered animals by species type, region, conservation status, threat and population trend.`,
+  alternates: { canonical: "/animals" },
+  openGraph: {
+    title: "All animals",
+    description: `Search and filter ${totals.animals} endangered animals by species type, region, conservation status, threat and population trend.`,
+    url: "/animals",
+  },
+  twitter: {
+    title: "All animals",
+    description: `Search and filter ${totals.animals} endangered animals by species type, region, conservation status, threat and population trend.`,
+  },
+};
 
 export default function Animals() {
   return (

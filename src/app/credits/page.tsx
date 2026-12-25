@@ -4,7 +4,20 @@ import { PageTop } from "@/components/Cutout";
 import { animals, bySlug, toCard } from "@/lib/animals";
 import { photo } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Photo credits" };
+export const metadata: Metadata = {
+  title: "Photo credits",
+  description: "Wikimedia Commons licences, photographers and sources for every photograph on the site.",
+  alternates: { canonical: "/credits" },
+  openGraph: {
+    title: "Photo credits",
+    description: "Wikimedia Commons licences, photographers and sources for every photograph on the site.",
+    url: "/credits",
+  },
+  twitter: {
+    title: "Photo credits",
+    description: "Wikimedia Commons licences, photographers and sources for every photograph on the site.",
+  },
+};
 
 export default function Credits() {
   return (

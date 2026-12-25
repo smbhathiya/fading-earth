@@ -1,5 +1,6 @@
 export const SITE = "Fading Earth";
 export const SITE_WORDS: readonly [string, string] = ["Fading", "Earth"];
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
 export const PAGES = [
   { href: "/animals", label: "Animals", about: "Search and filter every animal" },
