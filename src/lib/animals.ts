@@ -23,7 +23,7 @@ function check(slug: string, a: Omit<Animal, "slug">) {
   need(a.range?.length && a.range.every((r) => r.length === 3), `"range" needs at least one [latitude, longitude, km]`);
   need(/^#[0-9a-f]{6}$/i.test(a.accent ?? ""), `"accent" must be a colour such as #e0a13e`);
   need(a.photos?.hero?.alt && a.photos?.second?.alt, `both photos need "alt" text`);
-  need(a.photos?.hero?.cut, `run "npm run photos" for this animal first`);
+  need(a.photos?.hero?.cut, `run "pnpm run photos" for this animal first`);
   for (const size of ["", "-2", "-cut", "-cut-sm", "-dot"])
     need(existsSync(join(process.cwd(), "public", "animals", `${slug}${size}.webp`)), `photo ${slug}${size}.webp is missing`);
   if (wrong.length) throw new Error(`content/animals/${slug}.json:\n  - ${wrong.join("\n  - ")}`);

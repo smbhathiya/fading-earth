@@ -1,7 +1,7 @@
 /**
  * Prepares the photos for one animal.
  *
- *   npm run photos -- <slug> <main photo> <second photo> [cut-out.png] [--focal=0.5,0.4]
+ *   pnpm run photos -- <slug> <main photo> <second photo> [cut-out.png] [--focal=0.5,0.4]
  *
  * The cut-out is the main photo with its background removed, saved as a PNG
  * with transparency at the same shape. Without one, the animal gets a soft
@@ -13,7 +13,7 @@ import sharp from "sharp";
 const args = process.argv.slice(2);
 const [slug, main, second, cutout] = args.filter((a) => !a.startsWith("--"));
 if (!slug || !main || !second) {
-  console.error("Usage: npm run photos -- <slug> <main photo> <second photo> [cut-out.png] [--focal=0.5,0.4]");
+  console.error("Usage: pnpm run photos -- <slug> <main photo> <second photo> [cut-out.png] [--focal=0.5,0.4]");
   process.exit(1);
 }
 const jsonPath = `content/animals/${slug}.json`;

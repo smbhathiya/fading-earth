@@ -3,8 +3,8 @@
 34 endangered animals: how many are left, where they live, what threatens them and what is keeping them alive. Built with Next.js, with the particles and the globe drawn directly in WebGL.
 
 ```
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Then open http://localhost:3000. Before going online, set `NEXT_PUBLIC_SITE_URL` to the real address so shared links show the right photo.
@@ -19,11 +19,11 @@ Each animal is one file. Pages, filters, counts, map and search update by themse
 4. Run:
 
    ```
-   npm run photos -- snow-leopard main.jpg second.jpg cutout.png --focal=0.5,0.4
+   pnpm run photos -- snow-leopard main.jpg second.jpg cutout.png --focal=0.5,0.4
    ```
 
    `--focal` is where the face is, from 0,0 (top left) to 1,1 (bottom right). Without a cut-out, the photo gets a soft oval edge.
-5. Restart `npm run dev`. If something is missing or misspelled, the error names the file and the field.
+5. Restart `pnpm dev`. If something is missing or misspelled, the error names the file and the field.
 
 Useful fields: `count` is the number used for sorting and comparing (`null` when nobody knows), `figure` is the wording people see, `range` is a list of `[latitude, longitude, radius in km]`, and `featured` (1, 2, 3...) puts the animal on the home page in that order.
 
