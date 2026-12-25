@@ -218,7 +218,20 @@ export function BackToTop() {
       setShown(false);
       return;
     }
-    const sync = () => setShown(window.scrollY > 420);
+    // On phones it only appears while scrolling back up, so it does not sit on what is being read.
+    // It never covers the footer.
+    const small = matchMedia("(max-width: 1000px)");
+    let last = window.scrollY;
+    let up = false;
+    const sync = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 6) {
+        up = y < last;
+        last = y;
+      }
+      const foot = document.querySelector(".foot")?.getBoundingClientRect().top ?? Infinity;
+      setShown(y > 420 && foot > innerHeight - 40 && (up || !small.matches));
+    };
     sync();
     addEventListener("scroll", sync, { passive: true });
     return () => removeEventListener("scroll", sync);
