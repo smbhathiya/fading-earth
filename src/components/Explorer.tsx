@@ -9,6 +9,7 @@ import { GROUPS, REGIONS, STATUSES, THREATS, TRENDS, type AnimalCard } from "@/l
 import { PhotoCard, SaveButton, StatusMark, TrendMark } from "./Bits";
 import { plain } from "./Chrome";
 import { Icon } from "./Icon";
+import { Select } from "./Select";
 
 const SORTS = { few: "Fewest left", many: "Most left", az: "A to Z" };
 const FILTERS = [
@@ -74,13 +75,7 @@ export function Explorer({ animals }: { animals: AnimalCard[] }) {
         </label>
         <div className="bar-picks">
           {FILTERS.map((f) => (
-            <label key={f.key} className={get(f.key) ? "pick on" : "pick"}>
-              <span className="sr">{f.label}</span>
-              <select value={get(f.key)} onChange={(e) => set(f.key, e.target.value)}>
-                <option value="">{f.all}</option>
-                {f.options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-              </select>
-            </label>
+            <Select key={f.key} label={f.label} className={get(f.key) ? "on" : ""} value={get(f.key)} onChange={(v) => set(f.key, v)} options={[{ value: "", text: f.all }, ...f.options.map(([value, text]) => ({ value, text }))]} />
           ))}
           <button className="pick" aria-pressed={onlySaved} onClick={() => set("saved", onlySaved ? "" : "1")}><Icon name="heart" />Saved</button>
         </div>
@@ -89,11 +84,7 @@ export function Explorer({ animals }: { animals: AnimalCard[] }) {
       <div className="found">
         <p role="status">{shown.length === animals.length ? `All ${animals.length} animals` : `${shown.length} of ${animals.length} animals`}</p>
         {narrowed && <button className="link" onClick={clear}>Clear all</button>}
-        <label className="pick"><span className="sr">Sort by</span>
-          <select value={sort} onChange={(e) => set("sort", e.target.value === "few" ? "" : e.target.value)}>
-            {Object.entries(SORTS).map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-          </select>
-        </label>
+        <Select label="Sort by" value={sort} onChange={(v) => set("sort", v === "few" ? "" : v)} options={Object.entries(SORTS).map(([value, text]) => ({ value, text }))} />
         <div className="views" role="group" aria-label="Layout">
           <button className="round" aria-pressed={!list} aria-label="Photos" onClick={() => set("view", "")}><Icon name="grid" /></button>
           <button className="round" aria-pressed={list} aria-label="List" onClick={() => set("view", "list")}><Icon name="list" /></button>

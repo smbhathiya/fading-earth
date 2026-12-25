@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChangeBars } from "@/components/ChangeBars";
 import { CountTable } from "@/components/CountTable";
+import { PageTop } from "@/components/Cutout";
 import { Crowd } from "@/components/Crowd";
-import { animals, cards, totals } from "@/lib/animals";
+import { animals, bySlug, cards, toCard, totals } from "@/lib/animals";
 import { GROUPS, REGIONS, THREATS, type Threat } from "@/lib/types";
 
 export const metadata: Metadata = { title: "The numbers", description: `How many are left of ${totals.animals} endangered animals, in one list.` };
@@ -28,10 +29,9 @@ export default function Numbers() {
   const changed = (dir: "up" | "down") => cards.filter((c) => c.change?.dir === dir);
   return (
     <>
-      <header className="wrap page-top">
-        <h1>The numbers</h1>
+      <PageTop title="The numbers" a={toCard(bySlug("asian-elephant")!)}>
         <p className="lead">Everything we count, in one place. Figures come from the surveys named on each animal&apos;s page, and most are estimates.</p>
-      </header>
+      </PageTop>
 
       <section className="wrap stats" aria-label="Overview">
         <Link href="/animals" className="glass stat stat-main"><b>{totals.animals}</b><span>animals on this site</span></Link>

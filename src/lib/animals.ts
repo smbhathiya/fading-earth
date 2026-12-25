@@ -29,6 +29,7 @@ function check(slug: string, a: Omit<Animal, "slug">) {
   if (wrong.length) throw new Error(`content/animals/${slug}.json:\n  - ${wrong.join("\n  - ")}`);
 }
 
+/** Read once, when the server starts. After changing a content file or a photo, restart `pnpm dev`. */
 function read(): Animal[] {
   const all = readdirSync(folder)
     .filter((f) => f.endsWith(".json"))

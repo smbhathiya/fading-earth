@@ -50,6 +50,13 @@ void main(){
   o=vec4((p.rgb+uTint*rim*.45*p.a)*keep,p.a*keep);
 }`;
 
+/** A soft shadow on the ground, drawn here because a CSS shadow would be redone on every frame. */
+const SHADE_FRAG = `#version 300 es
+precision mediump float;
+uniform float uBurst;
+in vec2 uv; out vec4 o;
+void main(){ float d=length(uv*2.-1.); float a=pow(max(0.,1.-d),1.5)*uBurst; o=vec4(vec3(.05,.1,.1)*a,a); }`;
+
 const POINT_VERT = `#version 300 es
 precision highp float;
 uniform sampler2D uPhoto;
@@ -86,7 +93,7 @@ void main(){
   gl_PointSize=max(1.,uDot*(.7+r2*.9)*(1.+max(depth,0.)*2.4));
   vec4 near=textureLod(uPhoto,uv,3.); vec3 c=near.rgb/max(near.a,.2);
   float fade=smoothstep(0.,.06,t)*(1.-smoothstep(.55,1.,t));
-  col=vec4(c*1.35+.05,fade*m);
+  col=vec4(c*.96,fade*m);
 }`;
 
 const POINT_FRAG = `#version 300 es
@@ -95,7 +102,7 @@ in vec4 col; out vec4 o;
 void main(){
   float d=length(gl_PointCoord-.5);
   float a=col.a*smoothstep(.5,.28,d);
-  o=vec4(col.rgb*a,a*.6);
+  o=vec4(col.rgb*a,a);
 }`;
 
 type Loaded = { texture: WebGLTexture; aspect: number; bytes: number };
@@ -110,6 +117,7 @@ export class ParticleRenderer {
   private gl: WebGL2RenderingContext;
   private photo: Program;
   private points: Program;
+  private shade: Program;
   private ready = new Map<string, Loaded>();
   private loading = new Map<string, Promise<void>>();
   private drawn = new Set<string>();
@@ -123,6 +131,7 @@ export class ParticleRenderer {
     this.gl = gl;
     this.photo = this.program(PHOTO_VERT, PHOTO_FRAG);
     this.points = this.program(POINT_VERT, POINT_FRAG);
+    this.shade = this.program(PHOTO_VERT, SHADE_FRAG);
     gl.bindVertexArray(gl.createVertexArray());
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -149,10 +158,10 @@ export class ParticleRenderer {
   isReady() {
     if (this.built) return true;
     const gl = this.gl;
-    const both = [this.photo, this.points];
+    const all = [this.photo, this.points, this.shade];
     const later = gl.getExtension("KHR_parallel_shader_compile");
-    if (later && !both.every((p) => gl.getProgramParameter(p.id, later.COMPLETION_STATUS_KHR))) return false;
-    for (const p of both) {
+    if (later && !all.every((p) => gl.getProgramParameter(p.id, later.COMPLETION_STATUS_KHR))) return false;
+    for (const p of all) {
       if (!gl.getProgramParameter(p.id, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p.id) ?? "Shader failed to compile");
       p.at = Object.fromEntries(UNIFORMS.map((n) => [n, gl.getUniformLocation(p.id, n)]));
     }
@@ -244,7 +253,7 @@ export class ParticleRenderer {
     this.gl.clear(this.gl.COLOR_BUFFER_BIT);
   }
 
-  draw(f: Figure, place: Placement, o: { burst: number; time: number; dpr: number; pointer: [number, number]; tint: [number, number, number]; drift: number; points: number }) {
+  draw(f: Figure, place: Placement, o: { burst: number; time: number; dpr: number; pointer: [number, number]; tint: [number, number, number]; drift: number; points: number; floats: boolean }) {
     const t = this.ready.get(f.small);
     if (!t) return;
     this.drawn.add(f.small);
@@ -264,6 +273,16 @@ export class ParticleRenderer {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, t.texture);
 
+    if (o.burst < 0.7) {
+      const p = this.shade.at;
+      gl.useProgram(this.shade.id);
+      gl.uniform2f(p.uRes, W, H);
+      gl.uniform2f(p.uCentre, place.x * o.dpr, place.y * o.dpr + h * (o.floats ? 0.72 : 0.485));
+      gl.uniform2f(p.uSize, w * (o.floats ? 0.8 : 1.08), w * (o.floats ? 0.07 : 0.11));
+      gl.uniform2f(p.uTilt, 0, 0);
+      gl.uniform1f(p.uBurst, (o.floats ? 0.3 : 0.7) * (1 - o.burst / 0.7));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
     if (o.burst < 0.995) {
       share(this.photo);
       gl.uniform3f(this.photo.at.uTint, ...o.tint);
@@ -294,6 +313,7 @@ export class ParticleRenderer {
     this.ready.clear();
     this.gl.deleteProgram(this.photo.id);
     this.gl.deleteProgram(this.points.id);
+    this.gl.deleteProgram(this.shade.id);
     release(this.gl, this.canvas);
   }
 }

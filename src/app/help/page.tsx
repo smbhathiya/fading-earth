@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ChangeBars } from "@/components/ChangeBars";
-import { cards } from "@/lib/animals";
-import { photo } from "@/lib/site";
+import { PageTop } from "@/components/Cutout";
+import { bySlug, cards, toCard } from "@/lib/animals";
 
 export const metadata: Metadata = { title: "How to help", description: "What has worked for endangered animals, and what you can do from home." };
 
@@ -24,11 +24,9 @@ const groups = [
 export default function Help() {
   return (
     <>
-      <header className="page-top help-top">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo("mountain-gorilla", "-2")} alt="" />
-        <div className="wrap"><h1>It is not too late</h1><p className="lead">Every animal below was close to gone. People turned it around, usually with simple things done for a long time.</p></div>
-      </header>
+      <PageTop title="It is not too late" a={toCard(bySlug("mountain-gorilla")!)}>
+        <p className="lead">Every animal below was close to gone. People turned it around, usually with simple things done for a long time.</p>
+      </PageTop>
       <section className="wrap"><ChangeBars animals={cards.filter((c) => c.change?.dir === "up")} /></section>
       <section className="wrap acts">
         <h2>What you can do from home</h2>

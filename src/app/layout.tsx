@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description: `${totals.animals} endangered animals, how many are left, what threatens them and what is keeping them alive.`,
   },
 };
-export const viewport: Viewport = { themeColor: "#07090e", colorScheme: "dark", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#eef4f3", colorScheme: "light", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const entries = animals

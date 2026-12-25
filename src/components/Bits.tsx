@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toggleSaved, useSaved } from "@/lib/saved";
-import { photo } from "@/lib/site";
 import { TRENDS, type AnimalCard, type Trend } from "@/lib/types";
+import { Cutout } from "./Cutout";
 import { Icon } from "./Icon";
 
 export function SaveButton({ slug, name, wide = false }: { slug: string; name: string; wide?: boolean }) {
@@ -59,8 +59,7 @@ export function PhotoCard({ a, eager = false }: { a: AnimalCard; eager?: boolean
   return (
     <article className="pcard" style={{ "--accent": a.accent } as React.CSSProperties}>
       <Link href={`/animals/${a.slug}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo(a.slug, "-cut-sm")} alt="" className={a.grounded ? "is-grounded" : ""} width={900} height={Math.round(900 / a.aspect)} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <Cutout a={a} eager={eager} />
         <div className="pcard-text">
           <h3>{a.name}</h3>
           <p><b>{a.figure}</b> {a.count === null ? "" : a.count === 0 ? "in the wild" : "left"}</p>

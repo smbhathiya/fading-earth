@@ -7,6 +7,7 @@ import { REGIONS, type AnimalCard } from "@/lib/types";
 import { StatusMark, TrendMark } from "./Bits";
 import { Globe } from "./Globe";
 import { Icon } from "./Icon";
+import { Select } from "./Select";
 
 export function MapView({ animals }: { animals: AnimalCard[] }) {
   const [region, setRegion] = useState<string>("");
@@ -21,17 +22,15 @@ export function MapView({ animals }: { animals: AnimalCard[] }) {
     if (li && ul) ul.scrollTo({ left: li.offsetLeft - ul.clientWidth / 2 + li.offsetWidth / 2, top: li.offsetTop - ul.clientHeight / 2, behavior: "smooth" });
   };
   return (
-    <section className="map" style={{ "--accent": a?.accent ?? "#9fc0ea" } as React.CSSProperties}>
+    <section className="map" style={{ "--accent": a?.accent ?? "#6fc0dd" } as React.CSSProperties}>
       <div className="aura" aria-hidden="true" />
       <Globe animals={shown} selected={on} onSelect={choose} label="Globe showing where each animal lives." />
       <div className="map-side">
         <h1>Where they live</h1>
-        <label className="pick glass"><span className="sr">Region</span>
-          <select value={region} onChange={(e) => { setRegion(e.target.value); setOn(null); }}>
-            <option value="">Everywhere ({animals.length})</option>
-            {REGIONS.map((r) => [r, animals.filter((x) => x.regions.includes(r)).length] as const).filter(([, n]) => n).map(([r, n]) => <option key={r} value={r}>{r} ({n})</option>)}
-          </select>
-        </label>
+        <Select label="Region" value={region} onChange={(v) => { setRegion(v); setOn(null); }} options={[
+          { value: "", text: `Everywhere (${animals.length})` },
+          ...REGIONS.map((r) => ({ value: r as string, n: animals.filter((x) => x.regions.includes(r)).length })).filter((r) => r.n).map((r) => ({ value: r.value, text: `${r.value} (${r.n})` })),
+        ]} />
         <div className="glass map-list-shell">
           <ul ref={list} className="map-list">
             {shown.map((x) => (

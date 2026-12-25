@@ -6,7 +6,7 @@ import { photo } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
 import { ParticleRenderer, type Figure, type Placement } from "./particle-renderer";
 
-type Subject = Pick<AnimalCard, "slug" | "aspect" | "grounded" | "accent">;
+type Subject = Pick<AnimalCard, "slug" | "aspect" | "sea" | "accent">;
 
 const figure = (s: Subject): Figure => ({ large: photo(s.slug, "-cut"), small: photo(s.slug, "-cut-sm") });
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
@@ -16,14 +16,15 @@ const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
 /** Sizes the animal to the space between the title and the panels. */
 function place(s: Subject, W: number, H: number): Placement {
   const tall = W / H < 0.8;
-  const top = H * (tall ? 0.24 : 0.14);
-  const end = H * (s.grounded ? (tall ? 0.675 : 1.01) : tall ? 0.63 : 0.84);
+  const top = H * (tall ? 0.26 : 0.19);
+  const end = H * (tall ? 0.62 : 0.86);
   // On short screens the side panels reach higher, so stay between them.
-  const wide = W * (tall ? 0.95 : H < 560 ? 0.44 : s.grounded ? 0.52 : 0.6);
-  const width = Math.min((end - top) * s.aspect, wide);
+  const wide = W * (tall ? 0.95 : H < 560 ? 0.44 : 0.62);
+  // The last limit keeps every animal to about the same area, so none of them towers over the rest.
+  const width = Math.min((end - top) * s.aspect, wide, Math.sqrt((tall ? 0.24 : 0.25) * W * H * s.aspect));
   const height = width / s.aspect;
-  // A cropped animal rises from the bottom edge. A whole one floats in the middle.
-  return { width, x: W / 2, y: s.grounded ? end - height / 2 : (top + end) / 2 };
+  // Animals with feet all stand on the same line. Swimmers float in the middle.
+  return { width, x: W / 2, y: s.sea ? (top + end) / 2 : end - height / 2 };
 }
 
 /**
@@ -155,10 +156,10 @@ export function ParticleStage({ subjects, index = 0, alt, scatter = false, class
       gl.clear();
       if (leaving >= 0 && outT < 1) {
         const s = subjects[leaving];
-        gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(ease(outT), away), tint: rgb(s.accent) });
+        gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(ease(outT), away), tint: rgb(s.accent), floats: Boolean(s.sea) });
       }
       const s = subjects[shown];
-      gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(1 - ease(inT), away), tint: rgb(s.accent) });
+      gl.draw(figure(s), place(s, W, H), { ...frame, burst: Math.max(1 - ease(inT), away), tint: rgb(s.accent), floats: Boolean(s.sea) });
     };
 
     const move = (e: PointerEvent) => {

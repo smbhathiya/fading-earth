@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { animals, totals } from "@/lib/animals";
+import { PageTop } from "@/components/Cutout";
+import { animals, bySlug, toCard, totals } from "@/lib/animals";
 import { photo } from "@/lib/site";
 import { THREATS, type Threat } from "@/lib/types";
 
@@ -25,10 +26,9 @@ export default function Threats() {
     });
   return (
     <>
-      <header className="wrap page-top">
-        <h1>The threats</h1>
+      <PageTop title="The threats" a={toCard(bySlug("red-wolf")!)}>
         <p className="lead">Nearly all of them come back to us. That also means nearly all of them can be stopped.</p>
-      </header>
+      </PageTop>
       <ol className="wrap threats">
         {list.map((t) => (
           <li key={t.id} id={t.id} style={{ "--accent": t.face.accent } as React.CSSProperties}>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RandomButton } from "@/components/Bits";
 import { ChangeBars } from "@/components/ChangeBars";
+import { Cutout } from "@/components/Cutout";
 import { HomeGlobe } from "@/components/HomeGlobe";
 import { HomeHero } from "@/components/HomeHero";
 import { Shelf } from "@/components/Shelf";
@@ -17,17 +18,26 @@ export default function Home() {
     .slice(0, 4);
   const faces = ["sumatran-orangutan", "black-rhino", "golden-lion-tamarin", "asian-elephant"];
 
+  const tally = [
+    [totals.critical, "critically endangered, one step from extinct in the wild", bySlug("sumatran-orangutan")!],
+    [totals.down, "still falling in number", bySlug("african-penguin")!],
+    [totals.up, "going up, because someone stepped in", bySlug("california-condor")!],
+  ] as const;
+
   return (
     <>
       <HomeHero animals={featured.map(toCard)} alts={featured.map((a) => a.photos.hero.alt)} total={totals.animals} />
 
       <section className="wrap tally">
         <h2>{totals.under1000} of these {totals.animals} animals have fewer than 1,000 left.</h2>
-        <dl>
-          <div className="glass tally-card" style={{ "--tally-accent": "var(--cr)" } as React.CSSProperties}><dd>{totals.critical}</dd><dt>critically endangered, one step from extinct in the wild</dt></div>
-          <div className="glass tally-card" style={{ "--tally-accent": "var(--cr)" } as React.CSSProperties}><dd>{totals.down}</dd><dt>still falling in number</dt></div>
-          <div className="glass tally-card" style={{ "--tally-accent": "var(--up)" } as React.CSSProperties}><dd>{totals.up}</dd><dt>going up, because someone stepped in</dt></div>
-        </dl>
+        <ul>
+          {tally.map(([n, text, a]) => (
+            <li key={text} style={{ "--accent": a.accent } as React.CSSProperties}>
+              <Cutout a={a} />
+              <p className="glass"><b>{n}</b><span>{text}</span></p>
+            </li>
+          ))}
+        </ul>
         <Link className="glass pill" href="/numbers">See all the numbers</Link>
       </section>
 
@@ -48,8 +58,8 @@ export default function Home() {
             <li key={t.id}>
               <Link href={`/threats#${t.id}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(faces[i])} alt="" loading="lazy" decoding="async" style={{ objectPosition: `${bySlug(faces[i])!.focal[0] * 100}% 30%` }} />
-                <div><h3>{t.title}</h3><p>{t.text}</p><b>Affects {t.hit.length} of {totals.animals}</b></div>
+                <img className={i ? undefined : "is-low"} src={photo(faces[i])} alt="" loading="lazy" decoding="async" style={{ objectPosition: `${bySlug(faces[i])!.focal[0] * 100}% 30%` }} />
+                <div className="glass"><h3>{t.title}</h3><p>{t.text}</p><b>Affects {t.hit.length} of {totals.animals}</b></div>
               </Link>
             </li>
           ))}

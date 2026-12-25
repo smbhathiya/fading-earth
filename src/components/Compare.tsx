@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { photo } from "@/lib/site";
 import { THREATS, type AnimalCard } from "@/lib/types";
 import { StatusMark, TrendMark } from "./Bits";
+import { Cutout } from "./Cutout";
 import { Icon } from "./Icon";
+import { Select } from "./Select";
 
 const START = ["sumatran-tiger", "mountain-gorilla"];
 
@@ -29,15 +30,10 @@ export function Compare({ animals }: { animals: AnimalCard[] }) {
         {picks.map((a, i) => (
           <article key={a.slug} style={{ "--accent": a.accent } as React.CSSProperties}>
             <div className="versus-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo(a.slug, "-cut-sm")} alt={a.name} />
+              <Cutout a={a} alt={a.name} eager />
             </div>
             <div className="versus-pick">
-              <label className="pick glass"><span className="sr">Animal {i + 1}</span>
-                <select value={a.slug} onChange={(e) => set(slugs.map((s, n) => (n === i ? e.target.value : s)))}>
-                  {byName.map((x) => <option key={x.slug} value={x.slug} disabled={x.slug !== a.slug && slugs.includes(x.slug)}>{x.name}</option>)}
-                </select>
-              </label>
+              <Select label={`Animal ${i + 1}`} value={a.slug} onChange={(v) => set(slugs.map((s, n) => (n === i ? v : s)))} options={byName.map((x) => ({ value: x.slug, text: x.name, disabled: x.slug !== a.slug && slugs.includes(x.slug) }))} />
               {picks.length > 2 && <button className="glass round" aria-label={`Remove ${a.name}`} onClick={() => set(slugs.filter((s) => s !== a.slug))}><Icon name="close" /></button>}
             </div>
             <dl className="glass">

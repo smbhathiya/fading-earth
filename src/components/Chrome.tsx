@@ -78,7 +78,7 @@ export function Header({ entries }: { entries: Entry[] }) {
 
   return (
     <header className="top">
-      <Link href="/" className="brand">{SITE}</Link>
+      <Link href="/" className="glass brand">{SITE}</Link>
       <nav
         ref={navRef}
         className="glass top-nav"
@@ -241,7 +241,7 @@ export function BackToTop() {
 export function Footer() {
   return (
     <footer className="foot">
-      <div className="wrap foot-top">
+      <div className="glass foot-top">
         <p>Population figures are estimates and change as new surveys come in. Every animal page links to its source.</p>
         <nav aria-label="Footer">
           {PAGES.map((p) => <Link key={p.href} href={p.href}>{p.label}</Link>)}

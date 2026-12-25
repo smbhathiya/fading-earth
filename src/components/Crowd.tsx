@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { deep } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
 import { Icon } from "./Icon";
+import { Select } from "./Select";
 
 const MOST = 5000;
 
@@ -33,11 +35,11 @@ export function Crowd({ animals }: { animals: AnimalCard[] }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
       const step = (size * 0.485) / Math.sqrt(MOST);
-      ctx.fillStyle = "#ffffff14";
+      ctx.fillStyle = "#0e1f1c12";
       ctx.beginPath();
       ctx.arc(size / 2, size / 2, size * 0.492, 0, 7);
       ctx.fill();
-      ctx.fillStyle = s.colour;
+      ctx.fillStyle = deep(s.colour);
       const r = step * 0.62;
       ctx.beginPath();
       for (let k = 0; k < s.n; k++) {
@@ -72,14 +74,12 @@ export function Crowd({ animals }: { animals: AnimalCard[] }) {
   const step = (by: number) => setI((i + by + list.length) % list.length);
   return (
     <section className="wrap crowd" style={{ "--accent": a.accent } as React.CSSProperties}>
-      <div>
+      <div className="glass">
         <h2>Every point is one living animal</h2>
         <p className="lead">The pale circle has room for {MOST.toLocaleString("en")}. The coloured points are every {a.name} there is.</p>
         <div className="crowd-pick">
           <button className="glass round" aria-label="Previous animal" onClick={() => step(-1)}><Icon name="left" /></button>
-          <label className="pick glass"><span className="sr">Animal</span>
-            <select value={i} onChange={(e) => setI(Number(e.target.value))}>{list.map((x, n) => <option key={x.slug} value={n}>{x.name}</option>)}</select>
-          </label>
+          <Select label="Animal" value={a.slug} onChange={(v) => setI(list.findIndex((x) => x.slug === v))} options={list.map((x) => ({ value: x.slug, text: x.name }))} />
           <button className="glass round" aria-label="Next animal" onClick={() => step(1)}><Icon name="right" /></button>
         </div>
         <p className="big" aria-live="polite">{a.figure}</p>

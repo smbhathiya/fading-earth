@@ -1,8 +1,9 @@
 import { release } from "@/lib/device";
 import { LAND_BITS, LAND_POINTS } from "@/lib/land";
+import { deep } from "@/lib/site";
 import type { AnimalCard } from "@/lib/types";
 
-/** Draws the Earth as points of light, with each animal's rough range in its own colour. */
+/** Draws the Earth as points, with each animal's rough range in its own colour. */
 
 const VERT = `#version 300 es
 layout(location=0) in vec3 aPos;
@@ -29,15 +30,15 @@ void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.6-1.3; vec2 s=uMid+q*uR*1.02
 const BALL_FRAG = `#version 300 es
 precision highp float; in vec2 q; uniform vec3 uTint; out vec4 o;
 void main(){
-  float d=length(q); vec3 glow=mix(vec3(.45,.62,.85),uTint,.6);
-  if(d>1.){ float g=pow(max(0.,1.-(d-1.)/.3),3.)*.3*(.45+.55*smoothstep(1.,-1.,q.x+q.y)); o=vec4(glow*g,g*.5); return; }
+  float d=length(q); vec3 sky=mix(vec3(.35,.68,.82),uTint,.18);
+  if(d>1.){ float g=pow(max(0.,1.-(d-1.)/.3),2.5)*.55; o=vec4(vec3(1.)*g,g); return; }
   float z=sqrt(1.-d*d); vec3 n=vec3(q.x,-q.y,z);
   float light=max(dot(n,normalize(vec3(-.5,.65,.6))),0.);
   float rim=pow(1.-z,3.);
-  vec3 c=mix(vec3(.018,.026,.042),vec3(.06,.085,.125),light)+glow*rim*(.2+.55*light);
-  c+=pow(max(dot(reflect(vec3(0.,0.,-1.),n),normalize(vec3(-.55,.7,.5))),0.),28.)*.16;
-  float a=smoothstep(1.,.985,d)*.9; vec3 halo=glow*.3*(.45+.55*smoothstep(1.,-1.,q.x+q.y));
-  o=vec4(c*a+halo*(1.-a/.9),max(a,.15));
+  vec3 c=mix(sky*.95,mix(sky,vec3(1.),.7),light); c=mix(c,vec3(1.),rim*.75);
+  c+=pow(max(dot(reflect(vec3(0.,0.,-1.),n),normalize(vec3(-.55,.7,.5))),0.),28.)*.18;
+  float a=mix(.55,.94,smoothstep(1.,.985,d));
+  o=vec4(min(c,vec3(1.))*a,a);
 }`;
 
 const rad = Math.PI / 180;
@@ -106,13 +107,13 @@ export class GlobeRenderer {
   show(animals: AnimalCard[], selected: string | null) {
     const v: number[] = [];
     const base = landPoints();
-    const dim = selected ? 0.6 : 0.62;
-    for (let i = 0; i < base.length; i += 3) v.push(base[i], base[i + 1], base[i + 2], 0.62, 0.7, 0.82, dim, 1);
+    const dim = selected ? 0.55 : 0.8;
+    for (let i = 0; i < base.length; i += 3) v.push(base[i], base[i + 1], base[i + 2], 0.05, 0.33, 0.29, dim, 1);
     this.tint = [0.6, 0.75, 0.95];
     for (const a of animals) {
       const on = a.slug === selected;
-      const c = hex(a.accent);
-      if (on) this.tint = c;
+      const c = hex(deep(a.accent));
+      if (on) this.tint = hex(a.accent);
       for (const [lat, lon, km] of a.range) {
         const size = Math.max(km, 130) / 111;
         const n = Math.round(Math.min(Math.max(size * size * 3.2, 14), 130));
@@ -120,7 +121,7 @@ export class GlobeRenderer {
           const r = size * Math.sqrt((i + 0.5) / n);
           const t = i * 2.39996;
           const la = Math.min(Math.max(lat + r * Math.sin(t), -88), 88);
-          v.push(...toPoint(la, lon + (r * Math.cos(t)) / Math.max(Math.cos(la * rad), 0.2)).map((x) => x * 1.006), c[0], c[1], c[2], on ? 1 : selected ? 0.16 : 0.8, on ? 1.5 : 1.1);
+          v.push(...toPoint(la, lon + (r * Math.cos(t)) / Math.max(Math.cos(la * rad), 0.2)).map((x) => x * 1.006), c[0], c[1], c[2], on ? 1 : selected ? 0.22 : 0.95, on ? 1.5 : 1.1);
         }
       }
     }

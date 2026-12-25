@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoCard } from "@/components/Bits";
 import { ChangeBars } from "@/components/ChangeBars";
+import { Cutout } from "@/components/Cutout";
 import { Globe } from "@/components/Globe";
 import { ProfileHero } from "@/components/ProfileHero";
 import { animals, bySlug, toCard } from "@/lib/animals";
@@ -41,7 +42,7 @@ export default async function AnimalPage({ params }: Props) {
 
       <section className="wrap story">
         <p className="story-line">{a.line}</p>
-        <div><h2>How it lives</h2><p>{a.life}</p></div>
+        <div className="glass"><h2>How it lives</h2><p>{a.life}</p></div>
       </section>
 
       <section className="scene">
@@ -58,7 +59,7 @@ export default async function AnimalPage({ params }: Props) {
 
       <section className="wrap where">
         <Globe animals={range} selected={a.slug} label={`Globe turned to ${a.place}.`} />
-        <div>
+        <div className="glass">
           <h2>Where it lives</h2>
           <p className="lead">{a.place}</p>
           <ul className="tags">{a.habitats.map((h) => <li key={h}><Link href={`/animals?q=${encodeURIComponent(h)}`}>{h}</Link></li>)}</ul>
@@ -78,14 +79,13 @@ export default async function AnimalPage({ params }: Props) {
 
       <p className="wrap soft source">
         Figures: <a href={a.wiki}>Wikipedia</a> and the sources listed there. Check the latest assessment on the{" "}
-        <a href={`https://www.iucnredlist.org/search?query=${encodeURIComponent(a.latin)}`}>IUCN Red List</a>. Main photo: <a href={a.photos.hero.page}>{a.photos.hero.author}</a>, {a.photos.hero.license}.
+        <a href={`https://www.iucnredlist.org/search?query=${encodeURIComponent(a.latin)}`}>IUCN Red List</a>. Photographers are named in the <Link href="/credits">photo credits</Link>.
       </p>
 
       <nav className="wrap near" aria-label="More animals">
         {near.map((b, i) => (
-          <Link key={b.slug} href={`/animals/${b.slug}`} rel={i ? "next" : "prev"}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo(b.slug)} alt="" loading="lazy" style={{ objectPosition: `${b.focal[0] * 100}% ${b.focal[1] * 100}%` }} />
+          <Link key={b.slug} href={`/animals/${b.slug}`} rel={i ? "next" : "prev"} style={{ "--accent": b.accent } as React.CSSProperties}>
+            <Cutout a={toCard(b)} />
             <span><small>{i ? "Next" : "Previous"}</small>{b.name}</span>
           </Link>
         ))}

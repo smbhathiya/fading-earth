@@ -10,6 +10,12 @@ export const PAGES = [
   { href: "/help", label: "Help", about: "What works, and what you can do" },
 ];
 
+/** A stronger version of an animal's colour, for points and marks drawn on a light page. */
+export const deep = (hex: string) => {
+  const ink = [14, 31, 28];
+  return `#${[1, 3, 5].map((at, i) => Math.round(parseInt(hex.slice(at, at + 2), 16) * 0.62 + ink[i] * 0.38).toString(16).padStart(2, "0")).join("")}`;
+};
+
 /** The main photo, the second photo, the animal cut out of the main photo (large and small), and its face. */
 export type Size = "" | "-2" | "-cut" | "-cut-sm" | "-dot";
 export const photo = (slug: string, size: Size = "") => `/animals/${slug}${size}.webp`;
