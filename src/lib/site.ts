@@ -1,5 +1,5 @@
-export const SITE = "Wild Atlas";
-export const SITE_WORDS: readonly [string, string] = ["Wild", "Atlas"];
+export const SITE = "Fading Earth";
+export const SITE_WORDS: readonly [string, string] = ["Fading", "Earth"];
 
 export const PAGES = [
   { href: "/animals", label: "Animals", about: "Search and filter every animal" },

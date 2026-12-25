@@ -1,4 +1,4 @@
-# Wild Atlas
+# Fading Earth
 
 34 endangered animals: how many are left, where they live, what threatens them and what is keeping them alive. Built with Next.js, with the particles and the globe drawn directly in WebGL.
 

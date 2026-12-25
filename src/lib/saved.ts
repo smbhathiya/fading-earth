@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-const KEY = "wild-atlas-saved";
-const LEGACY_KEY = "still-here-saved";
+const KEY = "fading-earth-saved";
+const LEGACY_KEYS = ["wild-atlas-saved", "still-here-saved"];
 const listeners = new Set<() => void>();
 const none: string[] = [];
 let cache: string[] | null = null;
@@ -11,7 +11,8 @@ let cache: string[] | null = null;
 function load(): string[] {
   if (cache) return cache;
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY) ?? "[]");
+    const raw = localStorage.getItem(KEY) ?? LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean) ?? "[]";
+    const v = JSON.parse(raw);
     cache = Array.isArray(v) ? v.filter((x) => typeof x === "string") : none;
   } catch {
     cache = none;
