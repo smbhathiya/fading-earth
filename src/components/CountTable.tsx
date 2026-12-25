@@ -28,30 +28,32 @@ export function CountTable({ animals }: { animals: AnimalCard[] }) {
     return [...animals].sort((a, b) => (down ? -1 : 1) * by(a, b) || a.name.localeCompare(b.name));
   }, [animals, col, down]);
   return (
-    <div className="table glass" tabIndex={0} role="region" aria-label="Every animal and its count">
-      <table>
-        <thead><tr>
-          {(Object.keys(COLS) as Col[]).map((c) => (
-            <th key={c} className={`c-${c}`} aria-sort={c === col ? (down ? "descending" : "ascending") : undefined}>
-              <button onClick={() => { setDown(c === col ? !down : false); setCol(c); }}>{COLS[c][0]}<i aria-hidden="true">{c === col ? (down ? "↓" : "↑") : ""}</i></button>
-            </th>
-          ))}
-        </tr></thead>
-        <tbody>
-          {rows.map((a) => (
-            <tr key={a.slug}>
-              <th scope="row"><Link href={`/animals/${a.slug}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(a.slug, "-dot")} alt="" width={40} height={40} loading="lazy" />{a.name}</Link></th>
-              <td><b>{a.figure}</b><small>{a.figureNote}</small></td>
-              <td><StatusMark status={a.status} /></td>
-              <td><TrendMark trend={a.trend} /></td>
-              <td className="c-group">{a.group}</td>
-              <td className="c-place">{a.place}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="table glass" role="region" aria-label="Every animal and its count">
+      <div className="table-scroll" tabIndex={0}>
+        <table>
+          <thead><tr>
+            {(Object.keys(COLS) as Col[]).map((c) => (
+              <th key={c} className={`c-${c}`} aria-sort={c === col ? (down ? "descending" : "ascending") : undefined}>
+                <button onClick={() => { setDown(c === col ? !down : false); setCol(c); }}>{COLS[c][0]}<i aria-hidden="true">{c === col ? (down ? "↓" : "↑") : ""}</i></button>
+              </th>
+            ))}
+          </tr></thead>
+          <tbody>
+            {rows.map((a) => (
+              <tr key={a.slug}>
+                <th scope="row"><Link href={`/animals/${a.slug}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo(a.slug, "-dot")} alt="" width={40} height={40} loading="lazy" />{a.name}</Link></th>
+                <td><b>{a.figure}</b><small>{a.figureNote}</small></td>
+                <td><StatusMark status={a.status} /></td>
+                <td><TrendMark trend={a.trend} /></td>
+                <td className="c-group">{a.group}</td>
+                <td className="c-place">{a.place}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

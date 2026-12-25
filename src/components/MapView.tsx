@@ -32,17 +32,19 @@ export function MapView({ animals }: { animals: AnimalCard[] }) {
             {REGIONS.map((r) => [r, animals.filter((x) => x.regions.includes(r)).length] as const).filter(([, n]) => n).map(([r, n]) => <option key={r} value={r}>{r} ({n})</option>)}
           </select>
         </label>
-        <ul ref={list} className="glass map-list">
-          {shown.map((x) => (
-            <li key={x.slug} data-slug={x.slug}>
-              <button aria-pressed={x.slug === on} onClick={() => choose(x.slug)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(x.slug, "-dot")} alt="" width={44} height={44} loading="lazy" />
-                <span>{x.short}<small>{x.place}</small></span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="glass map-list-shell">
+          <ul ref={list} className="map-list">
+            {shown.map((x) => (
+              <li key={x.slug} data-slug={x.slug}>
+                <button aria-pressed={x.slug === on} onClick={() => choose(x.slug)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo(x.slug, "-dot")} alt="" width={44} height={44} loading="lazy" />
+                  <span>{x.short}<small>{x.place}</small></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="map-card-slot" aria-live="polite">
         {a && (

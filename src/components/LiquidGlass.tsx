@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { isLite } from "@/lib/device";
 
 /** Panels that sit over something worth bending. The rest use plain frosted glass. */
-const LENSES = ".top .glass, .hero-ui .glass, .map-side .glass, .map-card, .scene .glass, .threats .glass";
+const LENSES = ".top .glass, .hero-ui .glass, .map-side .glass, .map-card, .scene .glass, .threats .glass, .bar.glass, .finder .glass, .sheet .glass, .verdict.glass, .versus .glass, .stat-main";
 const SVG = "http://www.w3.org/2000/svg";
 
 /**

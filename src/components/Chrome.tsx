@@ -19,8 +19,13 @@ export function Header({ entries }: { entries: Entry[] }) {
   const saved = useSaved();
   const menu = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+  const openSearch = () => {
+    if (!search.current?.open) search.current?.showModal();
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
 
   useEffect(() => {
     menu.current?.close();
@@ -32,7 +37,7 @@ export function Header({ entries }: { entries: Entry[] }) {
       const typing = (e.target as HTMLElement).closest("input, select, textarea, dialog");
       if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
         e.preventDefault();
-        if (!search.current?.open) search.current?.showModal();
+        openSearch();
       }
     };
     addEventListener("keydown", key);
@@ -56,7 +61,7 @@ export function Header({ entries }: { entries: Entry[] }) {
         {PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={here(p.href)}>{p.label}</Link>)}
       </nav>
       <div className="top-tools">
-        <button className="glass round" onClick={() => search.current?.showModal()} aria-label="Search animals"><Icon name="search" /></button>
+        <button className="glass round" onClick={openSearch} aria-label="Search animals"><Icon name="search" /></button>
         <Link className="glass round top-saved" href="/animals?saved=1" aria-label={`Saved animals: ${saved.length}`}>
           <Icon name="heart" />{saved.length > 0 && <b>{saved.length}</b>}
         </Link>
@@ -66,10 +71,12 @@ export function Header({ entries }: { entries: Entry[] }) {
       <dialog ref={menu} className="sheet" aria-label="Menu" onClick={outside}>
         <div className="glass">
           <button className="round" onClick={() => menu.current?.close()} aria-label="Close menu"><Icon name="close" /></button>
-          <nav aria-label="Pages">
-            <Link href="/" aria-current={path === "/" ? "page" : undefined}>Home</Link>
-            {PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={here(p.href)}>{p.label}</Link>)}
-          </nav>
+          <div className="sheet-scroll">
+            <nav aria-label="Pages">
+              <Link href="/" aria-current={path === "/" ? "page" : undefined}>Home</Link>
+              {PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={here(p.href)}>{p.label}</Link>)}
+            </nav>
+          </div>
         </div>
       </dialog>
 
@@ -79,7 +86,7 @@ export function Header({ entries }: { entries: Entry[] }) {
           if (found[0]) router.push(`/animals/${found[0].slug}`);
         }}>
           <label><Icon name="search" /><span className="sr">Search animals</span>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, place or type" autoComplete="off" enterKeyHint="go" />
+            <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name, place or type" autoComplete="off" enterKeyHint="go" />
           </label>
           <button type="button" className="round" onClick={() => search.current?.close()} aria-label="Close search"><Icon name="close" /></button>
           <ul>

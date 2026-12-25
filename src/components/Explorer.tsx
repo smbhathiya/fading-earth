@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSaved } from "@/lib/saved";
 import { photo } from "@/lib/site";
 import { GROUPS, REGIONS, STATUSES, THREATS, TRENDS, type AnimalCard } from "@/lib/types";
@@ -23,6 +23,9 @@ export function Explorer({ animals }: { animals: AnimalCard[] }) {
   const params = useSearchParams();
   const saved = useSaved();
   const [q, setQ] = useState(params.get("q") ?? "");
+  useEffect(() => {
+    setQ(params.get("q") ?? "");
+  }, [params]);
   const get = (k: string) => params.get(k) ?? "";
   const onlySaved = get("saved") === "1";
   const sort = (get("sort") in SORTS ? get("sort") : "few") as keyof typeof SORTS;
