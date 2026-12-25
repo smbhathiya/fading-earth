@@ -23,9 +23,9 @@ export default function Home() {
       <section className="wrap tally">
         <h2>{totals.under1000} of these {totals.animals} animals have fewer than 1,000 left.</h2>
         <dl>
-          <div><dd>{totals.critical}</dd><dt>critically endangered, one step from extinct in the wild</dt></div>
-          <div><dd>{totals.down}</dd><dt>still falling in number</dt></div>
-          <div><dd>{totals.up}</dd><dt>going up, because someone stepped in</dt></div>
+          <div className="glass tally-card" style={{ "--tally-accent": "var(--cr)" } as React.CSSProperties}><dd>{totals.critical}</dd><dt>critically endangered, one step from extinct in the wild</dt></div>
+          <div className="glass tally-card" style={{ "--tally-accent": "var(--cr)" } as React.CSSProperties}><dd>{totals.down}</dd><dt>still falling in number</dt></div>
+          <div className="glass tally-card" style={{ "--tally-accent": "var(--up)" } as React.CSSProperties}><dd>{totals.up}</dd><dt>going up, because someone stepped in</dt></div>
         </dl>
         <Link className="glass pill" href="/numbers">See all the numbers</Link>
       </section>

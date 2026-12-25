@@ -15,7 +15,7 @@ export function ChangeBars({ animals }: { animals: AnimalCard[] }) {
             {rows.map(([year, figure, width], i) => (
               <div key={year} className={i ? "now" : "then"}>
                 <p><span>{year}</span><b>{figure}</b></p>
-                <i style={{ width }} />
+                <span className="bar-track" aria-hidden="true"><i style={{ width }} /></span>
               </div>
             ))}
           </li>
