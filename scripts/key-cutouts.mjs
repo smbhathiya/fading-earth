@@ -38,13 +38,14 @@ function keyExcess(r, g, b, key) {
   return key === "green" ? g - Math.max(r, b) : Math.min(r, b) - g;
 }
 
-function pickKey(slug) {
+function pickKey(Kr, Kg, Kb) {
   if (keyArg === "magenta" || keyArg === "green") return keyArg;
-  return slug === "axolotl" ? "green" : "magenta";
+  const gEx = Kg - Math.max(Kr, Kb);
+  const mEx = Math.min(Kr, Kb) - Kg;
+  return gEx > mEx ? "green" : "magenta";
 }
 
 async function processAnimal(filePath, slug) {
-  const key = pickKey(slug);
   const { data, info } = await sharp(filePath).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const W = info.width;
   const H = info.height;
@@ -69,6 +70,7 @@ async function processAnimal(filePath, slug) {
   const Kr = median(br);
   const Kg = median(bg);
   const Kb = median(bb);
+  const key = pickKey(Kr, Kg, Kb);
   const kEx = keyExcess(Kr, Kg, Kb, key);
 
   if (kEx < 40) {
