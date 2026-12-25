@@ -65,10 +65,10 @@
       "width": 1600,
       "height": 1067,
       "cut": [
-        1800,
-        1428
+        694,
+        776
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Close portrait of a female mountain gorilla eating a root",

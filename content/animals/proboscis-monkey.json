@@ -54,10 +54,10 @@
       "width": 1600,
       "height": 1067,
       "cut": [
-        1229,
-        1142
+        836,
+        824
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Three proboscis monkeys leaping between trees",

@@ -63,10 +63,10 @@
       "width": 1600,
       "height": 900,
       "cut": [
-        1074,
-        756
+        799,
+        847
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Close view of a kākāpō's whiskered face and beak",

@@ -63,10 +63,10 @@
       "width": 1600,
       "height": 1506,
       "cut": [
-        1777,
-        1800
+        679,
+        750
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Grévy's zebras in dry scrub",

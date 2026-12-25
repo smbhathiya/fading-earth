@@ -49,10 +49,10 @@
       "width": 1600,
       "height": 1068,
       "cut": [
-        1081,
-        1118
+        765,
+        866
       ],
-      "grounded": true
+      "grounded": false
     },
     "second": {
       "alt": "Okapi stretching out its long blue tongue",
